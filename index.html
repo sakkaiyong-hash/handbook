@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Woody &amp; Bonnie</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#d9772b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Woody &amp; Bonnie">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#fbf4ec;--c:#fff;--t:#2b2118;--m:#7a6a5c;--a:#d9772b;--g:#2e9b5b;--w:#d99a00;--r:#d03b3b;--b:#eadfd3}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1511;--c:#272019;--t:#f3e9df;--m:#b3a193;--b:#3a3027}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 6px}
+h1{font-size:21px;margin:0}h2{font-size:12px;margin:18px 6px 4px;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+main{padding:0 12px}
+.card,.tile,.dog{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 3px #0001}
+.row{display:flex;gap:10px;align-items:center}.g{flex:1;min-width:0}
+.m{color:var(--m);font-size:14px;white-space:pre-line}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:9px 14px;background:var(--a);color:#fff;text-decoration:none;display:inline-block;cursor:pointer}
+.s{padding:6px 10px;font-size:14px}
+.o{background:transparent!important;color:var(--a)!important;border:1px solid var(--a)!important}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{margin:0;cursor:pointer}.tile .ic{font-size:26px}
+.dogs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dog{margin:0;text-align:center;cursor:pointer;position:relative}
+.av{width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 auto 4px;display:block}
+.e{background:var(--b);display:flex;align-items:center;justify-content:center;font-size:34px}
+.th{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.chips{display:flex;gap:8px;margin:10px 0}.chip{padding:6px 14px;border-radius:99px;border:1px solid var(--a);color:var(--a);cursor:pointer}.chip.on{background:var(--a);color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:8px 0;font-size:11px;color:var(--m);cursor:pointer}nav a.on{color:var(--a);font-weight:600}nav span{display:block;font-size:20px}
+#fab{position:fixed;right:16px;bottom:84px;width:54px;height:54px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 3px 8px #0004}
+dialog{border:0;border-radius:18px;width:94%;max-width:440px;background:var(--c);color:var(--t);max-height:90vh}
+.fl{font-size:13px;color:var(--m);margin:12px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:9px;border-radius:10px;border:1px solid var(--b);background:var(--bg);color:var(--t);margin-top:4px}
+.pv{width:72px;height:72px;border-radius:14px;object-fit:cover}.ph{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style></head>
+<body>
+<header><div><h1>🐶 Woody &amp; Bonnie</h1><div class="m" id="sub"></div></div><button class="o s" id="lock">🔒 Edit</button></header>
+<main id="v">Loading…</main>
+<button id="fab" hidden>＋</button>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script>
+const TABS=[['home','🏠','Home'],['Feeding','🍽️','Feed'],['Health','🏥','Health'],['Weight','⚖️','Weight'],['Care','🚿','Care'],['Clinics','🚨','Clinics']];
+const REP=[['','Does not repeat'],['FREQ=DAILY','Every day'],['FREQ=WEEKLY','Every week'],['FREQ=WEEKLY;INTERVAL=2','Every 2 weeks'],['FREQ=MONTHLY','Every month'],['FREQ=MONTHLY;INTERVAL=3','Every 3 months'],['FREQ=MONTHLY;INTERVAL=6','Every 6 months'],['FREQ=YEARLY','Every year']];
+const ALR=[['0','At 9am on the day'],['1','1 day before'],['7','1 week before'],['7,1','1 week + 1 day before'],['','No alert']];
+let D={},H={},LS={},U='',tab='home',pet='All',pin=null,ch=[],cs='',cr=0,rl='';
+try{pin=sessionStorage.getItem('pin')}catch(e){}
+/* Standalone app mode: paste your Apps Script web app URL (ends with /exec) here, or the app will ask once. */
+let API='PASTE_WEB_APP_URL';
+const HAS=!!(window.google&&google.script&&google.script.run);
+try{if(!/^https/.test(API))API=localStorage.getItem('api')||''}catch(e){}
+if(!HAS&&!/^https/.test(API)){API=prompt('Paste your web app URL (ends with /exec)')||'';try{localStorage.setItem('api',API)}catch(e){}}
+function call(fn,...a){
+ if(HAS)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+ const q=fn=='getAll'?fetch(API+'?fn=getAll'):fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:a})});
+ return q.then(r=>r.json()).then(r=>{if(r.error||r.ok===false)throw new Error(r.error);return fn=='getAll'?r:r.result});
+}
+const $=s=>document.querySelector(s);
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAY=864e5,today=()=>new Date(new Date().toDateString()),dt=s=>s?new Date(s+'T00:00:00'):null;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(s,n)=>{const d=dt(s)||today();d.setDate(d.getDate()+n);return iso(d)};
+const addMo=(s,n)=>{const d=dt(s)||today();d.setMonth(d.getMonth()+n);return iso(d)};
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const pets=()=>D.Pets.map(p=>p.Name);
+const th=(u,c,img)=>u?`<img class="${c||'th'}" src="${E(u)}" ${img===false?'':`data-img="${E(u)}"`}>`:'';
+const badge=s=>`<span class="badge" style="background:${s[1]}">${s[0]}</span>`;
+function age(b){const d=dt(b);if(!d)return'';const n=today();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return Math.floor(m/12)+'y '+(m%12)+'m'}
+function status(r){const d=dt(r['Next Due']);if(!d)return['No date','#999'];const n=Math.round((d-today())/DAY);return n<0?['Overdue','var(--r)']:n<=30?['Due in '+n+'d','var(--w)']:['OK','var(--g)']}
+const grams=p=>D.Feeding.filter(r=>r.Pet==p).reduce((a,r)=>a+(parseFloat(r.Amount)||0),0);
+const latest=p=>{const w=D.Weight.filter(x=>x.Pet==p).sort((a,b)=>a.Date>b.Date?1:-1),l=w[w.length-1],q=w[w.length-2];return{l,d:l&&q?l.Kg-q.Kg:null}};
+
+const L={
+ Feeding:r=>[r.Meal+' · '+(r.Food||''),(r.Amount||'')+(r.Notes?' · '+r.Notes:'')],
+ Health:r=>[r.Item||r.Type,r.Type+' · last '+(r.Date||'—')+' · next '+(r['Next Due']||'—')+(r.Clinic?'\n🏥 '+r.Clinic:'')+(r.Notes?'\n'+r.Notes:'')],
+ Weight:r=>[r.Kg+' kg',r.Date],
+ Care:r=>[r.Task,r.Details||'Not filled in yet']
+};
+function card(sh,r){
+ const[t,s]=L[sh](r);
+ return`<div class="card"><div class="row">${th(r.Photo)}<div class="g"><b>${E(t)}</b><div class="m">${E(s)}</div></div>${sh=='Health'?badge(status(r)):''}</div><div class="acts">${sh!='Weight'?`<button class="o s" data-r="${sh}|${r._row}">📅 Remind me</button>`:''}${pin?`<button class="o s" data-e="${sh}|${r._row}">✏️ Edit</button>`:''}</div></div>`;
+}
+const chips=()=>'<div class="chips">'+['All',...pets()].map(p=>`<span class="chip ${p==pet?'on':''}" data-p="${E(p)}">${E(p)}</span>`).join('')+'</div>';
+
+function list(sh){
+ let rows=[...D[sh]];const hasPet=H[sh].includes('Pet');
+ if(hasPet&&pet!='All')rows=rows.filter(r=>r.Pet==pet||(sh=='Care'&&!r.Pet));
+ if(sh=='Weight')rows.sort((a,b)=>a.Date<b.Date?1:-1);
+ if(sh=='Health')rows.sort((a,b)=>(a['Next Due']||'9')>(b['Next Due']||'9')?1:-1);
+ let o=hasPet?chips():'';
+ if(sh=='Weight')o+='<div class="card"><canvas id="c"></canvas></div><div class="acts"><button class="o s" data-r="Weight|0">⏰ Weekly weigh-in reminder</button></div>';
+ if(sh=='Feeding')o+='<div class="card"><b>Food per day (g)</b><canvas id="c"></canvas></div>';
+ const lab=r=>r.Pet||(sh=='Care'?'Both dogs':'Not assigned');
+ (hasPet?[...new Set(rows.map(lab))]:[null]).forEach(g=>{
+  if(g)o+=`<h2>${E(g)}</h2>`;
+  rows.filter(r=>!g||lab(r)==g).forEach(r=>o+=card(sh,r));
+ });
+ return o||'<div class="card m">Nothing here yet.</div>';
+}
+
+function home(){
+ const a=D.Health.map(r=>[r,status(r)]).filter(x=>x[1][0]!='OK').sort((x,y)=>(x[0]['Next Due']||'9')>(y[0]['Next Due']||'9')?1:-1);
+ const dogs=D.Pets.map(p=>{const w=latest(p.Name);
+  return`<div class="dog" data-p="${E(p.Name)}" data-t="Health">${p.Photo?th(p.Photo,'av',false):'<div class="av e">🐶</div>'}<b>${E(p.Name)}</b> <span class="m">${E(p['Chinese Name'])}</span><div class="m">${age(p.Birthday)}</div><div class="m">${w.l?w.l.Kg+' kg'+(w.d>0?' ▲':w.d<0?' ▼':''):'—'}</div>${pin?`<span data-e="Pets|${p._row}" style="position:absolute;top:8px;right:10px">✏️</span>`:''}</div>`}).join('');
+ const tile=(t,ic,h,s)=>`<div class="tile" data-t="${t}"><div class="ic">${ic}</div><b>${h}</b><div class="m">${s}</div></div>`;
+ const nx=a.find(x=>x[0]['Next Due']);
+ let o=`<div class="dogs">${dogs}</div><h2>Overview</h2><div class="grid">`
+  +tile('Health','🏥',a.length?a.length+' to check':'All good ✅',nx?E((nx[0].Item||nx[0].Type)+' · '+nx[0]['Next Due']):'Add due dates')
+  +tile('Feeding','🍽️',D.Feeding.length+' meals',pets().map(p=>grams(p)?E(p)+' '+grams(p)+'g/day':'').filter(Boolean).join('\n')||'Set the pet on each meal')
+  +tile('Weight','⚖️','Weight',pets().map(p=>{const w=latest(p);return w.l?E(p)+' '+w.l.Kg+' kg':''}).filter(Boolean).join('\n')||'No weigh-ins yet')
+  +tile('Care','🚿',D.Care.length+' routines',D.Care.filter(r=>!r.Details).length+' to fill in')
+  +tile('Clinics','🚨',D.Clinics.length+' clinics','Call · WhatsApp · Maps')
+  +`<div class="tile" data-t="Clinics"><div class="ic">📍</div><b>Emergency</b><div class="m">24h vet near me</div></div></div>`;
+ o+='<h2>Needs attention</h2>'+(a.map(([r,s])=>`<div class="card"><div class="row"><div class="g"><b>${E(r.Pet)}</b> · ${E(r.Item||r.Type)}<div class="m">${E(r['Next Due']||'add a due date in Health')}</div></div>${badge(s)}</div><div class="acts"><button class="o s" data-r="Health|${r._row}">📅 Remind me</button>${pin?`<button class="o s" data-e="Health|${r._row}">✏️ Edit</button>`:''}</div></div>`).join('')||'<div class="card m">Nothing due soon ✅</div>');
+ return o+'<h2>Emergency</h2><div class="card">'+nearby()+'</div>';
+}
+const nearby=()=>`<div class="acts"><a class="btn" target="_blank" rel="noopener" href="${M('24 hour emergency vet')}">🚨 24h vet near me</a><a class="btn o" target="_blank" rel="noopener" href="${M('veterinary clinic')}">🏥 Vets near me</a></div>`;
+
+function clinics(){
+ return'<div class="card">'+nearby()+'</div>'+D.Clinics.map(c=>{
+  const wa=String(c.WhatsApp||'').replace(/\D/g,''),ph=String(c.Phone||'').replace(/[^\d+]/g,''),web=/^https?:\/\//.test(c.Website)?c.Website:'',mp=/^https?:\/\//.test(c['Maps Link'])?c['Maps Link']:M(c.Name+' '+c.Area);
+  return`<div class="card"><div class="row"><b class="g">${E(c.Name)}</b>${pin?`<button class="o s" data-e="Clinics|${c._row}">✏️</button>`:''}</div><div class="m">${E(c.Area)}\n${E(c.Hours)}\n\n${E(c.Notes)}</div><div class="acts">${ph?`<a class="btn" target="_top" href="tel:${ph}">📞 Call</a>`:''}${wa?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 WhatsApp</a>`:''}${web?`<a class="btn o" target="_blank" rel="noopener" href="${E(web)}">🌐 Website</a>`:''}<a class="btn o" target="_blank" rel="noopener" href="${E(mp)}">📍 Maps</a></div></div>`}).join('');
+}
+
+function wchart(){
+ const ds=[...new Set(D.Weight.map(r=>r.Date))].sort();
+ ch.push(new Chart($('#c'),{type:'line',data:{labels:ds,datasets:D.Pets.filter(p=>pet=='All'||p.Name==pet).map((p,i)=>({label:p.Name,spanGaps:true,borderColor:['#d9772b','#2e86de'][i%2],data:ds.map(d=>{const x=D.Weight.find(r=>r.Pet==p.Name&&r.Date==d);return x?x.Kg:null})}))},options:{scales:{y:{title:{display:true,text:'kg'}}}}}));
+}
+function fchart(){
+ const t={};D.Feeding.forEach(r=>{const k=r.Pet||'?';t[k]=(t[k]||0)+(parseFloat(r.Amount)||0)});
+ ch.push(new Chart($('#c'),{type:'bar',data:{labels:Object.keys(t),datasets:[{data:Object.values(t),backgroundColor:'#d9772b'}]},options:{plugins:{legend:{display:false}}}}));
+}
+
+function render(){
+ $('#nav').innerHTML=TABS.map(t=>`<a class="${t[0]==tab?'on':''}" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</a>`).join('');
+ ch.forEach(c=>c.destroy());ch=[];
+ $('#lock').textContent=pin?'🔓 Editing':'🔒 Edit';
+ $('#sub').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+ $('#v').innerHTML=tab=='home'?home():tab=='Clinics'?clinics():list(tab);
+ const f=$('#fab');f.hidden=!(pin&&tab!='home');f.dataset.e=tab+'|0';
+ if(window.Chart){if(tab=='Weight')wchart();if(tab=='Feeding')fchart()}
+}
+
+/* ---------- edit form (dropdowns, photo) ---------- */
+const lk=(sh,k,r)=>({Feeding:{Meal:'Meal',Food:'Food',Amount:'Amount',Notes:'Feeding Notes'},Health:{Type:'Type',Item:'Item:'+r.Type},Care:{Task:'Task',Details:'Details:'+r.Task}}[sh]||{})[k];
+function fld(sh,k,r){
+ const v=r[k]==null?'':r[k],o=LS[lk(sh,k,r)];
+ if(k=='Photo')return`<div class="ph">${v?th(v,'pv',false):'<div class="pv e">🐾</div>'}<input type="hidden" name="Photo" value="${E(v)}"><label class="btn o s">📷 ${v?'Change':'Add'} photo<input type="file" id="pf" accept="image/*" hidden></label>${v?'<button type="button" class="o s" id="pr">Remove</button>':''}</div>`;
+ if(k=='Pet')return`<select name="Pet"><option value="">${sh=='Care'?'Both dogs':'Choose…'}</option>${pets().map(p=>`<option ${p==v?'selected':''}>${E(p)}</option>`).join('')}</select>`;
+ if(k=='Clinic')return`<select name="Clinic"><option value=""></option>${D.Clinics.map(c=>`<option ${c.Name==v?'selected':''}>${E(c.Name)}</option>`).join('')}</select>`;
+ if(o){const ino=v&&!o.includes(v);return`<select name="${k}" data-k="${k}"><option value="">Choose…</option>${o.map(x=>`<option ${x==v?'selected':''}>${E(x)}</option>`).join('')}<option value="__o" ${ino?'selected':''}>Other…</option></select><input name="${k}__o" placeholder="Type your own" value="${ino?E(v):''}" ${ino?'':'hidden'}>`}
+ if(/Date|Birthday|Due/.test(k))return`<input name="${k}" type="date" value="${E(v)}">`+(k=='Next Due'?'<div class="acts">'+[['+1 month',1],['+3 months',3],['+6 months',6],['+1 year',12]].map(x=>`<button type="button" class="o s" data-mo="${x[1]}">${x[0]}</button>`).join('')+'</div>':'');
+ if(k=='Kg')return`<input name="Kg" type="number" step="0.05" inputmode="decimal" value="${E(v)}">`;
+ if(/Notes|Details|Hours/.test(k))return`<textarea name="${k}" rows="3">${E(v)}</textarea>`;
+ return`<input name="${k}" value="${E(v)}">`;
+}
+function collect(){
+ const f=$('#f'),fd=new FormData(f),o={_row:cr};
+ H[cs].forEach(k=>{let v=fd.get(k);if(v=='__o')v=fd.get(k+'__o')||'';o[k]=v==null?'':v});
+ return o;
+}
+const done=()=>{$('#dlg').close();load()},fail=e=>alert(e.message||e);
+function edit(sh,row,keep){
+ cs=sh;cr=row;
+ const r=Object.assign({},keep||D[sh].find(x=>x._row==row)||{});
+ if(!row&&!keep){if(H[sh].includes('Date'))r.Date=iso(today());if(pet!='All'&&H[sh].includes('Pet'))r.Pet=pet}
+ const ks=[...H[sh]].sort((a,b)=>(b=='Photo')-(a=='Photo')||(b=='Pet')-(a=='Pet'));
+ $('#dlg').innerHTML=`<form id="f"><b>${row?'Edit':'Add'} · ${sh}</b>${ks.map(k=>`<div class="fl">${E(k)}</div>${fld(sh,k,r)}`).join('')}<div class="acts"><button>Save</button>${row?'<button type="button" class="o" id="del">Delete</button>':''}<button type="button" class="o" id="x">Cancel</button></div></form>`;
+ $('#f').onsubmit=e=>{e.preventDefault();call('saveRow',sh,collect(),pin).then(done,fail)};
+ $('#x').onclick=()=>$('#dlg').close();
+ if(row)$('#del').onclick=()=>{if(confirm('Delete this row?'))call('deleteRow',sh,row,pin).then(done,fail)};
+ if(!$('#dlg').open)$('#dlg').showModal();
+}
+function resize(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8).split(',')[1])};i.src=r.result};r.readAsDataURL(file)}
+$('#dlg').addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id=='pf'&&t.files[0]){t.closest('.ph').insertAdjacentHTML('beforeend','<span class="m">Uploading…</span>');resize(t.files[0],b=>call('uploadPhoto',b,cs+'-'+Date.now(),pin).then(u=>{const o=collect();o.Photo=u;edit(cs,cr,o)},fail))}
+ else if(t.dataset.k){
+  if(t.value=='__o'){t.nextElementSibling.hidden=false}else if(t.nextElementSibling&&t.nextElementSibling.name==t.name+'__o'){t.nextElementSibling.hidden=true}
+  if(t.dataset.k=='Type'||t.dataset.k=='Task'){const o=collect();if(cs=='Health')o.Item='';else o.Details='';edit(cs,cr,o)}
+ }
+});
+
+/* ---------- reminders → calendar ---------- */
+function remind(sh,row){
+ const r=D[sh].find(x=>x._row==row)||{},w=r.Pet||'Woody & Bonnie',cl=D.Clinics.find(c=>c.Name==r.Clinic);
+ const q={t:'',d:addDays(iso(today()),1),tm:'',rep:'',al:'1',x:''};rl=cl?cl.Name+(cl.Area?', '+cl.Area:''):'';
+ if(sh=='Health'){q.t=w+' · '+(r.Item||r.Type)+' due';q.d=r['Next Due']||q.d;q.al='7,1';
+  q.x=['Pet: '+w,'Type: '+(r.Type||'-'),'Item: '+(r.Item||'-'),'Last done: '+(r.Date||'-'),r.Notes&&'Notes: '+r.Notes,cl&&'Clinic: '+cl.Name+(cl.Area?' ('+cl.Area+')':''),cl&&cl.Phone&&'Phone: '+cl.Phone,cl&&cl.Hours&&'Hours: '+cl.Hours,cl&&'Maps: '+M(cl.Name+' '+cl.Area)].filter(Boolean).join('\n')}
+ else if(sh=='Feeding'){q.t='Feed '+w+' · '+r.Meal;q.tm={Morning:'08:00',Noon:'13:00',Evening:'19:00'}[r.Meal]||'12:00';q.rep='FREQ=DAILY';q.al='';q.x=['Pet: '+w,'Meal: '+r.Meal,'Food: '+(r.Food||'-'),'Amount: '+(r.Amount||'-'),r.Notes&&'Notes: '+r.Notes].filter(Boolean).join('\n')}
+ else if(sh=='Care'){q.t=w+' · '+r.Task;q.x=['Pet: '+w,'Task: '+r.Task,'Details: '+(r.Details||'-')].join('\n')}
+ else{q.t='Weigh Woody & Bonnie';q.rep='FREQ=WEEKLY';q.tm='09:00';q.x='Weekly weigh-in. Record the weights in the handbook.'}
+ q.x+='\n\nHandbook: '+U;
+ $('#dlg').innerHTML=`<form id="rf"><b>📅 Reminder</b><div class="fl">Title</div><input id="rt" value="${E(q.t)}"><div class="fl">Date</div><input id="rd" type="date" value="${q.d}"><div class="fl">Time (leave empty for all-day)</div><input id="rm" type="time" value="${q.tm}"><div class="fl">Repeat</div><select id="rr">${REP.map(x=>`<option value="${x[0]}" ${x[0]==q.rep?'selected':''}>${x[1]}</option>`).join('')}</select><div class="fl">Alert (iPhone Calendar file)</div><select id="ra">${ALR.map(x=>`<option value="${x[0]}" ${x[0]==q.al?'selected':''}>${x[1]}</option>`).join('')}</select><div class="fl">Details</div><textarea id="rx" rows="7">${E(q.x)}</textarea><div class="acts"><button type="button" id="ri">📅 iPhone Calendar</button><button type="button" class="o" id="rg">Google Calendar</button><button type="button" class="o" id="x">Close</button></div></form>`;
+ const g=()=>({title:$('#rt').value,date:$('#rd').value,time:$('#rm').value,rep:$('#rr').value,alerts:$('#ra').value,desc:$('#rx').value.slice(0,900),loc:rl});
+ $('#x').onclick=()=>$('#dlg').close();
+ $('#ri').onclick=()=>{const p=g();if(!p.date)return alert('Pick a date');window.open(U+'?'+new URLSearchParams(Object.assign({ics:1},p)),'_blank')};
+ $('#rg').onclick=()=>{const p=g();if(!p.date)return alert('Pick a date');const d=p.date.replace(/-/g,''),e=p.time?(+p.time.slice(0,2)+1)%24:0;
+  const dates=p.time?d+'T'+p.time.replace(':','')+'00/'+d+'T'+String(e).padStart(2,'0')+p.time.slice(3,5)+'00':d+'/'+addDays(p.date,1).replace(/-/g,'');
+  window.open('https://calendar.google.com/calendar/render?'+new URLSearchParams(Object.assign({action:'TEMPLATE',text:p.title,dates:dates,details:p.desc,location:p.loc},p.rep?{recur:'RRULE:'+p.rep}:{})),'_blank')};
+ $('#dlg').showModal();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ if(e.target.id=='rt0')return load();
+ if(e.target.id=='pr'){const o=collect();o.Photo='';return edit(cs,cr,o)}
+ const i=e.target.closest('[data-img]');if(i)return window.open(i.dataset.img,'_blank');
+ const m=e.target.closest('[data-mo]');if(m){const f=$('#f');f.elements['Next Due'].value=addMo(f.elements['Date']?f.elements['Date'].value:'',+m.dataset.mo);return}
+ const t=e.target.closest('[data-p],[data-r],[data-e],[data-t]');if(!t)return;
+ if(t.dataset.e){const p=t.dataset.e.split('|');return edit(p[0],+p[1])}
+ if(t.dataset.r){const p=t.dataset.r.split('|');return remind(p[0],+p[1])}
+ if(t.dataset.p)pet=t.dataset.p;
+ if(t.dataset.t){tab=t.dataset.t;window.scrollTo(0,0)}
+ render();
+});
+$('#lock').onclick=()=>{
+ if(pin){pin=null;try{sessionStorage.removeItem('pin')}catch(e){}render();return}
+ const p=prompt('Edit PIN');if(!p)return;
+ call('checkPin',p).then(ok=>{if(ok){pin=p;try{sessionStorage.setItem('pin',p)}catch(e){}render()}else alert('Wrong PIN')},fail);
+};
+function apply(r){D=r.data;H=r.headers;LS=r.lists||{};U=r.url||API;render()}
+function load(){
+ try{const c=JSON.parse(localStorage.getItem('wb'));if(c&&!D.Pets)apply(c)}catch(e){}
+ const wd=setTimeout(()=>{if(!D.Pets)$('#v').innerHTML='<div class="card"><b>Still loading…</b><div class="m">No answer from the server. In Apps Script run authorize once and approve access, then Deploy → Manage deployments → Edit → New version. Then reopen.</div><div class="acts"><button id="rt0">Try again</button></div></div>'},12000);
+ call('getAll').then(r=>{clearTimeout(wd);try{localStorage.setItem('wb',JSON.stringify(r))}catch(e){}apply(r)},e=>{clearTimeout(wd);
+  if(D.Pets)$('#sub').textContent='⚠️ Could not refresh. Showing saved data';
+  else $('#v').innerHTML='<div class="card"><b>Could not load</b><div class="m">'+E(e.message||e)+'</div><div class="acts"><button id="rt0">Try again</button></div></div>'});
+}
+window.addEventListener('error',e=>{if(!D.Pets)$('#v').innerHTML='<div class="card"><b>Page error</b><div class="m">'+E(e.message)+'</div></div>'});
+load();
+</script></body></html>
