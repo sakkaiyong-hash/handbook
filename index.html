@@ -9,53 +9,65 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Woody &amp; Bonnie">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="config.js" onerror="void 0"></script>
 <style>
 :root{--bg:#fbf4ec;--c:#fff;--t:#2b2118;--m:#7a6a5c;--a:#d9772b;--g:#2e9b5b;--w:#d99a00;--r:#d03b3b;--b:#eadfd3}
 @media(prefers-color-scheme:dark){:root{--bg:#1b1511;--c:#272019;--t:#f3e9df;--m:#b3a193;--b:#3a3027}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:90px}
-header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 6px}
-h1{font-size:21px;margin:0}h2{font-size:12px;margin:18px 6px 4px;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+*{box-sizing:border-box}html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:92px}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 4px}
+h1{font-size:21px;margin:0}h2{font-size:14px;margin:16px 6px 4px;color:var(--m)}
 main{padding:0 12px}
-.card,.tile,.dog{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 3px #0001}
-.row{display:flex;gap:10px;align-items:center}.g{flex:1;min-width:0}
-.m{color:var(--m);font-size:14px;white-space:pre-line}
+.card,.tile,.dog,.ck,.ti{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:11px 13px;margin:7px 0;box-shadow:0 1px 3px #0001}
+.row,.ck,.ti{display:flex;gap:10px;align-items:center}.g{flex:1;min-width:0}
+.m{color:var(--m);font-size:13px;white-space:pre-line}
 .badge{font-size:12px;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
 button,.btn{font:inherit;border:0;border-radius:12px;padding:9px 14px;background:var(--a);color:#fff;text-decoration:none;display:inline-block;cursor:pointer}
-.s{padding:6px 10px;font-size:14px}
-.o{background:transparent!important;color:var(--a)!important;border:1px solid var(--a)!important}
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{margin:0;cursor:pointer}.tile .ic{font-size:26px}
-.dogs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dog{margin:0;text-align:center;cursor:pointer;position:relative}
-.av{width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 auto 4px;display:block}
-.e{background:var(--b);display:flex;align-items:center;justify-content:center;font-size:34px}
-.th{width:48px;height:48px;border-radius:10px;object-fit:cover}
-.chips{display:flex;gap:8px;margin:10px 0}.chip{padding:6px 14px;border-radius:99px;border:1px solid var(--a);color:var(--a);cursor:pointer}.chip.on{background:var(--a);color:#fff}
+.s{padding:6px 10px;font-size:14px}.o{background:transparent!important;color:var(--a)!important;border:1px solid var(--a)!important}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ib{width:46px;height:46px;padding:0;font-size:22px;text-align:center;line-height:46px}
+.grid,.dogs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.dog{margin:0;cursor:pointer;text-align:center}
+.tile .ic{font-size:30px}.tile b{display:block}
+.av{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 4px;display:block}
+.e{background:var(--b);display:flex;align-items:center;justify-content:center;font-size:32px}
+.th{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.dot{width:26px;height:26px;border-radius:50%;color:#fff;font-style:normal;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.chips{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.chip{padding:6px 14px;border-radius:99px;border:1px solid var(--a);color:var(--a);cursor:pointer}.chip.on{background:var(--a);color:#fff}
+.ck{cursor:pointer}.box{font-size:24px}.ck.on{opacity:.6}.ck.on b{text-decoration:line-through}
+.ico{font-size:18px;padding:4px;cursor:pointer}
+.bar{flex:2;height:10px;border-radius:9px;background:var(--b);overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.ti .dt{width:64px;font-size:13px;color:var(--m);font-weight:600}
+.tl{border-left:3px solid var(--a);margin-left:8px;padding-left:8px}
+.seg{display:flex;background:var(--b);border-radius:12px;padding:3px;margin:8px 0}.seg span{flex:1;text-align:center;padding:7px 0;border-radius:10px;cursor:pointer;font-size:18px}.seg .on{background:var(--c);box-shadow:0 1px 3px #0002}
+.sk{height:90px;border-radius:16px;margin:10px 0;background:linear-gradient(90deg,var(--b) 25%,var(--c) 50%,var(--b) 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--b);border-top-color:var(--a);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;text-align:center;padding:8px 0;font-size:11px;color:var(--m);cursor:pointer}nav a.on{color:var(--a);font-weight:600}nav span{display:block;font-size:20px}
-#fab{position:fixed;right:16px;bottom:84px;width:54px;height:54px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 3px 8px #0004}
+nav a{flex:1;text-align:center;padding:7px 0;font-size:10px;color:var(--m);cursor:pointer}nav a.on{color:var(--a);font-weight:600}nav span{display:block;font-size:22px}
+#fab{position:fixed;right:16px;bottom:92px;width:54px;height:54px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 3px 8px #0004}
 dialog{border:0;border-radius:18px;width:94%;max-width:440px;background:var(--c);color:var(--t);max-height:90vh}
 .fl{font-size:13px;color:var(--m);margin:12px 0 3px}
 input,select,textarea{width:100%;font:inherit;padding:9px;border-radius:10px;border:1px solid var(--b);background:var(--bg);color:var(--t);margin-top:4px}
 .pv{width:72px;height:72px;border-radius:14px;object-fit:cover}.ph{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans{font-size:15px}
 </style></head>
 <body>
-<header><div><h1>🐶 Woody &amp; Bonnie</h1><div class="m" id="sub"></div></div><button class="o s" id="lock">🔒 Edit</button></header>
-<main id="v">Loading…</main>
-<button id="fab" hidden>＋</button>
-<nav id="nav"></nav>
-<dialog id="dlg"></dialog>
+<header><div><h1>🐶 Woody &amp; Bonnie</h1><div class="m" id="sub">⏳</div></div><div class="acts" style="margin:0"><button class="o s" id="rf">↻</button><button class="o s" id="lock">🔒</button></div></header>
+<main id="v"><div class="sk"></div><div class="sk"></div><div class="sk" style="height:60px"></div></main>
+<button id="fab" hidden>＋</button><nav id="nav"></nav><dialog id="dlg"></dialog>
 <script>
-const TABS=[['home','🏠','Home'],['Feeding','🍽️','Feed'],['Health','🏥','Health'],['Weight','⚖️','Weight'],['Care','🚿','Care'],['Clinics','🚨','Clinics']];
-const REP=[['','Does not repeat'],['FREQ=DAILY','Every day'],['FREQ=WEEKLY','Every week'],['FREQ=WEEKLY;INTERVAL=2','Every 2 weeks'],['FREQ=MONTHLY','Every month'],['FREQ=MONTHLY;INTERVAL=3','Every 3 months'],['FREQ=MONTHLY;INTERVAL=6','Every 6 months'],['FREQ=YEARLY','Every year']];
-const ALR=[['0','At 9am on the day'],['1','1 day before'],['7','1 week before'],['7,1','1 week + 1 day before'],['','No alert']];
-let D={},H={},LS={},U='',tab='home',pet='All',pin=null,ch=[],cs='',cr=0,rl='';
-try{pin=sessionStorage.getItem('pin')}catch(e){}
-/* Standalone app mode: paste your Apps Script web app URL (ends with /exec) here, or the app will ask once. */
-let API='PASTE_WEB_APP_URL';
+const TABS=[['home','🏠','Home'],['Today','✅','Today'],['Health','🏥','Health'],['Weight','⚖️','Weight'],['Clinics','🚨','Vets'],['AI','🤖','AI']];
+const MI={Morning:'🌅',Noon:'☀️',Evening:'🌙',Snack:'🦴'},CI={Bathing:'🛁',Shampoo:'🧴',Brushing:'🪮','Nail trimming':'💅','Ear cleaning':'👂','Teeth brushing':'🪥','Eye cleaning':'👁️'};
+const TI={Vaccination:'💉',Deworming:'🪱',Grooming:'✂️',Abnormal:'⚠️',Other:'📌'},RI={'Check-up':'🩺',Vaccination:'💉',Illness:'🤒',Injury:'🩹',Surgery:'🏥',Dental:'🦷','Follow-up':'🔁',Other:'📋'};
+const FI={Pet:'🐶',Date:'📅','Next Due':'⏭️','Next Appt':'⏭️',Clinic:'🏥',Reason:'📋',Diagnosis:'🔎',Advice:'💬',Medication:'💊',Notes:'📝',Report:'📄',Photo:'📷',Meal:'🍽️',Food:'🥣',Amount:'⚖️',Task:'✅',Details:'🔁',Type:'🏷️',Item:'🔖',Kg:'⚖️',Name:'🐾','Chinese Name':'🈶',Birthday:'🎂',Area:'📍',Phone:'📞',WhatsApp:'💬',Website:'🌐','Maps Link':'🗺️',Hours:'🕒'};
+const QS=[['✨ Summary','Give a full summary of both dogs: overview, weight trend, feeding, health records and visits, upcoming dates, and any advice.'],['⏰ Due?','What is due or overdue soon, and what should I do first?'],['⚖️ Weight','Analyse the weight trend of each dog and say whether anything needs attention.'],['🍽️ Food','Review the feeding plan for each dog and give suggestions.'],['🛁 Care','Review the care routine and how consistently it was done, and suggest improvements.']];
+const REP=[['','No repeat'],['FREQ=DAILY','Daily'],['FREQ=WEEKLY','Weekly'],['FREQ=WEEKLY;INTERVAL=2','2 weeks'],['FREQ=MONTHLY','Monthly'],['FREQ=MONTHLY;INTERVAL=3','3 months'],['FREQ=MONTHLY;INTERVAL=6','6 months'],['FREQ=YEARLY','Yearly']];
+const ALR=[['0','Same day 9am'],['1','1 day before'],['7','1 week before'],['7,1','1 week + 1 day'],['','None']];
+let D={Log:[],Visits:[]},H={},LS={},U='',tab='home',pet='All',hv='tl',pin=null,ch=[],cs='',cr=0,rl='',chat=[],busy=false,last='',API=window.API_URL||'';
 const HAS=!!(window.google&&google.script&&google.script.run);
-try{if(!/^https/.test(API))API=localStorage.getItem('api')||''}catch(e){}
+try{pin=localStorage.getItem('pin')}catch(e){}
+try{if(!API)API=localStorage.getItem('api')||''}catch(e){}
 if(!HAS&&!/^https/.test(API)){API=prompt('Paste your web app URL (ends with /exec)')||'';try{localStorage.setItem('api',API)}catch(e){}}
 function call(fn,...a){
  if(HAS)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
@@ -66,143 +78,178 @@ const $=s=>document.querySelector(s);
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DAY=864e5,today=()=>new Date(new Date().toDateString()),dt=s=>s?new Date(s+'T00:00:00'):null;
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const addDays=(s,n)=>{const d=dt(s)||today();d.setDate(d.getDate()+n);return iso(d)};
-const addMo=(s,n)=>{const d=dt(s)||today();d.setMonth(d.getMonth()+n);return iso(d)};
+const td=()=>iso(today()),addDays=(s,n)=>{const d=dt(s)||today();d.setDate(d.getDate()+n);return iso(d)},addMo=(s,n)=>{const d=dt(s)||today();d.setMonth(d.getMonth()+n);return iso(d)};
+const dd=s=>Math.round((dt(s)-today())/DAY);
+const fmt=s=>{const d=dt(s);return d?d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:d.getFullYear()==new Date().getFullYear()?undefined:'2-digit'}):'—'};
 const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const pets=()=>D.Pets.map(p=>p.Name);
+const pets=()=>(D.Pets||[]).map(p=>p.Name),pc=n=>['#d9772b','#2e86de','#9b59b6'][Math.max(0,pets().indexOf(n))];
+const dot=n=>n?`<i class="dot" style="background:${pc(n)}" title="${E(n)}">${E(n[0])}</i>`:'<i class="dot" style="background:#999">🐾</i>';
 const th=(u,c,img)=>u?`<img class="${c||'th'}" src="${E(u)}" ${img===false?'':`data-img="${E(u)}"`}>`:'';
 const badge=s=>`<span class="badge" style="background:${s[1]}">${s[0]}</span>`;
+const ico=(a,v,i)=>`<span class="ico" data-${a}="${v}">${i}</span>`;
 function age(b){const d=dt(b);if(!d)return'';const n=today();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return Math.floor(m/12)+'y '+(m%12)+'m'}
-function status(r){const d=dt(r['Next Due']);if(!d)return['No date','#999'];const n=Math.round((d-today())/DAY);return n<0?['Overdue','var(--r)']:n<=30?['Due in '+n+'d','var(--w)']:['OK','var(--g)']}
-const grams=p=>D.Feeding.filter(r=>r.Pet==p).reduce((a,r)=>a+(parseFloat(r.Amount)||0),0);
+function hs(r){const d=dt(r['Next Due']);if(!d)return['❔','#999'];const n=dd(r['Next Due']);return n<0?['🔴 '+(-n)+'d','var(--r)']:n<=30?['🟠 '+n+'d','var(--w)']:['🟢','var(--g)']}
 const latest=p=>{const w=D.Weight.filter(x=>x.Pet==p).sort((a,b)=>a.Date>b.Date?1:-1),l=w[w.length-1],q=w[w.length-2];return{l,d:l&&q?l.Kg-q.Kg:null}};
+const arrow=d=>d>0?' ▲':d<0?' ▼':'';
+const fk=r=>[r.Pet,r.Meal,r.Food].join('|'),ck=r=>[r.Pet,r.Task].join('|');
+const isDone=(k,key,d)=>D.Log.some(l=>l.Kind==k&&String(l.Key)==key&&l.Date==d);
+const lastDone=(k,key)=>D.Log.filter(l=>l.Kind==k&&String(l.Key)==key).map(l=>l.Date).sort().pop();
+function intv(s){s=String(s||'').toLowerCase();const m=s.match(/every (\d+)(?:-(\d+))? (day|week|month)s?/);if(m)return +(m[2]||m[1])*({day:1,week:7,month:30}[m[3]]);if(/daily|every day/.test(s))return 1;if(/every week|weekly/.test(s))return 7;if(/every month|monthly/.test(s))return 30;return 0}
+const mine=r=>pet=='All'||!r.Pet||r.Pet==pet;
+const chips=()=>'<div class="chips">'+['All',...pets()].map(p=>`<span class="chip ${p==pet?'on':''}" data-p="${E(p)}">${p=='All'?'🐾 All':E(p)}</span>`).join('')+'</div>';
+const nearby=()=>`<div class="acts"><a class="btn" target="_blank" rel="noopener" href="${M('24 hour emergency vet')}">🚨 24h</a><a class="btn o" target="_blank" rel="noopener" href="${M('veterinary clinic')}">🏥 📍</a></div>`;
 
-const L={
- Feeding:r=>[r.Meal+' · '+(r.Food||''),(r.Amount||'')+(r.Notes?' · '+r.Notes:'')],
- Health:r=>[r.Item||r.Type,r.Type+' · last '+(r.Date||'—')+' · next '+(r['Next Due']||'—')+(r.Clinic?'\n🏥 '+r.Clinic:'')+(r.Notes?'\n'+r.Notes:'')],
- Weight:r=>[r.Kg+' kg',r.Date],
- Care:r=>[r.Task,r.Details||'Not filled in yet']
-};
-function card(sh,r){
- const[t,s]=L[sh](r);
- return`<div class="card"><div class="row">${th(r.Photo)}<div class="g"><b>${E(t)}</b><div class="m">${E(s)}</div></div>${sh=='Health'?badge(status(r)):''}</div><div class="acts">${sh!='Weight'?`<button class="o s" data-r="${sh}|${r._row}">📅 Remind me</button>`:''}${pin?`<button class="o s" data-e="${sh}|${r._row}">✏️ Edit</button>`:''}</div></div>`;
+/* timeline items */
+function items(){
+ const a=[];
+ D.Health.forEach(r=>a.push({d:r['Next Due'],i:TI[r.Type]||'📌',t:r.Item||r.Type,p:r.Pet,sh:'Health',row:r._row}));
+ D.Visits.forEach(r=>{if(r['Next Appt'])a.push({d:r['Next Appt'],i:'🏥',t:r.Clinic||'Appointment',p:r.Pet,sh:'Visits',row:r._row})});
+ return a;
 }
-const chips=()=>'<div class="chips">'+['All',...pets()].map(p=>`<span class="chip ${p==pet?'on':''}" data-p="${E(p)}">${E(p)}</span>`).join('')+'</div>';
+const tItem=x=>`<div class="ti"><span class="dt">${x.d?fmt(x.d):'❔'}</span><div class="g">${x.i} <b>${E(x.t)}</b></div>${dot(x.p)}${ico('r',x.sh+'|'+x.row,'📅')}${pin?ico('e',x.sh+'|'+x.row,'✏️'):''}</div>`;
 
-function list(sh){
- let rows=[...D[sh]];const hasPet=H[sh].includes('Pet');
- if(hasPet&&pet!='All')rows=rows.filter(r=>r.Pet==pet||(sh=='Care'&&!r.Pet));
- if(sh=='Weight')rows.sort((a,b)=>a.Date<b.Date?1:-1);
- if(sh=='Health')rows.sort((a,b)=>(a['Next Due']||'9')>(b['Next Due']||'9')?1:-1);
- let o=hasPet?chips():'';
- if(sh=='Weight')o+='<div class="card"><canvas id="c"></canvas></div><div class="acts"><button class="o s" data-r="Weight|0">⏰ Weekly weigh-in reminder</button></div>';
- if(sh=='Feeding')o+='<div class="card"><b>Food per day (g)</b><canvas id="c"></canvas></div>';
- const lab=r=>r.Pet||(sh=='Care'?'Both dogs':'Not assigned');
- (hasPet?[...new Set(rows.map(lab))]:[null]).forEach(g=>{
-  if(g)o+=`<h2>${E(g)}</h2>`;
-  rows.filter(r=>!g||lab(r)==g).forEach(r=>o+=card(sh,r));
- });
- return o||'<div class="card m">Nothing here yet.</div>';
-}
-
+/* ---------- screens ---------- */
 function home(){
- const a=D.Health.map(r=>[r,status(r)]).filter(x=>x[1][0]!='OK').sort((x,y)=>(x[0]['Next Due']||'9')>(y[0]['Next Due']||'9')?1:-1);
- const dogs=D.Pets.map(p=>{const w=latest(p.Name);
-  return`<div class="dog" data-p="${E(p.Name)}" data-t="Health">${p.Photo?th(p.Photo,'av',false):'<div class="av e">🐶</div>'}<b>${E(p.Name)}</b> <span class="m">${E(p['Chinese Name'])}</span><div class="m">${age(p.Birthday)}</div><div class="m">${w.l?w.l.Kg+' kg'+(w.d>0?' ▲':w.d<0?' ▼':''):'—'}</div>${pin?`<span data-e="Pets|${p._row}" style="position:absolute;top:8px;right:10px">✏️</span>`:''}</div>`}).join('');
- const tile=(t,ic,h,s)=>`<div class="tile" data-t="${t}"><div class="ic">${ic}</div><b>${h}</b><div class="m">${s}</div></div>`;
- const nx=a.find(x=>x[0]['Next Due']);
- let o=`<div class="dogs">${dogs}</div><h2>Overview</h2><div class="grid">`
-  +tile('Health','🏥',a.length?a.length+' to check':'All good ✅',nx?E((nx[0].Item||nx[0].Type)+' · '+nx[0]['Next Due']):'Add due dates')
-  +tile('Feeding','🍽️',D.Feeding.length+' meals',pets().map(p=>grams(p)?E(p)+' '+grams(p)+'g/day':'').filter(Boolean).join('\n')||'Set the pet on each meal')
-  +tile('Weight','⚖️','Weight',pets().map(p=>{const w=latest(p);return w.l?E(p)+' '+w.l.Kg+' kg':''}).filter(Boolean).join('\n')||'No weigh-ins yet')
-  +tile('Care','🚿',D.Care.length+' routines',D.Care.filter(r=>!r.Details).length+' to fill in')
-  +tile('Clinics','🚨',D.Clinics.length+' clinics','Call · WhatsApp · Maps')
-  +`<div class="tile" data-t="Clinics"><div class="ic">📍</div><b>Emergency</b><div class="m">24h vet near me</div></div></div>`;
- o+='<h2>Needs attention</h2>'+(a.map(([r,s])=>`<div class="card"><div class="row"><div class="g"><b>${E(r.Pet)}</b> · ${E(r.Item||r.Type)}<div class="m">${E(r['Next Due']||'add a due date in Health')}</div></div>${badge(s)}</div><div class="acts"><button class="o s" data-r="Health|${r._row}">📅 Remind me</button>${pin?`<button class="o s" data-e="Health|${r._row}">✏️ Edit</button>`:''}</div></div>`).join('')||'<div class="card m">Nothing due soon ✅</div>');
- return o+'<h2>Emergency</h2><div class="card">'+nearby()+'</div>';
+ const d=td(),meals=D.Feeding,done=meals.filter(r=>isDone('Feed',fk(r),d)).length;
+ const due=D.Care.filter(r=>{const v=intv(r.Details);if(!v)return false;const l=lastDone('Care',ck(r));return !l||dd(addDays(l,v))<=0}).length;
+ const it=items().filter(x=>x.d).sort((a,b)=>a.d>b.d?1:-1),od=it.filter(x=>dd(x.d)<0).length,nx=it.find(x=>dd(x.d)>=0)||it[0];
+ const dogs=D.Pets.map(p=>{const w=latest(p.Name);return`<div class="dog" data-p="${E(p.Name)}" data-t="Today">${p.Photo?th(p.Photo,'av',false):'<div class="av e">🐶</div>'}<b>${E(p.Name)}</b><div class="m">🎂 ${age(p.Birthday)}</div><div class="m">⚖️ ${w.l?w.l.Kg+' kg'+arrow(w.d):'—'}</div>${pin?`<span data-e="Pets|${p._row}" style="position:absolute;top:8px;right:10px">✏️</span>`:''}</div>`}).join('');
+ const tile=(t,i,h,s)=>`<div class="tile" data-t="${t}"><div class="ic">${i}</div><b>${h}</b><div class="m">${s}</div></div>`;
+ return`<div class="dogs">${dogs}</div><h2>👀</h2><div class="grid">`
+  +tile('Today','✅',`🍽️ ${done}/${meals.length}`,`🛁 ${due} due`)
+  +tile('Health','🏥',od?`🔴 ${od}`:'🟢 OK',nx?`${nx.i} ${fmt(nx.d)}`:'❔')
+  +tile('Weight','⚖️',D.Pets.map(p=>{const w=latest(p.Name);return w.l?w.l.Kg+arrow(w.d):'—'}).join(' · '),'kg')
+  +tile('AI','🤖','✨','Ask')+`</div><h2>⏭️</h2>`
+  +(it.slice(0,4).map(tItem).join('')||'<div class="card m">❔ 📅</div>')
+  +`<h2>🚨</h2><div class="card">${nearby()}</div>`;
 }
-const nearby=()=>`<div class="acts"><a class="btn" target="_blank" rel="noopener" href="${M('24 hour emergency vet')}">🚨 24h vet near me</a><a class="btn o" target="_blank" rel="noopener" href="${M('veterinary clinic')}">🏥 Vets near me</a></div>`;
 
+const chk=(k,key,on,html,r,sh,x)=>`<div class="ck ${on?'on':''}" data-k="${E(k+'|'+key)}"><span class="box">${on?'✅':'⬜'}</span><div class="g">${html}</div>${x||''}${ico('r',sh+'|'+r._row,'📅')}${pin?ico('e',sh+'|'+r._row,'✏️'):''}</div>`;
+function today_(){
+ const d=td(),meals=D.Feeding.filter(mine),cares=D.Care.filter(mine),done=meals.filter(r=>isDone('Feed',fk(r),d)).length;
+ let o=chips()+`<div class="card row"><b>🍽️ ${done}/${meals.length}</b><div class="bar"><i style="width:${meals.length?done*100/meals.length:0}%"></i></div></div>`;
+ const order=['Morning','Noon','Evening','Snack'];
+ order.concat([...new Set(meals.map(r=>r.Meal))].filter(m=>!order.includes(m))).forEach(m=>{
+  const rs=meals.filter(r=>r.Meal==m);if(!rs.length)return;
+  o+=`<h2>${MI[m]||'🍽️'} ${E(m)}</h2>`+rs.map(r=>chk('Feed',fk(r),isDone('Feed',fk(r),d),dot(r.Pet)+` <b>${E(r.Food)}</b> <span class="m">${E(r.Amount)}${r.Notes?' · '+E(r.Notes):''}</span>`,r,'Feeding')).join('');
+ });
+ if(pin)o+='<div class="acts"><button class="o s" data-e="Feeding|0">＋ 🍽️</button></div>';
+ const cs_=cares.map(r=>{const k=ck(r),v=intv(r.Details),l=lastDone('Care',k),nx=v?(l?addDays(l,v):d):'';return{r,k,nx,n:nx?dd(nx):null}}).sort((a,b)=>(a.n==null)-(b.n==null)||a.n-b.n);
+ o+='<h2>🛁</h2>'+cs_.map(c=>chk('Care',c.k,isDone('Care',c.k,d),dot(c.r.Pet)+` <b>${CI[c.r.Task]||'✅'} ${E(c.r.Task)}</b> <span class="m">🔁 ${E(c.r.Details||'—')}</span>`,c.r,'Care',c.n==null?'':badge(c.n<=0?['⏰'+(c.n<0?' '+(-c.n)+'d':''),'var(--r)']:['⏳ '+c.n+'d','var(--g)']))).join('');
+ if(pin)o+='<div class="acts"><button class="o s" data-e="Care|0">＋ 🛁</button></div>';
+ return o;
+}
+
+const seg=()=>'<div class="seg">'+[['tl','⏳'],['rec','💉'],['vis','🩺']].map(s=>`<span class="${hv==s[0]?'on':''}" data-hv="${s[0]}">${s[1]}</span>`).join('')+'</div>';
+function health(){
+ let o=chips()+seg();const fl=items().filter(x=>pet=='All'||x.p==pet);
+ if(hv=='tl'){
+  const dated=fl.filter(x=>x.d).sort((a,b)=>a.d>b.d?1:-1),none=fl.filter(x=>!x.d),used=new Set();
+  [['🔴',x=>dd(x.d)<0],['🟠 7d',x=>dd(x.d)<=7],['🟡 30d',x=>dd(x.d)<=30],['🟢',x=>1]].forEach(([h,f])=>{const rs=dated.filter(x=>!used.has(x)&&f(x));rs.forEach(x=>used.add(x));if(rs.length)o+=`<h2>${h}</h2><div class="tl">${rs.map(tItem).join('')}</div>`});
+  if(none.length)o+='<h2>❔</h2>'+none.map(tItem).join('');
+  return o+(fl.length?'':'<div class="card m">📭</div>');
+ }
+ if(hv=='rec')return o+D.Health.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>(a['Next Due']||'9')>(b['Next Due']||'9')?1:-1).map(r=>`<div class="card row">${dot(r.Pet)}<div class="g"><b>${TI[r.Type]||'📌'} ${E(r.Item||r.Type)}</b><div class="m">📅 ${fmt(r.Date)} · ⏭️ ${fmt(r['Next Due'])}${r.Clinic?' · 🏥 '+E(r.Clinic):''}${r.Notes?'\n📝 '+E(r.Notes):''}</div></div>${th(r.Photo)}${badge(hs(r))}${pin?ico('e','Health|'+r._row,'✏️'):''}</div>`).join('');
+ return o+D.Visits.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>a.Date<b.Date?1:-1).map(r=>`<div class="card"><div class="row">${dot(r.Pet)}<div class="g"><b>${RI[r.Reason]||'🩺'} ${E(r.Reason)}</b> <span class="m">${fmt(r.Date)}</span><div class="m">🏥 ${E(r.Clinic||'—')}</div></div>${th(r.Report)}${pin?ico('e','Visits|'+r._row,'✏️'):''}</div>${[['🔎',r.Diagnosis],['💬',r.Advice],['💊',r.Medication],['⏭️',r['Next Appt']&&fmt(r['Next Appt'])]].filter(x=>x[1]).map(x=>`<div class="m">${x[0]} ${E(x[1])}</div>`).join('')}</div>`).join('')||'<div class="card m">📭</div>';
+}
+
+function weight(){
+ const rows=D.Weight.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>a.Date<b.Date?1:-1);
+ return chips()+'<div class="card"><canvas id="c"></canvas></div><div class="acts"><button class="o s" data-r="Weight|0">⏰ 🔁</button></div>'+rows.map(r=>`<div class="card row">${dot(r.Pet)}<b class="g">${r.Kg} kg</b><span class="m">${fmt(r.Date)}</span>${pin?ico('e','Weight|'+r._row,'✏️'):''}</div>`).join('');
+}
 function clinics(){
  return'<div class="card">'+nearby()+'</div>'+D.Clinics.map(c=>{
   const wa=String(c.WhatsApp||'').replace(/\D/g,''),ph=String(c.Phone||'').replace(/[^\d+]/g,''),web=/^https?:\/\//.test(c.Website)?c.Website:'',mp=/^https?:\/\//.test(c['Maps Link'])?c['Maps Link']:M(c.Name+' '+c.Area);
-  return`<div class="card"><div class="row"><b class="g">${E(c.Name)}</b>${pin?`<button class="o s" data-e="Clinics|${c._row}">✏️</button>`:''}</div><div class="m">${E(c.Area)}\n${E(c.Hours)}\n\n${E(c.Notes)}</div><div class="acts">${ph?`<a class="btn" target="_top" href="tel:${ph}">📞 Call</a>`:''}${wa?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 WhatsApp</a>`:''}${web?`<a class="btn o" target="_blank" rel="noopener" href="${E(web)}">🌐 Website</a>`:''}<a class="btn o" target="_blank" rel="noopener" href="${E(mp)}">📍 Maps</a></div></div>`}).join('');
+  return`<div class="card"><div class="row"><b class="g">🏥 ${E(c.Name)}</b>${pin?ico('e','Clinics|'+c._row,'✏️'):''}</div><div class="m">📍 ${E(c.Area)}\n🕒 ${E(c.Hours)}\n\n📝 ${E(c.Notes)}</div><div class="acts">${ph?`<a class="btn ib" target="_top" href="tel:${ph}">📞</a>`:''}${wa?`<a class="btn ib" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬</a>`:''}${web?`<a class="btn ib o" target="_blank" rel="noopener" href="${E(web)}">🌐</a>`:''}<a class="btn ib o" target="_blank" rel="noopener" href="${E(mp)}">📍</a></div></div>`}).join('');
 }
-
+const md=a=>E(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^[*\-] /gm,'• ').replace(/\n/g,'<br>');
+function ai(){
+ return`<div class="card"><b>🤖 ✨</b><div class="chips">${QS.map((q,i)=>`<span class="chip" data-q="${i}">${q[0]}</span>`).join('')}</div><textarea id="aq" rows="2" placeholder="💬 ?"></textarea><div class="acts"><button id="ask">🚀</button>${pin?'':'<span class="m">🔒</span>'}</div></div><div id="ao">${chat.map(c=>`<div class="card"><div class="m">💬 ${E(c.q)}</div><div class="ans">${md(c.a)}</div></div>`).join('')}</div><div class="m" style="text-align:center">🩺 ≠ vet · 🚨 if worried</div>`;
+}
+function ask(q){
+ q=(q||'').trim();if(!q||busy)return;if(!pin)return unlock(()=>ask(q));busy=true;
+ $('#ao').insertAdjacentHTML('afterbegin','<div class="card" id="ld"><span class="spin"></span> 🤔</div>');
+ call('askAI',q,pin).then(a=>{busy=false;chat.unshift({q,a});render()},e=>{busy=false;const l=$('#ld');if(l)l.innerHTML='⚠️ '+E(e.message||e)});
+}
 function wchart(){
+ if(!window.Chart){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';s.onload=()=>{if(tab=='Weight')wchart()};document.head.appendChild(s);return}
  const ds=[...new Set(D.Weight.map(r=>r.Date))].sort();
- ch.push(new Chart($('#c'),{type:'line',data:{labels:ds,datasets:D.Pets.filter(p=>pet=='All'||p.Name==pet).map((p,i)=>({label:p.Name,spanGaps:true,borderColor:['#d9772b','#2e86de'][i%2],data:ds.map(d=>{const x=D.Weight.find(r=>r.Pet==p.Name&&r.Date==d);return x?x.Kg:null})}))},options:{scales:{y:{title:{display:true,text:'kg'}}}}}));
+ ch.push(new Chart($('#c'),{type:'line',data:{labels:ds.map(fmt),datasets:D.Pets.filter(p=>pet=='All'||p.Name==pet).map(p=>({label:p.Name,spanGaps:true,borderColor:pc(p.Name),data:ds.map(d=>{const x=D.Weight.find(r=>r.Pet==p.Name&&r.Date==d);return x?x.Kg:null})}))},options:{scales:{y:{title:{display:true,text:'kg'}}}}}));
 }
-function fchart(){
- const t={};D.Feeding.forEach(r=>{const k=r.Pet||'?';t[k]=(t[k]||0)+(parseFloat(r.Amount)||0)});
- ch.push(new Chart($('#c'),{type:'bar',data:{labels:Object.keys(t),datasets:[{data:Object.values(t),backgroundColor:'#d9772b'}]},options:{plugins:{legend:{display:false}}}}));
-}
-
 function render(){
  $('#nav').innerHTML=TABS.map(t=>`<a class="${t[0]==tab?'on':''}" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</a>`).join('');
  ch.forEach(c=>c.destroy());ch=[];
- $('#lock').textContent=pin?'🔓 Editing':'🔒 Edit';
- $('#sub').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
- $('#v').innerHTML=tab=='home'?home():tab=='Clinics'?clinics():list(tab);
- const f=$('#fab');f.hidden=!(pin&&tab!='home');f.dataset.e=tab+'|0';
- if(window.Chart){if(tab=='Weight')wchart();if(tab=='Feeding')fchart()}
+ $('#lock').textContent=pin?'🔓':'🔒';
+ $('#sub').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+ $('#v').innerHTML=({home,Today:today_,Health:health,Weight:weight,Clinics:clinics,AI:ai}[tab])();
+ const f=$('#fab'),t=tab=='Health'?(hv=='vis'?'Visits':'Health'):tab=='Weight'||tab=='Clinics'?tab:'';
+ f.hidden=!(pin&&t);f.dataset.e=t+'|0';
+ if(tab=='Weight')wchart();
 }
 
-/* ---------- edit form (dropdowns, photo) ---------- */
-const lk=(sh,k,r)=>({Feeding:{Meal:'Meal',Food:'Food',Amount:'Amount',Notes:'Feeding Notes'},Health:{Type:'Type',Item:'Item:'+r.Type},Care:{Task:'Task',Details:'Details:'+r.Task}}[sh]||{})[k];
+/* ---------- edit form ---------- */
+const lk=(sh,k,r)=>({Feeding:{Meal:'Meal',Food:'Food',Amount:'Amount',Notes:'Feeding Notes'},Health:{Type:'Type',Item:'Item:'+r.Type},Care:{Task:'Task',Details:'Details:'+r.Task},Visits:{Reason:'Reason'}}[sh]||{})[k];
 function fld(sh,k,r){
  const v=r[k]==null?'':r[k],o=LS[lk(sh,k,r)];
- if(k=='Photo')return`<div class="ph">${v?th(v,'pv',false):'<div class="pv e">🐾</div>'}<input type="hidden" name="Photo" value="${E(v)}"><label class="btn o s">📷 ${v?'Change':'Add'} photo<input type="file" id="pf" accept="image/*" hidden></label>${v?'<button type="button" class="o s" id="pr">Remove</button>':''}</div>`;
- if(k=='Pet')return`<select name="Pet"><option value="">${sh=='Care'?'Both dogs':'Choose…'}</option>${pets().map(p=>`<option ${p==v?'selected':''}>${E(p)}</option>`).join('')}</select>`;
+ if(k=='Photo'||k=='Report')return`<div class="ph">${v?th(v,'pv',false):'<div class="pv e">🐾</div>'}<input type="hidden" name="${k}" value="${E(v)}"><label class="btn o s">📷<input type="file" id="pf" data-f="${k}" accept="image/*" hidden></label>${v?`<button type="button" class="o s" id="pr" data-f="${k}">🗑️</button>`:''}</div>`;
+ if(k=='Pet')return`<select name="Pet"><option value="">${sh=='Care'?'🐶🐶':'—'}</option>${pets().map(p=>`<option ${p==v?'selected':''}>${E(p)}</option>`).join('')}</select>`;
  if(k=='Clinic')return`<select name="Clinic"><option value=""></option>${D.Clinics.map(c=>`<option ${c.Name==v?'selected':''}>${E(c.Name)}</option>`).join('')}</select>`;
- if(o){const ino=v&&!o.includes(v);return`<select name="${k}" data-k="${k}"><option value="">Choose…</option>${o.map(x=>`<option ${x==v?'selected':''}>${E(x)}</option>`).join('')}<option value="__o" ${ino?'selected':''}>Other…</option></select><input name="${k}__o" placeholder="Type your own" value="${ino?E(v):''}" ${ino?'':'hidden'}>`}
- if(/Date|Birthday|Due/.test(k))return`<input name="${k}" type="date" value="${E(v)}">`+(k=='Next Due'?'<div class="acts">'+[['+1 month',1],['+3 months',3],['+6 months',6],['+1 year',12]].map(x=>`<button type="button" class="o s" data-mo="${x[1]}">${x[0]}</button>`).join('')+'</div>':'');
+ if(o){const ino=v&&!o.includes(v);return`<select name="${k}" data-k="${k}"><option value="">—</option>${o.map(x=>`<option ${x==v?'selected':''}>${E(x)}</option>`).join('')}<option value="__o" ${ino?'selected':''}>✏️ …</option></select><input name="${k}__o" placeholder="✏️" value="${ino?E(v):''}" ${ino?'':'hidden'}>`}
+ if(/Date|Birthday|Due|Appt/.test(k))return`<input name="${k}" type="date" value="${E(v)}">`+(/Due|Appt/.test(k)?'<div class="acts">'+[['+2w',0.5],['+1m',1],['+3m',3],['+6m',6],['+1y',12]].map(x=>`<button type="button" class="o s" data-mo="${x[1]}" data-nf="${k}">${x[0]}</button>`).join('')+'</div>':'');
  if(k=='Kg')return`<input name="Kg" type="number" step="0.05" inputmode="decimal" value="${E(v)}">`;
- if(/Notes|Details|Hours/.test(k))return`<textarea name="${k}" rows="3">${E(v)}</textarea>`;
+ if(/Notes|Details|Hours|Diagnosis|Advice/.test(k))return`<textarea name="${k}" rows="3">${E(v)}</textarea>`;
  return`<input name="${k}" value="${E(v)}">`;
 }
 function collect(){
- const f=$('#f'),fd=new FormData(f),o={_row:cr};
- H[cs].forEach(k=>{let v=fd.get(k);if(v=='__o')v=fd.get(k+'__o')||'';o[k]=v==null?'':v});
- return o;
+ const fd=new FormData($('#f')),o={_row:cr};
+ H[cs].forEach(k=>{let v=fd.get(k);if(v=='__o')v=fd.get(k+'__o')||'';o[k]=v==null?'':v});return o;
 }
 const done=()=>{$('#dlg').close();load()},fail=e=>alert(e.message||e);
 function edit(sh,row,keep){
- cs=sh;cr=row;
- const r=Object.assign({},keep||D[sh].find(x=>x._row==row)||{});
- if(!row&&!keep){if(H[sh].includes('Date'))r.Date=iso(today());if(pet!='All'&&H[sh].includes('Pet'))r.Pet=pet}
- const ks=[...H[sh]].sort((a,b)=>(b=='Photo')-(a=='Photo')||(b=='Pet')-(a=='Pet'));
- $('#dlg').innerHTML=`<form id="f"><b>${row?'Edit':'Add'} · ${sh}</b>${ks.map(k=>`<div class="fl">${E(k)}</div>${fld(sh,k,r)}`).join('')}<div class="acts"><button>Save</button>${row?'<button type="button" class="o" id="del">Delete</button>':''}<button type="button" class="o" id="x">Cancel</button></div></form>`;
+ cs=sh;cr=row;const r=Object.assign({},keep||D[sh].find(x=>x._row==row)||{});
+ if(!row&&!keep){if(H[sh].includes('Date'))r.Date=td();if(pet!='All'&&H[sh].includes('Pet'))r.Pet=pet}
+ const ks=[...H[sh]].sort((a,b)=>(b=='Pet')-(a=='Pet'));
+ $('#dlg').innerHTML=`<form id="f"><b>${row?'✏️':'＋'} ${sh}</b>${ks.map(k=>`<div class="fl">${FI[k]||''} ${E(k)}</div>${fld(sh,k,r)}`).join('')}<div class="acts"><button>💾</button>${row?'<button type="button" class="o" id="del">🗑️</button>':''}<button type="button" class="o" id="x">✖️</button></div></form>`;
  $('#f').onsubmit=e=>{e.preventDefault();call('saveRow',sh,collect(),pin).then(done,fail)};
  $('#x').onclick=()=>$('#dlg').close();
- if(row)$('#del').onclick=()=>{if(confirm('Delete this row?'))call('deleteRow',sh,row,pin).then(done,fail)};
+ if(row)$('#del').onclick=()=>{if(confirm('🗑️ ?'))call('deleteRow',sh,row,pin).then(done,fail)};
  if(!$('#dlg').open)$('#dlg').showModal();
 }
 function resize(file,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8).split(',')[1])};i.src=r.result};r.readAsDataURL(file)}
 $('#dlg').addEventListener('change',e=>{
  const t=e.target;
- if(t.id=='pf'&&t.files[0]){t.closest('.ph').insertAdjacentHTML('beforeend','<span class="m">Uploading…</span>');resize(t.files[0],b=>call('uploadPhoto',b,cs+'-'+Date.now(),pin).then(u=>{const o=collect();o.Photo=u;edit(cs,cr,o)},fail))}
+ if(t.id=='pf'&&t.files[0]){const f=t.dataset.f;t.closest('.ph').insertAdjacentHTML('beforeend','<span class="spin"></span>');resize(t.files[0],b=>call('uploadPhoto',b,cs+'-'+Date.now(),pin).then(u=>{const o=collect();o[f]=u;edit(cs,cr,o)},fail))}
  else if(t.dataset.k){
-  if(t.value=='__o'){t.nextElementSibling.hidden=false}else if(t.nextElementSibling&&t.nextElementSibling.name==t.name+'__o'){t.nextElementSibling.hidden=true}
+  if(t.value=='__o')t.nextElementSibling.hidden=false;else if(t.nextElementSibling&&t.nextElementSibling.name==t.name+'__o')t.nextElementSibling.hidden=true;
   if(t.dataset.k=='Type'||t.dataset.k=='Task'){const o=collect();if(cs=='Health')o.Item='';else o.Details='';edit(cs,cr,o)}
  }
 });
 
-/* ---------- reminders → calendar ---------- */
+/* ---------- checklist, unlock ---------- */
+function unlock(cb){const p=prompt('🔑 PIN');if(!p)return;call('checkPin',p).then(ok=>{if(ok){pin=p;try{localStorage.setItem('pin',p)}catch(e){}render();if(cb)cb()}else alert('❌')},fail)}
+function tog(s){
+ if(!pin)return unlock(()=>tog(s));
+ const i=s.indexOf('|'),k=s.slice(0,i),key=s.slice(i+1),d=td(),on=!isDone(k,key,d);
+ if(on)D.Log.push({Date:d,Kind:k,Key:key});else D.Log=D.Log.filter(l=>!(l.Kind==k&&String(l.Key)==key&&l.Date==d));
+ render();call('logToggle',k,key,d,on,pin).then(()=>{last=''},e=>{fail(e);load()});
+}
+
+/* ---------- reminders ---------- */
 function remind(sh,row){
  const r=D[sh].find(x=>x._row==row)||{},w=r.Pet||'Woody & Bonnie',cl=D.Clinics.find(c=>c.Name==r.Clinic);
- const q={t:'',d:addDays(iso(today()),1),tm:'',rep:'',al:'1',x:''};rl=cl?cl.Name+(cl.Area?', '+cl.Area:''):'';
- if(sh=='Health'){q.t=w+' · '+(r.Item||r.Type)+' due';q.d=r['Next Due']||q.d;q.al='7,1';
-  q.x=['Pet: '+w,'Type: '+(r.Type||'-'),'Item: '+(r.Item||'-'),'Last done: '+(r.Date||'-'),r.Notes&&'Notes: '+r.Notes,cl&&'Clinic: '+cl.Name+(cl.Area?' ('+cl.Area+')':''),cl&&cl.Phone&&'Phone: '+cl.Phone,cl&&cl.Hours&&'Hours: '+cl.Hours,cl&&'Maps: '+M(cl.Name+' '+cl.Area)].filter(Boolean).join('\n')}
- else if(sh=='Feeding'){q.t='Feed '+w+' · '+r.Meal;q.tm={Morning:'08:00',Noon:'13:00',Evening:'19:00'}[r.Meal]||'12:00';q.rep='FREQ=DAILY';q.al='';q.x=['Pet: '+w,'Meal: '+r.Meal,'Food: '+(r.Food||'-'),'Amount: '+(r.Amount||'-'),r.Notes&&'Notes: '+r.Notes].filter(Boolean).join('\n')}
- else if(sh=='Care'){q.t=w+' · '+r.Task;q.x=['Pet: '+w,'Task: '+r.Task,'Details: '+(r.Details||'-')].join('\n')}
- else{q.t='Weigh Woody & Bonnie';q.rep='FREQ=WEEKLY';q.tm='09:00';q.x='Weekly weigh-in. Record the weights in the handbook.'}
+ const q={t:'',d:addDays(td(),1),tm:'',rep:'',al:'1',x:''};rl=cl?cl.Name+(cl.Area?', '+cl.Area:''):'';
+ const cd=cl?['Clinic: '+cl.Name+(cl.Area?' ('+cl.Area+')':''),cl.Phone&&'Phone: '+cl.Phone,cl.Hours&&'Hours: '+cl.Hours,'Maps: '+M(cl.Name+' '+cl.Area)]:[];
+ if(sh=='Health'){q.t='🏥 '+w+' · '+(r.Item||r.Type);q.d=r['Next Due']||q.d;q.al='7,1';q.x=['Pet: '+w,'Type: '+(r.Type||'-'),'Item: '+(r.Item||'-'),'Last done: '+(r.Date||'-'),r.Notes&&'Notes: '+r.Notes].concat(cd).filter(Boolean).join('\n')}
+ else if(sh=='Visits'){q.t='🏥 '+w+' · appointment';q.d=r['Next Appt']||q.d;q.al='1';q.x=['Pet: '+w,'Reason: '+(r.Reason||'-'),r.Advice&&'Last advice: '+r.Advice].concat(cd).filter(Boolean).join('\n')}
+ else if(sh=='Feeding'){q.t='🍽️ '+w+' · '+r.Meal;q.tm={Morning:'08:00',Noon:'13:00',Evening:'19:00'}[r.Meal]||'12:00';q.rep='FREQ=DAILY';q.al='';q.x=['Food: '+(r.Food||'-'),'Amount: '+(r.Amount||'-'),r.Notes&&'Notes: '+r.Notes].filter(Boolean).join('\n')}
+ else if(sh=='Care'){q.t=(CI[r.Task]||'✅')+' '+w+' · '+r.Task;q.x='Task: '+r.Task+'\nDetails: '+(r.Details||'-')}
+ else{q.t='⚖️ Weigh Woody & Bonnie';q.rep='FREQ=WEEKLY';q.tm='09:00';q.x='Weekly weigh-in.'}
  q.x+='\n\nHandbook: '+U;
- $('#dlg').innerHTML=`<form id="rf"><b>📅 Reminder</b><div class="fl">Title</div><input id="rt" value="${E(q.t)}"><div class="fl">Date</div><input id="rd" type="date" value="${q.d}"><div class="fl">Time (leave empty for all-day)</div><input id="rm" type="time" value="${q.tm}"><div class="fl">Repeat</div><select id="rr">${REP.map(x=>`<option value="${x[0]}" ${x[0]==q.rep?'selected':''}>${x[1]}</option>`).join('')}</select><div class="fl">Alert (iPhone Calendar file)</div><select id="ra">${ALR.map(x=>`<option value="${x[0]}" ${x[0]==q.al?'selected':''}>${x[1]}</option>`).join('')}</select><div class="fl">Details</div><textarea id="rx" rows="7">${E(q.x)}</textarea><div class="acts"><button type="button" id="ri">📅 iPhone Calendar</button><button type="button" class="o" id="rg">Google Calendar</button><button type="button" class="o" id="x">Close</button></div></form>`;
+ $('#dlg').innerHTML=`<form id="rf2"><b>📅</b><div class="fl">🏷️</div><input id="rt" value="${E(q.t)}"><div class="fl">📅</div><input id="rd" type="date" value="${q.d}"><div class="fl">🕒 (empty = all-day)</div><input id="rm" type="time" value="${q.tm}"><div class="fl">🔁</div><select id="rr">${REP.map(x=>`<option value="${x[0]}" ${x[0]==q.rep?'selected':''}>${x[1]}</option>`).join('')}</select><div class="fl">🔔</div><select id="ra">${ALR.map(x=>`<option value="${x[0]}" ${x[0]==q.al?'selected':''}>${x[1]}</option>`).join('')}</select><div class="fl">📝</div><textarea id="rx" rows="6">${E(q.x)}</textarea><div class="acts"><button type="button" id="ri">🍎 Calendar</button><button type="button" class="o" id="rg">📆 Google</button><button type="button" class="o" id="x">✖️</button></div></form>`;
  const g=()=>({title:$('#rt').value,date:$('#rd').value,time:$('#rm').value,rep:$('#rr').value,alerts:$('#ra').value,desc:$('#rx').value.slice(0,900),loc:rl});
  $('#x').onclick=()=>$('#dlg').close();
- $('#ri').onclick=()=>{const p=g();if(!p.date)return alert('Pick a date');window.open(U+'?'+new URLSearchParams(Object.assign({ics:1},p)),'_blank')};
- $('#rg').onclick=()=>{const p=g();if(!p.date)return alert('Pick a date');const d=p.date.replace(/-/g,''),e=p.time?(+p.time.slice(0,2)+1)%24:0;
+ $('#ri').onclick=()=>{const p=g();if(!p.date)return alert('📅 ?');window.open(U+'?'+new URLSearchParams(Object.assign({ics:1},p)),'_blank')};
+ $('#rg').onclick=()=>{const p=g();if(!p.date)return alert('📅 ?');const d=p.date.replace(/-/g,''),e=p.time?(+p.time.slice(0,2)+1)%24:0;
   const dates=p.time?d+'T'+p.time.replace(':','')+'00/'+d+'T'+String(e).padStart(2,'0')+p.time.slice(3,5)+'00':d+'/'+addDays(p.date,1).replace(/-/g,'');
   window.open('https://calendar.google.com/calendar/render?'+new URLSearchParams(Object.assign({action:'TEMPLATE',text:p.title,dates:dates,details:p.desc,location:p.loc},p.rep?{recur:'RRULE:'+p.rep}:{})),'_blank')};
  $('#dlg').showModal();
@@ -210,30 +257,34 @@ function remind(sh,row){
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
- if(e.target.id=='rt0')return load();
- if(e.target.id=='pr'){const o=collect();o.Photo='';return edit(cs,cr,o)}
- const i=e.target.closest('[data-img]');if(i)return window.open(i.dataset.img,'_blank');
- const m=e.target.closest('[data-mo]');if(m){const f=$('#f');f.elements['Next Due'].value=addMo(f.elements['Date']?f.elements['Date'].value:'',+m.dataset.mo);return}
- const t=e.target.closest('[data-p],[data-r],[data-e],[data-t]');if(!t)return;
- if(t.dataset.e){const p=t.dataset.e.split('|');return edit(p[0],+p[1])}
- if(t.dataset.r){const p=t.dataset.r.split('|');return remind(p[0],+p[1])}
- if(t.dataset.p)pet=t.dataset.p;
- if(t.dataset.t){tab=t.dataset.t;window.scrollTo(0,0)}
+ const g=e.target;
+ if(g.id=='rt0'||g.id=='rf'){if(!D.Pets)$('#v').innerHTML='<div class="sk"></div><div class="sk"></div>';return load()}
+ if(g.id=='ask')return ask($('#aq').value);
+ if(g.id=='pr'){const o=collect();o[g.dataset.f]='';return edit(cs,cr,o)}
+ const i=g.closest('[data-img]');if(i)return window.open(i.dataset.img,'_blank');
+ const m=g.closest('[data-mo]');if(m){const f=$('#f'),base=f.elements.Date&&f.elements.Date.value||td(),n=+m.dataset.mo;f.elements[m.dataset.nf].value=n<1?addDays(base,14):addMo(base,n);return}
+ const t=g.closest('[data-q],[data-hv],[data-p],[data-r],[data-e],[data-k],[data-t]');if(!t)return;
+ const d=t.dataset;
+ if(d.q!=null)return ask(QS[+d.q][1]);
+ if(d.e){const p=d.e.split('|');return p[0]?edit(p[0],+p[1]):0}
+ if(d.r){const p=d.r.split('|');return remind(p[0],+p[1])}
+ if(d.k)return tog(d.k);
+ if(d.hv)hv=d.hv;
+ if(d.p)pet=d.p;
+ if(d.t){tab=d.t;window.scrollTo(0,0)}
  render();
 });
-$('#lock').onclick=()=>{
- if(pin){pin=null;try{sessionStorage.removeItem('pin')}catch(e){}render();return}
- const p=prompt('Edit PIN');if(!p)return;
- call('checkPin',p).then(ok=>{if(ok){pin=p;try{sessionStorage.setItem('pin',p)}catch(e){}render()}else alert('Wrong PIN')},fail);
-};
-function apply(r){D=r.data;H=r.headers;LS=r.lists||{};U=r.url||API;render()}
+$('#lock').onclick=()=>{if(pin){pin=null;try{localStorage.removeItem('pin')}catch(e){}render()}else unlock()};
+$('#fab').onclick=()=>{const p=$('#fab').dataset.e.split('|');edit(p[0],0)};
+
+/* ---------- loading: show cached data instantly, refresh in background ---------- */
+function apply(r){const s=JSON.stringify(r);if(s===last)return;last=s;D=r.data;H=r.headers;LS=r.lists||{};U=r.url||API;['Log','Visits'].forEach(k=>{D[k]=D[k]||[];H[k]=H[k]||[]});render()}
 function load(){
- try{const c=JSON.parse(localStorage.getItem('wb'));if(c&&!D.Pets)apply(c)}catch(e){}
- const wd=setTimeout(()=>{if(!D.Pets)$('#v').innerHTML='<div class="card"><b>Still loading…</b><div class="m">No answer from the server. In Apps Script run authorize once and approve access, then Deploy → Manage deployments → Edit → New version. Then reopen.</div><div class="acts"><button id="rt0">Try again</button></div></div>'},12000);
+ try{const c=localStorage.getItem('wb');if(c&&!D.Pets)apply(JSON.parse(c))}catch(e){}
+ const wd=setTimeout(()=>{if(!D.Pets)$('#v').innerHTML='<div class="card"><b>⏳ …</b><div class="m">No answer yet. Check the Apps Script web app (access: Anyone, latest version, authorize done).</div><div class="acts"><button id="rt0">🔄</button></div></div>'},12000);
  call('getAll').then(r=>{clearTimeout(wd);try{localStorage.setItem('wb',JSON.stringify(r))}catch(e){}apply(r)},e=>{clearTimeout(wd);
-  if(D.Pets)$('#sub').textContent='⚠️ Could not refresh. Showing saved data';
-  else $('#v').innerHTML='<div class="card"><b>Could not load</b><div class="m">'+E(e.message||e)+'</div><div class="acts"><button id="rt0">Try again</button></div></div>'});
+  if(D.Pets)$('#sub').textContent='⚠️ offline';else $('#v').innerHTML='<div class="card"><b>⚠️</b><div class="m">'+E(e.message||e)+'</div><div class="acts"><button id="rt0">🔄</button></div></div>'});
 }
-window.addEventListener('error',e=>{if(!D.Pets)$('#v').innerHTML='<div class="card"><b>Page error</b><div class="m">'+E(e.message)+'</div></div>'});
+window.addEventListener('error',e=>{if(!D.Pets)$('#v').innerHTML='<div class="card"><b>⚠️ Page error</b><div class="m">'+E(e.message)+'</div></div>'});
 load();
 </script></body></html>
