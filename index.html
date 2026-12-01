@@ -4,107 +4,109 @@
 <title>Woody &amp; Bonnie</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#15202b">
+<meta name="theme-color" content="#e8f2ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Woody &amp; Bonnie">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="config.js" onerror="void 0"></script>
 <style>
-:root{--bg:#eef1ec;--paper:#fff;--ink:#15202b;--mute:#5d6b78;--line:#dfe5e0;--ok:#1f9d6b;--bad:#e5484d;--soon:#b87400;--r:22px;--disp:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0f151b;--paper:#18212a;--ink:#edf1f4;--mute:#97a5b1;--line:#27323c;--soon:#f0b429}}
-*{box-sizing:border-box}html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,-apple-system,sans-serif;padding-bottom:104px}
+:root{--bg:#e8f2ff;--paper:#fff;--ink:#10294a;--mute:#4a6182;--bd:#10294a;--sun:#ffc82e;--orc:#b7a3ff;--mint:#0a7b55;--bad:#d93a2a;--track:#c9dcf5;--sh:#10294a;--bw:2.5px;--r:20px;
+--disp:'Baloo 2','Avenir Next Rounded',system-ui,'PingFang SC','Noto Sans SC',sans-serif;--sans:'DM Sans',system-ui,-apple-system,'PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1a30;--paper:#13294a;--ink:#eaf2ff;--mute:#9db3d1;--bd:#5b7fb0;--track:#27456f;--mint:#3ddc97;--bad:#ff7a6b;--sh:#050d1a}.bd.g{color:#06281c}.bd.r,.btn.bad{color:#2b0a07}}
+*{box-sizing:border-box;min-width:0}html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid #3e63dd;outline-offset:2px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 2px}
-#greet{font:800 22px/1 var(--disp);letter-spacing:-.02em}
-.tools{display:flex;gap:8px}.rb{width:42px;height:42px;border-radius:50%;border:0;background:var(--paper);font-size:18px;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
-#add{background:var(--ink);color:var(--bg);font-size:24px;line-height:1}
-main{padding:0 14px}
-h2{font:800 17px/1.2 var(--disp);margin:20px 4px 8px;letter-spacing:-.01em}
-.m{color:var(--mute);font-size:13.5px;white-space:pre-line}.g{flex:1;min-width:0}
-.row{display:flex;align-items:center;gap:12px}
-/* collar tags */
-.tags{display:flex;gap:14px;padding:22px 2px 6px;position:relative}
-.tags:before{content:"";position:absolute;left:-14px;right:-14px;top:12px;height:8px;background:var(--ink);border-radius:8px}
-.tag{flex:1;background:var(--pc);color:var(--pt);border-radius:10px 10px 30px 30px;padding:38px 8px 16px;text-align:center;position:relative;transform-origin:50% 0;cursor:pointer;min-width:0}
-.tag:before{content:"";position:absolute;top:13px;left:50%;width:15px;height:15px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px #0005}
-.tag b{display:block;font:800 25px/1.1 var(--disp);letter-spacing:-.02em}.tag span{display:block;font-size:14px;font-weight:600}
-.first .tag{animation:swing 1.2s ease-out both}.first .tag+.tag{animation-delay:.14s}
-@keyframes swing{0%{transform:rotate(-10deg)}30%{transform:rotate(6deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(1deg)}100%{transform:none}}
-.av{width:78px;height:78px;border-radius:50%;object-fit:cover;margin:0 auto 6px;display:grid;place-items:center;background:#fff4;font-size:36px;box-shadow:0 0 0 3px #fff8}
-.tag .ed{position:absolute;right:10px;bottom:8px;font-size:15px}
-/* sheets & rows */
-.box{background:var(--paper);border-radius:var(--r);padding:2px 16px;margin:8px 0}
-.box.p{padding:14px 16px}
-.ck{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck:last-child{border:0}
-.cb{width:34px;height:34px;border-radius:50%;border:3px solid var(--pc);display:grid;place-items:center;flex:none;font-weight:800;color:var(--pt);font-size:17px}
-.ck.on .cb{background:var(--pc)}.ck.on .cb:after{content:"✓"}.ck.on .t{opacity:.5;text-decoration:line-through}
-.ck.pop .cb{animation:pop .3s ease-out}@keyframes pop{50%{transform:scale(1.28)}}
-.t{font-weight:700}.ico{font-size:18px;padding:6px;cursor:pointer;background:none;border:0}
-.bd{font:700 12px var(--disp);padding:3px 9px;border-radius:99px;background:var(--line);white-space:nowrap}
-.bd.r{background:var(--bad);color:#fff}.bd.g{background:#d3f0e3;color:#116b49}
-.prog{display:grid;gap:7px}.prog div{display:flex;align-items:center;gap:10px;font:800 15px var(--disp)}
-.pb{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;background:var(--pc);border-radius:9px;transition:width .3s}
-.pills{display:flex;gap:8px;margin:10px 0;overflow-x:auto}.pill{padding:7px 15px;border-radius:99px;background:var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;white-space:nowrap;font-weight:700}
-.pill.on{background:var(--pc,var(--ink));color:var(--pt,var(--bg));box-shadow:none}
-.seg{display:flex;gap:8px;margin:6px 0 4px}.seg span{flex:1;text-align:center;font-size:21px;padding:8px 0;border-radius:14px;background:var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer}.seg .on{background:var(--ink);box-shadow:none}
-/* timeline */
-.rail{margin:4px 0 6px 10px;border-left:3px solid var(--line);padding-left:18px}
-.nd{position:relative;display:flex;align-items:center;gap:12px;padding:9px 0}
-.nd:before{content:"";position:absolute;left:-30px;width:15px;height:15px;border-radius:50%;background:var(--pc);border:3px solid var(--bg)}
-.leaf{width:50px;flex:none;text-align:center;background:var(--paper);border-radius:12px;padding:5px 0;box-shadow:0 0 0 1px var(--line)}.leaf b{display:block;font:800 20px/1 var(--disp)}.leaf span{font-size:12px;color:var(--mute);font-weight:700}
-/* slips: visits, clinics */
-.slip{background:var(--paper);border-radius:14px;padding:12px 14px;margin:8px 0;border-left:7px solid var(--pc,var(--ink))}
-.th{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--line)}
-.btn{border:0;border-radius:14px;padding:11px 18px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;display:inline-block;cursor:pointer}
-.btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.sm{padding:7px 12px;font-size:14px}
-.btn.sos{background:var(--bad);color:#fff;font-size:18px;padding:15px 20px;flex:1;text-align:center}
-.ib{width:48px;height:48px;border-radius:50%;padding:0;display:inline-grid;place-items:center;font-size:21px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.big{font:800 32px/1 var(--disp);letter-spacing:-.03em}.big small{font-size:14px;color:var(--mute);font-weight:600}
-/* ai */
-.q{margin:12px 0 4px auto;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:18px 18px 4px 18px;max-width:88%;width:fit-content}
-.a{background:var(--paper);padding:12px 15px;border-radius:18px 18px 18px 4px;max-width:96%}
-/* dock */
-#dock{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;background:var(--ink);border-radius:28px;padding:6px;box-shadow:0 8px 24px #0005;z-index:5}
-#dock a{flex:1;text-align:center;font-size:23px;padding:8px 0;border-radius:22px;cursor:pointer;opacity:.6}
-#dock a.on{background:var(--bg);opacity:1}
+:focus-visible{outline:3px solid #1f5fd0;outline-offset:2px}
+#app{max-width:520px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 0 8px}
+#greet{font:800 24px/1.1 var(--disp)}
+.tools{display:flex;gap:10px}
+h2{font:800 19px/1.2 var(--disp);margin:22px 2px 10px}
+.m{color:var(--mute);font-size:14px;white-space:pre-line;overflow-wrap:anywhere}.g{flex:1}.row{display:flex;align-items:center;gap:12px}
+.st{background:var(--paper);border:var(--bw) solid var(--bd);border-radius:var(--r);box-shadow:0 4px 0 var(--sh);padding:14px;margin:12px 0}
+.st.flat{padding:4px 14px}
+.btn{min-height:48px;padding:0 18px;border:var(--bw) solid var(--bd);border-radius:16px;background:var(--sun);color:#10294a;font:800 16px var(--disp);box-shadow:0 3px 0 var(--sh);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.o{background:var(--paper);color:var(--ink)}.btn.bad{background:var(--bad);color:#fff}.btn.ib{width:48px;padding:0;font-size:22px}.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
+.btn.q{background:none;border-color:transparent;box-shadow:none;min-width:44px;padding:0 6px;font-size:20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+/* hero */
+.hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;cursor:pointer}
+.ring{flex:none}.ring .tr{stroke:var(--track)}.ring .pg{stroke:var(--mint);transition:stroke-dasharray .5s}.ring text{font:800 30px var(--disp);fill:var(--ink)}
+.legend{flex:1;min-width:150px;display:grid;gap:8px}
+.dg{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center}.dg b{font:800 16px var(--disp)}
+.pr{display:flex;align-items:center;gap:8px;grid-column:1/3;font:700 13px var(--sans)}.pr>span:first-child{width:24px}
+.bar{flex:1;height:16px;border:2px solid var(--bd);border-radius:10px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--pc);transition:width .3s}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--pc);color:var(--pt);border:2px solid var(--bd);display:inline-grid;place-items:center;font:800 13px var(--disp);flex:none}
+.streak{display:inline-block;margin-top:8px;font:800 15px var(--disp)}
+.dogs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dogs .st{margin:0;text-align:center;position:relative;cursor:pointer;padding:12px 8px}
+.av{width:68px;height:68px;border-radius:50%;object-fit:cover;border:var(--bw) solid var(--bd);background:var(--pc);display:grid;place-items:center;font-size:32px;margin:0 auto 6px}
+.dogs b{font:800 21px/1.1 var(--disp);display:block}.dogs span{display:block;font-size:14px;color:var(--mute);font-weight:600}.dogs .btn{position:absolute;right:4px;top:4px}
+/* lists */
+.ck{display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 0;border-bottom:2px solid var(--track);cursor:pointer}.ck:last-child{border:0}
+.cbx{width:36px;height:36px;border:var(--bw) solid var(--bd);border-radius:12px;background:var(--paper);display:grid;place-items:center;flex:none}
+.ck.on .cbx{background:var(--pc)}.ck.on .cbx:after{content:"✓";font:800 22px var(--disp);color:var(--pt)}.ck.on .t{opacity:.55;text-decoration:line-through}
+.ck.pop .cbx{animation:pop .3s ease-out}@keyframes pop{50%{transform:scale(1.25) rotate(-6deg)}}
+.t{font-weight:700}.bd{font:800 13px var(--disp);padding:3px 10px;border-radius:99px;border:2px solid var(--bd);background:var(--paper);white-space:nowrap}.bd.r{background:var(--bad);color:#fff}.bd.g{background:var(--mint);color:#fff}
+.pills{display:flex;gap:10px;margin:12px 0;overflow-x:auto;padding:2px 2px 6px}
+.pill{min-height:44px;padding:0 16px;border:var(--bw) solid var(--bd);border-radius:99px;background:var(--paper);font:800 16px var(--disp);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.pill[aria-pressed=true],.pill[aria-selected=true]{background:var(--pc,var(--sun));color:var(--pt,#10294a);box-shadow:0 3px 0 var(--sh)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.seg .pill{justify-content:center;padding:0;font-size:22px}
+.rail{margin:4px 0 6px 12px;border-left:4px solid var(--bd);padding-left:16px}
+.nd{position:relative;display:flex;align-items:center;gap:10px;padding:8px 0}
+.nd:before{content:"";position:absolute;left:-28px;width:16px;height:16px;border-radius:50%;background:var(--pc);border:3px solid var(--bd)}
+.leaf{width:52px;flex:none;text-align:center;background:var(--paper);border:2px solid var(--bd);border-radius:12px;padding:3px 0;box-shadow:0 2px 0 var(--sh)}.leaf b{display:block;font:800 20px/1.1 var(--disp)}.leaf span{font-size:12px;font-weight:700;color:var(--mute)}
+.slip{border-left:10px solid var(--pc,var(--bd))}
+.th{width:48px;height:48px;border-radius:12px;object-fit:cover;border:2px solid var(--bd);background:var(--track);display:grid;place-items:center}
+.big{font:800 30px/1 var(--disp)}.big small{font-size:14px;color:var(--mute);font-weight:700}
+.q1{margin:12px 0 4px auto;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:18px 18px 4px 18px;width:fit-content;max-width:90%}
+.a1{background:var(--paper);border:2px solid var(--bd);padding:12px 14px;border-radius:18px 18px 18px 4px}
+/* tab bar */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:var(--bw) solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{max-width:520px;margin:0 auto;display:flex}
+.tab{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 12px var(--disp);color:var(--mute);cursor:pointer;background:none;border:0}
+.tab .e{font-size:22px;line-height:1;padding:3px 16px;border-radius:14px}.tab[aria-selected=true]{color:var(--ink)}.tab[aria-selected=true] .e{background:var(--sun)}
+#fab{position:fixed;right:max(16px,calc(50% - 244px));bottom:calc(76px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;font-size:30px;z-index:6}
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end}.sheet[hidden]{display:none}
-.scrim{position:absolute;inset:0;background:#0007;opacity:0;transition:opacity .2s}
-.panel{position:relative;width:100%;max-height:90vh;overflow:auto;background:var(--paper);border-radius:28px 28px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease-out}
+.scrim{position:absolute;inset:0;background:#0009;opacity:0;transition:opacity .2s}
+.panel{position:relative;width:100%;max-width:520px;margin:0 auto;max-height:90vh;overflow:auto;background:var(--paper);border:var(--bw) solid var(--bd);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s ease-out}
 .open .scrim{opacity:1}.open .panel{transform:none}
-.grab{width:42px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
-.fl{font-size:14px;font-weight:700;margin:14px 0 4px}
-input,select,textarea{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);margin-top:2px;font-size:16px}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.menu div{background:var(--bg);border-radius:18px;text-align:center;padding:16px 0;font-size:34px;cursor:pointer}.menu small{display:block;font:700 13px Figtree;color:var(--mute)}
-.pv{width:76px;height:76px;border-radius:16px;object-fit:cover;background:var(--line);display:grid;place-items:center;font-size:30px}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:16px;opacity:0;pointer-events:none;transition:.2s;z-index:30;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+.grab{width:44px;height:6px;border-radius:6px;background:var(--bd);margin:0 auto 12px}
+label,.fl{display:block;font-weight:700;font-size:15px;margin:14px 0 4px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:14px;border:var(--bw) solid var(--bd);background:var(--bg)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:10px}.menu .btn{flex-direction:column;min-height:84px;font-size:15px;gap:0}.menu .btn span{font-size:32px;line-height:1.1}
+.pv{width:76px;height:76px;border-radius:16px;object-fit:cover;border:2px solid var(--bd);background:var(--track);display:grid;place-items:center;font-size:30px}
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;opacity:0;pointer-events:none;transition:.2s;z-index:30;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 #lb{position:fixed;inset:0;background:#000d;z-index:40;display:grid;place-items:center}#lb[hidden]{display:none}#lb img{max-width:96%;max-height:90%;border-radius:12px}
-.sk{height:96px;border-radius:var(--r);margin:12px 0;background:linear-gradient(90deg,var(--line) 25%,var(--paper) 50%,var(--line) 75%);background-size:200% 100%;animation:sh 1.2s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}@keyframes sp{to{transform:rotate(360deg)}}
+.sk{height:110px;border-radius:var(--r);margin:14px 0;background:linear-gradient(90deg,var(--track) 25%,var(--paper) 50%,var(--track) 75%);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--track);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}@keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
-<header class="top"><div id="greet">🐶</div><div class="tools"><button class="rb" id="add" hidden aria-label="Add">＋</button><button class="rb" id="rf" aria-label="Refresh">↻</button><button class="rb" id="lock" aria-label="Unlock">🔒</button></div></header>
-<main id="v"><div class="sk"></div><div class="sk"></div><div class="sk" style="height:60px"></div></main>
-<nav id="dock"></nav>
-<div class="sheet" id="sheet" hidden><div class="scrim" data-close></div><div class="panel" id="panel"></div></div>
-<div id="lb" hidden></div><div id="toast"></div>
+<div id="app">
+<header class="top"><div id="greet"></div><div class="tools"><a class="btn bad ib" id="sos" target="_blank" rel="noopener" aria-label="Emergency vet">🚨</a><button class="btn o ib" id="set" aria-label="Settings">⚙️</button></div></header>
+<main id="v"><div class="sk"></div><div class="sk"></div><div class="sk" style="height:70px"></div></main>
+</div>
+<button class="btn ib" id="fab" hidden aria-label="Add">＋</button>
+<nav aria-label="Main"><div id="tabs" role="tablist"></div></nav>
+<div class="sheet" id="sheet" hidden><div class="scrim" data-close></div><div class="panel" id="panel" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="lb" hidden></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
-const TABS=[['home','🏠','Home'],['Today','✅','Today'],['Health','🏥','Health'],['Weight','⚖️','Weight'],['Clinics','🚨','Vets'],['AI','🤖','AI']];
+const ZH={'Home':'首页','Today':'今日','Health':'健康','Vets':'兽医','AI':'智能','Weight':'体重','Timeline':'时间线','Records':'记录','Visits':'就诊','Overdue':'已逾期','This week':'本周','This month':'本月','Later':'之后','No date':'未设日期','Next up':'即将到来','Settings':'设置','Language':'语言','Unlock':'解锁','Lock':'锁定','Refresh':'刷新','Save':'保存','Cancel':'取消','Delete':'删除','Add':'添加','Edit':'编辑','Both':'两只','Meal':'餐别','Care':'护理','Record':'记录','Visit':'就诊','Vet':'兽医','Streak':'连续','Near me':'附近','Search':'搜索','Enter PIN':'输入密码','Wrong PIN':'密码错误','Saved':'已保存','Offline':'离线','Ask':'提问','Nothing here yet':'暂无内容','Weekly weigh-in':'每周称重','Morning':'早上','Noon':'中午','Evening':'晚上','Snack':'零食','Pet':'狗狗','Date':'日期','Next Due':'下次到期','Next Appt':'下次预约','Clinic':'诊所','Reason':'原因','Diagnosis':'诊断','Advice':'医嘱','Medication':'药物','Notes':'备注','Report':'报告','Photo':'照片','Food':'食物','Amount':'份量','Task':'任务','Details':'详情','Type':'类型','Item':'项目','Kg':'公斤','Name':'名字','Chinese Name':'中文名','Birthday':'生日','Area':'地区','Phone':'电话','Website':'网站','Maps Link':'地图链接','Hours':'营业时间','Kibble':'狗粮','Kibble + chicken':'狗粮+鸡肉','Wet food':'湿粮','Cooked meat':'熟肉','Treats':'零食','Add water':'加水','Small portion':'小份量','Mix with chicken':'拌鸡肉','Soak kibble':'泡软狗粮','Vaccination':'疫苗','Deworming':'驱虫','Grooming':'美容','Abnormal':'异常','Other':'其他','Rabies':'狂犬病','DHPP (5-in-1)':'五联疫苗','Bordetella (kennel cough)':'犬窝咳','Leptospirosis':'钩端螺旋体','Booster':'加强针','Internal worms':'体内驱虫','Heartworm':'心丝虫','Flea & tick':'驱跳蚤蜱虫','Combined':'综合','Bath':'洗澡','Haircut':'剪毛','Nail trim':'剪指甲','Ear cleaning':'清耳','Teeth cleaning':'洁牙','Vomiting':'呕吐','Diarrhoea':'腹泻','Limping':'跛行','Skin / itching':'皮肤/瘙痒','Ear problem':'耳朵问题','Not eating':'不吃东西','DBKL licence':'DBKL 狗牌','Blood test':'验血','Vet check-up':'兽医检查','Microchip':'芯片','Insurance renewal':'保险续期','Check-up':'检查','Illness':'生病','Injury':'受伤','Surgery':'手术','Dental':'牙科','Follow-up':'复诊','Bathing':'洗澡','Shampoo':'沐浴露','Brushing':'梳毛','Nail trimming':'剪指甲','Teeth brushing':'刷牙','Eye cleaning':'清洁眼睛','Every week':'每周','Every 2 weeks':'每两周','Every month':'每月','Daily':'每天','Every 2-3 days':'每2-3天','Weekly':'每周','Every 6 weeks':'每6周','Hypoallergenic':'低敏','Oatmeal':'燕麦','Medicated (vet advised)':'药用（兽医建议）','Puppy / gentle':'幼犬/温和','Ear cleaner + cotton pad':'洗耳液+棉片','Damp cotton only':'湿棉花','Vet-recommended solution':'兽医推荐药水','Daily wipe':'每天擦拭','Weekly wipe':'每周擦拭',
+'AI needs a free Google key':'智能助手需要免费的 Google 密钥','1. Get a key at aistudio.google.com/apikey':'1. 在 aistudio.google.com/apikey 获取密钥','2. Apps Script → Project Settings ⚙️ → Script properties → add GEMINI_KEY':'2. Apps Script → 项目设置 ⚙️ → 脚本属性 → 添加 GEMINI_KEY','3. Come back here and tap Refresh':'3. 回到这里点“刷新”','Not a vet. Urgent signs: call a clinic.':'这不是兽医。情况紧急请联系诊所。','Location is blocked':'位置权限被关闭','iPhone Settings → Privacy & Security → Location Services → On':'iPhone 设置 → 隐私与安全性 → 定位服务 → 开启','Then scroll to Safari Websites (or this app) → While Using':'然后找到“Safari 网站”（或此 App）→ 使用期间','Or search a clinic by name with 🔎':'或用 🔎 按名字搜索诊所','Open the GitHub link, not the Apps Script page':'请打开 GitHub 链接，不要用 Apps Script 页面','Clinic name':'诊所名字','Paste your web app link (ends with /exec)':'粘贴你的网页应用链接（以 /exec 结尾）','Tap again to delete':'再点一次删除','No answer yet. Check the Apps Script deployment.':'暂无响应。请检查 Apps Script 部署。','Could not load':'无法加载','Unlocked':'已解锁','Locked':'已锁定','Report':'报告'};
+let lang='en';try{lang=localStorage.getItem('lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){}
+const t=s=>lang=='zh'&&ZH[s]||s,loc=()=>lang=='zh'?'zh-CN':undefined;
 const MI={Morning:'🌅',Noon:'☀️',Evening:'🌙',Snack:'🦴'},CI={Bathing:'🛁',Shampoo:'🧴',Brushing:'🪮','Nail trimming':'💅','Ear cleaning':'👂','Teeth brushing':'🪥','Eye cleaning':'👁️'};
 const TI={Vaccination:'💉',Deworming:'🪱',Grooming:'✂️',Abnormal:'⚠️',Other:'📌'},RI={'Check-up':'🩺',Vaccination:'💉',Illness:'🤒',Injury:'🩹',Surgery:'🏥',Dental:'🦷','Follow-up':'🔁',Other:'📋'};
 const FI={Pet:'🐶',Date:'📅','Next Due':'⏭️','Next Appt':'⏭️',Clinic:'🏥',Reason:'📋',Diagnosis:'🔎',Advice:'💬',Medication:'💊',Notes:'📝',Report:'📄',Photo:'📷',Meal:'🍽️',Food:'🥣',Amount:'⚖️',Task:'✅',Details:'🔁',Type:'🏷️',Item:'🔖',Kg:'⚖️',Name:'🐾','Chinese Name':'🈶',Birthday:'🎂',Area:'📍',Phone:'📞',WhatsApp:'💬',Website:'🌐','Maps Link':'🗺️',Hours:'🕒'};
-const PCOL=[['#f4a300','#15202b'],['#3e63dd','#ffffff'],['#18a999','#ffffff']];
+const PCOL=[['#ffc82e','#10294a'],['#b7a3ff','#10294a'],['#7fd8c0','#10294a']];
 const QS=[['✨','Give a full summary of both dogs: overview, weight trend, feeding, health records and visits, upcoming dates, and any advice.'],['⏰','What is due or overdue soon, and what should I do first?'],['⚖️','Analyse the weight trend of each dog and say whether anything needs attention.'],['🍽️','Review the feeding plan for each dog and give suggestions.'],['🛁','Review the care routine and how consistently it was done, and suggest improvements.']];
-const REP=[['','No repeat'],['FREQ=DAILY','Daily'],['FREQ=WEEKLY','Weekly'],['FREQ=WEEKLY;INTERVAL=2','2 weeks'],['FREQ=MONTHLY','Monthly'],['FREQ=MONTHLY;INTERVAL=3','3 months'],['FREQ=MONTHLY;INTERVAL=6','6 months'],['FREQ=YEARLY','Yearly']];
-const ALR=[['0','Same day 9am'],['1','1 day before'],['7','1 week before'],['7,1','1 week + 1 day'],['','None']];
-let D={Log:[],Visits:[]},H={},LS={},U='',tab='home',pet='All',hv='tl',pin=null,ch=[],cs='',cr=0,rl='',chat=[],busy=false,last='',tick='',first=true,NB=[],delArm=false,API=window.API_URL||'';
+const REP=[['','—'],['FREQ=DAILY','Daily'],['FREQ=WEEKLY','Weekly'],['FREQ=WEEKLY;INTERVAL=2','Every 2 weeks'],['FREQ=MONTHLY','Every month'],['FREQ=MONTHLY;INTERVAL=3','3 mo'],['FREQ=MONTHLY;INTERVAL=6','6 mo'],['FREQ=YEARLY','1 y']];
+const ALR=[['0','9am'],['1','1d'],['7','1w'],['7,1','1w + 1d'],['','—']];
+let D={Log:[],Visits:[]},H={},LS={},U='',AIOK=true,tab='home',pet='All',hv='tl',pin=null,ch=[],cs='',cr=0,rl='',chat=[],busy=false,last='',tick='',NB=[],delArm=false,lastFocus=null,API=window.API_URL||'';
 const HAS=!!(window.google&&google.script&&google.script.run);
 try{pin=localStorage.getItem('pin')}catch(e){}
 try{if(!API)API=localStorage.getItem('api')||''}catch(e){}
@@ -119,26 +121,21 @@ const DAY=864e5,today=()=>new Date(new Date().toDateString()),dt=s=>s?new Date(s
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const td=()=>iso(today()),addDays=(s,n)=>{const d=dt(s)||today();d.setDate(d.getDate()+n);return iso(d)},addMo=(s,n)=>{const d=dt(s)||today();d.setMonth(d.getMonth()+n);return iso(d)};
 const dd=s=>Math.round((dt(s)-today())/DAY);
-const fmt=s=>{const d=dt(s);return d?d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:d.getFullYear()==new Date().getFullYear()?undefined:'2-digit'}):'—'};
+const fmt=s=>{const d=dt(s);return d?d.toLocaleDateString(loc(),{day:'numeric',month:'short',year:d.getFullYear()==new Date().getFullYear()?undefined:'2-digit'}):'—'};
 const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200+String(m).length*30)};
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400+String(m).length*30)};
 const fail=e=>toast('⚠️ '+(e&&e.message||e));
-/* pets */
 const pets=()=>(D.Pets||[]).map(p=>p.Name),pi=n=>Math.max(0,pets().indexOf(n)),pcs=n=>`--pc:${PCOL[pi(n)%3][0]};--pt:${PCOL[pi(n)%3][1]}`;
-const dot=n=>`<i class="cb" style="${pcs(n)};width:26px;height:26px;font-size:12px;border:0;background:var(--pc);font-style:normal" title="${E(n)}">${E((n||'🐾')[0])}</i>`;
-/* photos (stored inside the Sheet, fetched on demand and cached) */
+const dot=n=>`<span class="dot" style="${n?pcs(n):'--pc:#fff;--pt:#10294a'}" title="${E(n||t('Both'))}">${n?E(n[0]):'🐾'}</span>`;
+/* photos live in the Sheet; fetched once, cached on the phone */
 let PH={};try{PH=JSON.parse(localStorage.getItem('ph')||'{}')}catch(e){}
 const pend={};
-function src(v){
- if(!v)return'';if(!/^ph:/.test(v))return v;if(PH[v])return PH[v];
- if(!pend[v]){pend[v]=1;call('getPhoto',v).then(d=>{PH[v]=d;try{localStorage.setItem('ph',JSON.stringify(PH))}catch(e){try{localStorage.removeItem('ph')}catch(x){}}pend[v]=0;render()},()=>{pend[v]=2})}
- return'';
-}
-const th=(v,c)=>v?(src(v)?`<img class="${c||'th'}" src="${E(src(v))}" data-img="${E(v)}" alt="">`:`<div class="${c||'th'}"><span class="spin"></span></div>`):'';
-/* helpers */
+function src(v){if(!v)return'';if(!/^ph:/.test(v))return v;if(PH[v])return PH[v];
+ if(!pend[v]){pend[v]=1;call('getPhoto',v).then(d=>{PH[v]=d;try{localStorage.setItem('ph',JSON.stringify(PH))}catch(e){try{localStorage.removeItem('ph')}catch(x){}}pend[v]=0;render()},()=>{pend[v]=2})}return''}
+const th=(v,c,alt)=>v?(src(v)?`<img class="${c||'th'}" src="${E(src(v))}" data-img="${E(v)}" alt="${E(alt||'')}">`:`<div class="${c||'th'}"><span class="spin"></span></div>`):'';
 function age(b){const d=dt(b);if(!d)return'';const n=today();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return Math.floor(m/12)+'y '+(m%12)+'m'}
 function hs(r){if(!r['Next Due'])return['❔',''];const n=dd(r['Next Due']);return n<0?['🔴 '+(-n)+'d','r']:n<=30?['🟠 '+n+'d','']:['🟢','g']}
-const bd=(t,c)=>`<span class="bd ${c||''}">${t}</span>`;
+const bd=(x,c)=>`<span class="bd ${c||''}">${x}</span>`;
 const latest=p=>{const w=D.Weight.filter(x=>x.Pet==p).sort((a,b)=>a.Date>b.Date?1:-1),l=w[w.length-1],q=w[w.length-2];return{l,d:l&&q?l.Kg-q.Kg:null}};
 const arrow=d=>d>0?' ▲':d<0?' ▼':'';
 const fk=r=>[r.Pet,r.Meal,r.Food].join('|'),ck=r=>[r.Pet,r.Task].join('|');
@@ -146,150 +143,155 @@ const isDone=(k,key,d)=>D.Log.some(l=>l.Kind==k&&String(l.Key)==key&&l.Date==d);
 const lastDone=(k,key)=>D.Log.filter(l=>l.Kind==k&&String(l.Key)==key).map(l=>l.Date).sort().pop();
 function intv(s){s=String(s||'').toLowerCase();const m=s.match(/every (\d+)(?:-(\d+))? (day|week|month)s?/);if(m)return +(m[2]||m[1])*({day:1,week:7,month:30}[m[3]]);if(/daily|every day/.test(s))return 1;if(/every week|weekly/.test(s))return 7;if(/every month|monthly/.test(s))return 30;return 0}
 const mine=r=>pet=='All'||!r.Pet||r.Pet==pet;
-const ib=(a,v,i)=>`<button class="ico" data-${a}="${v}" aria-label="${a}">${i}</button>`;
-const pills=()=>'<div class="pills"><span class="pill '+(pet=='All'?'on':'')+'" data-p="All">🐾</span>'+pets().map(p=>`<span class="pill ${p==pet?'on':''}" style="${pcs(p)}" data-p="${E(p)}">${E(p)}</span>`).join('')+'</div>';
-const sosBar=()=>`<div class="acts"><a class="btn sos" target="_blank" rel="noopener" href="${M('24 hour emergency vet')}">🚨 24h</a><a class="btn o ib" target="_blank" rel="noopener" href="${M('veterinary clinic')}" aria-label="Vets near me">🏥</a></div>`;
-function items(){
- const a=[];
- D.Health.forEach(r=>a.push({d:r['Next Due'],i:TI[r.Type]||'📌',t:r.Item||r.Type,p:r.Pet,sh:'Health',row:r._row}));
- D.Visits.forEach(r=>{if(r['Next Appt'])a.push({d:r['Next Appt'],i:'🏥',t:r.Clinic||'Appointment',p:r.Pet,sh:'Visits',row:r._row})});
- return a;
-}
-const node=x=>{const d=dt(x.d);return`<div class="nd" style="${pcs(x.p)}"><div class="leaf">${d?`<b>${d.getDate()}</b><span>${d.toLocaleDateString(undefined,{month:'short'})}</span>`:'<b>❔</b>'}</div><div class="g"><span class="t">${x.i} ${E(x.t)}</span>${d&&dd(x.d)<0?' '+bd('🔴 '+(-dd(x.d))+'d','r'):''}</div>${ib('r',x.sh+'|'+x.row,'📅')}${pin?ib('e',x.sh+'|'+x.row,'✏️'):''}</div>`};
-
-/* ---------- screens ---------- */
+const ib=(a,v,i,l)=>`<button class="btn q" data-${a}="${v}" aria-label="${l}">${i}</button>`;
+const pills=()=>'<div class="pills" role="group" aria-label="'+t('Pet')+'"><button class="pill" aria-pressed="'+(pet=='All')+'" data-p="All">🐾 '+t('Both')+'</button>'+pets().map(p=>`<button class="pill" style="${pcs(p)}" aria-pressed="${p==pet}" data-p="${E(p)}">${E(p)}</button>`).join('')+'</div>';
+const sosBtn=()=>`<div class="acts"><a class="btn bad" target="_blank" rel="noopener" href="${M('24 hour emergency vet')}">🚨 24h</a><a class="btn o" target="_blank" rel="noopener" href="${M('veterinary clinic')}">🏥 ${t('Near me')}</a></div>`;
+function items(){const a=[];
+ D.Health.forEach(r=>a.push({d:r['Next Due'],i:TI[r.Type]||'📌',t:t(r.Item||r.Type),p:r.Pet,sh:'Health',row:r._row}));
+ D.Visits.forEach(r=>{if(r['Next Appt'])a.push({d:r['Next Appt'],i:'🏥',t:r.Clinic||t('Visit'),p:r.Pet,sh:'Visits',row:r._row})});return a}
+const node=x=>{const d=dt(x.d);return`<div class="nd" style="${pcs(x.p)}"><div class="leaf">${d?`<b>${d.getDate()}</b><span>${d.toLocaleDateString(loc(),{month:'short'})}</span>`:'<b>❔</b>'}</div><div class="g"><span class="t">${x.i} ${E(x.t)}</span> ${d&&dd(x.d)<0?bd('🔴 '+(-dd(x.d))+'d','r'):''}</div>${ib('r',x.sh+'|'+x.row,'📅',t('Remind')||'Remind')}${pin?ib('e',x.sh+'|'+x.row,'✏️',t('Edit')):''}</div>`};
+/* today's tasks → ring, bars, streak */
+function tasks(){const d=td(),a=[];
+ D.Feeding.forEach(r=>a.push({m:1,pet:r.Pet,done:isDone('Feed',fk(r),d)}));
+ D.Care.forEach(r=>{const v=intv(r.Details),l=lastDone('Care',ck(r)),dn=isDone('Care',ck(r),d);if(dn||(v&&(!l||dd(addDays(l,v))<=0)))a.push({m:0,pet:r.Pet,done:dn})});return a}
+function streak(){const ms=D.Feeding;if(!ms.length)return 0;let n=0;for(let i=0;i<60;i++){const d=addDays(td(),-i);if(ms.every(r=>isDone('Feed',fk(r),d)))n++;else if(i>0)break}return n}
+const barH=(n,m,col)=>`<span class="bar" style="--pc:${col}"><i style="width:${m?n*100/m:0}%"></i></span>`;
 function home(){
- const d=td(),meals=D.Feeding,due=D.Care.filter(r=>{const v=intv(r.Details);if(!v)return false;const l=lastDone('Care',ck(r));return !l||dd(addDays(l,v))<=0}).length;
- const it=items().filter(x=>x.d).sort((a,b)=>a.d>b.d?1:-1);
- const tags=D.Pets.map(p=>{const w=latest(p.Name);return`<div class="tag" style="${pcs(p.Name)}" data-p="${E(p.Name)}" data-t="Today"><div class="av">${p.Photo&&src(p.Photo)?`<img class="av" style="margin:0;box-shadow:none" src="${E(src(p.Photo))}" alt="">`:'🐶'}</div><b>${E(p.Name)}</b><span>🎂 ${age(p.Birthday)}</span><span>⚖️ ${w.l?w.l.Kg+' kg'+arrow(w.d):'—'}</span>${pin?`<i class="ed" data-e="Pets|${p._row}">✏️</i>`:''}</div>`}).join('');
- const prog=D.Pets.map(p=>{const ms=meals.filter(r=>r.Pet==p.Name),n=ms.filter(r=>isDone('Feed',fk(r),d)).length;return`<div style="${pcs(p.Name)}">${dot(p.Name)}<span>🍽️ ${n}/${ms.length}</span><span class="pb"><i style="width:${ms.length?n*100/ms.length:0}%"></i></span></div>`}).join('');
- return`<div class="tags ${first?'first':''}">${tags}</div>`
-  +`<div class="box p" data-t="Today" style="cursor:pointer"><div class="prog">${prog}</div><div class="m" style="margin-top:10px">🛁 ${due} ⏰</div></div>`
-  +`<h2>⏭️</h2>`+(it.length?`<div class="rail">${it.slice(0,4).map(node).join('')}</div>`:'<div class="box p m">📅 ➕ 🏥</div>')
-  +`<h2>🚨</h2>`+sosBar();
+ const ts=tasks(),dn=ts.filter(x=>x.done).length,pct=ts.length?Math.round(dn*100/ts.length):0,C=2*Math.PI*54;
+ const legend=D.Pets.map(p=>{const a=ts.filter(x=>x.pet==p.Name||!x.pet),ml=a.filter(x=>x.m),cl=a.filter(x=>!x.m),c=PCOL[pi(p.Name)%3][0];
+  return`<div class="dg">${dot(p.Name)}<b>${E(p.Name)}</b><div class="pr"><span>🍽️</span>${barH(ml.filter(x=>x.done).length,ml.length,c)}<span>${ml.filter(x=>x.done).length}/${ml.length}</span></div><div class="pr"><span>🛁</span>${barH(cl.filter(x=>x.done).length,cl.length,c)}<span>${cl.filter(x=>x.done).length}/${cl.length}</span></div></div>`}).join('');
+ const sk=streak(),it=items().filter(x=>x.d).sort((a,b)=>a.d>b.d?1:-1);
+ const dogs=D.Pets.map(p=>{const w=latest(p.Name);return`<div class="st" style="${pcs(p.Name)}" role="button" tabindex="0" data-p="${E(p.Name)}" data-t="Today">${p.Photo&&src(p.Photo)?th(p.Photo,'av',p.Name):'<div class="av">🐶</div>'}<b>${E(p.Name)}</b><span>🎂 ${age(p.Birthday)}</span><span>⚖️ ${w.l?w.l.Kg+' kg'+arrow(w.d):'—'}</span>${pin?`<button class="btn q" data-e="Pets|${p._row}" aria-label="${t('Edit')} ${E(p.Name)}">✏️</button>`:''}</div>`}).join('');
+ return`<div class="st hero" role="button" tabindex="0" data-t="Today"><svg class="ring" viewBox="0 0 140 140" width="124" height="124" role="img" aria-label="${dn}/${ts.length}"><circle class="tr" cx="70" cy="70" r="54" fill="none" stroke-width="16"/><circle class="pg" cx="70" cy="70" r="54" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 70 70)"/><text x="70" y="80" text-anchor="middle">${pct}%</text></svg><div class="legend">${legend}<div class="streak">🔥 ${sk} ${sk==1?'day':'days'}</div></div></div>`
+  +`<div class="dogs">${dogs}</div><h2>⏭️ ${t('Next up')}</h2><div class="st flat">${it.length?`<div class="rail">${it.slice(0,3).map(node).join('')}</div>`:'<p class="m">📅 ＋ 🏥</p>'}</div>`;
 }
-const chk=(k,key,on,pt,html,r,sh,x)=>`<div class="ck ${on?'on':''} ${tick==k+'|'+key?'pop':''}" style="${pcs(pt)}" data-k="${E(k+'|'+key)}"><span class="cb"></span><div class="g">${html}</div>${x||''}${ib('r',sh+'|'+r._row,'📅')}${pin?ib('e',sh+'|'+r._row,'✏️'):''}</div>`;
+const chk=(k,key,on,pt,title,meta,r,sh,x)=>`<div class="ck ${on?'on':''} ${tick==k+'|'+key?'pop':''}" style="${pcs(pt)}" role="checkbox" aria-checked="${on}" tabindex="0" data-k="${E(k+'|'+key)}"><span class="cbx"></span><div class="g"><div class="t">${title}</div>${meta?`<div class="m">${meta}</div>`:''}</div>${dot(pt)}${x||''}${ib('r',sh+'|'+r._row,'📅','Remind')}${pin?ib('e',sh+'|'+r._row,'✏️',t('Edit')):''}</div>`;
 function today_(){
- const d=td(),meals=D.Feeding.filter(mine),cares=D.Care.filter(mine);
- let o=pills()+`<div class="box p"><div class="prog">${D.Pets.filter(p=>pet=='All'||p.Name==pet).map(p=>{const ms=meals.filter(r=>r.Pet==p.Name),n=ms.filter(r=>isDone('Feed',fk(r),d)).length;return`<div style="${pcs(p.Name)}">${dot(p.Name)}<span>🍽️ ${n}/${ms.length}</span><span class="pb"><i style="width:${ms.length?n*100/ms.length:0}%"></i></span></div>`}).join('')}</div></div>`;
+ const d=td(),meals=D.Feeding.filter(mine),cares=D.Care.filter(mine);let o=pills();
  const order=['Morning','Noon','Evening','Snack'];
- order.concat([...new Set(meals.map(r=>r.Meal))].filter(m=>!order.includes(m))).forEach(m=>{
-  const rs=meals.filter(r=>r.Meal==m);if(!rs.length)return;
-  o+=`<h2>${MI[m]||'🍽️'} ${E(m)}</h2><div class="box">`+rs.map(r=>chk('Feed',fk(r),isDone('Feed',fk(r),d),r.Pet,`<div class="t">${E(r.Food)} <span class="m">${E(r.Amount)}</span></div>${r.Notes?`<div class="m">${E(r.Notes)}</div>`:''}`,r,'Feeding')).join('')+'</div>';
- });
+ order.concat([...new Set(meals.map(r=>r.Meal))].filter(m=>!order.includes(m))).forEach(m=>{const rs=meals.filter(r=>r.Meal==m);if(!rs.length)return;
+  o+=`<h2>${MI[m]||'🍽️'} ${E(t(m))}</h2><div class="st flat">`+rs.map(r=>chk('Feed',fk(r),isDone('Feed',fk(r),d),r.Pet,`${E(t(r.Food))} <span class="m">${E(r.Amount)}</span>`,r.Notes?E(t(r.Notes)):'',r,'Feeding')).join('')+'</div>'});
  const cs_=cares.map(r=>{const k=ck(r),v=intv(r.Details),l=lastDone('Care',k),nx=v?(l?addDays(l,v):d):'';return{r,k,n:nx?dd(nx):null}}).sort((a,b)=>(a.n==null)-(b.n==null)||a.n-b.n);
- o+='<h2>🛁</h2><div class="box">'+cs_.map(c=>chk('Care',c.k,isDone('Care',c.k,d),c.r.Pet,`<div class="t">${CI[c.r.Task]||'✅'} ${E(c.r.Task)}</div><div class="m">🔁 ${E(c.r.Details||'—')}</div>`,c.r,'Care',c.n==null?'':bd(c.n<=0?'⏰'+(c.n<0?' '+(-c.n)+'d':''):'⏳ '+c.n+'d',c.n<=0?'r':'g'))).join('')+'</div>';
+ o+='<h2>🛁 '+t('Care')+'</h2><div class="st flat">'+cs_.map(c=>chk('Care',c.k,isDone('Care',c.k,d),c.r.Pet,`${CI[c.r.Task]||'✅'} ${E(t(c.r.Task))}`,'🔁 '+E(t(c.r.Details||'—')),c.r,'Care',c.n==null?'':bd(c.n<=0?'⏰'+(c.n<0?' '+(-c.n)+'d':''):'⏳ '+c.n+'d',c.n<=0?'r':'g'))).join('')+'</div>';
  return o;
 }
-const seg=()=>'<div class="seg">'+[['tl','⏳'],['rec','💉'],['vis','🩺']].map(s=>`<span class="${hv==s[0]?'on':''}" data-hv="${s[0]}">${s[1]}</span>`).join('')+'</div>';
+const seg=()=>'<div class="seg" role="tablist">'+[['tl','⏳','Timeline'],['rec','💉','Records'],['vis','🩺','Visits'],['wt','⚖️','Weight']].map(s=>`<button class="pill" role="tab" aria-selected="${hv==s[0]}" aria-label="${t(s[2])}" data-hv="${s[0]}">${s[1]}</button>`).join('')+'</div>';
 function health(){
  let o=pills()+seg();const fl=items().filter(x=>pet=='All'||x.p==pet);
  if(hv=='tl'){
   const dated=fl.filter(x=>x.d).sort((a,b)=>a.d>b.d?1:-1),none=fl.filter(x=>!x.d),used=new Set();
-  [['🔴 Overdue',x=>dd(x.d)<0],['🟠 This week',x=>dd(x.d)<=7],['🟡 This month',x=>dd(x.d)<=30],['🟢 Later',x=>1]].forEach(([h,f])=>{const rs=dated.filter(x=>!used.has(x)&&f(x));rs.forEach(x=>used.add(x));if(rs.length)o+=`<h2>${h}</h2><div class="rail">${rs.map(node).join('')}</div>`});
-  if(none.length)o+=`<h2>❔</h2><div class="rail">${none.map(node).join('')}</div>`;
-  return o+(fl.length?'':'<div class="box p m">📭</div>');
+  [['🔴','Overdue',x=>dd(x.d)<0],['🟠','This week',x=>dd(x.d)<=7],['🟡','This month',x=>dd(x.d)<=30],['🟢','Later',x=>1]].forEach(([e,h,f])=>{const rs=dated.filter(x=>!used.has(x)&&f(x));rs.forEach(x=>used.add(x));if(rs.length)o+=`<h2>${e} ${t(h)}</h2><div class="st flat"><div class="rail">${rs.map(node).join('')}</div></div>`});
+  if(none.length)o+=`<h2>❔ ${t('No date')}</h2><div class="st flat"><div class="rail">${none.map(node).join('')}</div></div>`;
+  return o+(fl.length?'':'<div class="st m">'+t('Nothing here yet')+'</div>');
  }
- if(hv=='rec')return o+D.Health.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>(a['Next Due']||'9')>(b['Next Due']||'9')?1:-1).map(r=>{const b=hs(r);return`<div class="slip" style="${pcs(r.Pet)}"><div class="row"><div class="g"><div class="t">${TI[r.Type]||'📌'} ${E(r.Item||r.Type)}</div><div class="m">📅 ${fmt(r.Date)}   ⏭️ ${fmt(r['Next Due'])}${r.Clinic?'   🏥 '+E(r.Clinic):''}${r.Notes?'\n📝 '+E(r.Notes):''}</div></div>${th(r.Photo)}${bd(b[0],b[1])}${pin?ib('e','Health|'+r._row,'✏️'):''}</div></div>`}).join('')||'<div class="box p m">📭</div>';
- return o+D.Visits.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>a.Date<b.Date?1:-1).map(r=>`<div class="slip" style="${pcs(r.Pet)}"><div class="row"><div class="g"><div class="t">${RI[r.Reason]||'🩺'} ${E(r.Reason)} <span class="m">${fmt(r.Date)}</span></div><div class="m">🏥 ${E(r.Clinic||'—')}</div></div>${th(r.Report)}${pin?ib('e','Visits|'+r._row,'✏️'):''}</div>${[['🔎',r.Diagnosis],['💬',r.Advice],['💊',r.Medication],['⏭️',r['Next Appt']&&fmt(r['Next Appt'])]].filter(x=>x[1]).map(x=>`<div class="m" style="margin-top:4px">${x[0]} ${E(x[1])}</div>`).join('')}</div>`).join('')||'<div class="box p m">📭</div>';
-}
-function weight(){
+ if(hv=='rec')return o+(D.Health.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>(a['Next Due']||'9')>(b['Next Due']||'9')?1:-1).map(r=>{const b=hs(r);return`<div class="st slip" style="${pcs(r.Pet)}"><div class="row"><div class="g"><div class="t">${TI[r.Type]||'📌'} ${E(t(r.Item||r.Type))}</div><div class="m">📅 ${fmt(r.Date)}   ⏭️ ${fmt(r['Next Due'])}${r.Clinic?'\n🏥 '+E(r.Clinic):''}${r.Notes?'\n📝 '+E(r.Notes):''}</div></div>${th(r.Photo)}${bd(b[0],b[1])}${pin?ib('e','Health|'+r._row,'✏️',t('Edit')):''}</div></div>`}).join('')||'<div class="st m">'+t('Nothing here yet')+'</div>');
+ if(hv=='vis')return o+(D.Visits.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>a.Date<b.Date?1:-1).map(r=>`<div class="st slip" style="${pcs(r.Pet)}"><div class="row"><div class="g"><div class="t">${RI[r.Reason]||'🩺'} ${E(t(r.Reason))} <span class="m">${fmt(r.Date)}</span></div><div class="m">🏥 ${E(r.Clinic||'—')}</div></div>${th(r.Report,'th',t('Report'))}${pin?ib('e','Visits|'+r._row,'✏️',t('Edit')):''}</div>${[['🔎',r.Diagnosis],['💬',r.Advice],['💊',r.Medication],['⏭️',r['Next Appt']&&fmt(r['Next Appt'])]].filter(x=>x[1]).map(x=>`<div class="m" style="margin-top:4px">${x[0]} ${E(x[1])}</div>`).join('')}</div>`).join('')||'<div class="st m">'+t('Nothing here yet')+'</div>');
  const rows=D.Weight.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>a.Date<b.Date?1:-1);
- return pills()+'<div class="box p"><canvas id="c"></canvas></div><div class="acts"><button class="btn o sm" data-r="Weight|0">⏰ 🔁</button></div><div class="box" style="margin-top:12px">'+rows.map(r=>`<div class="ck" style="${pcs(r.Pet)};cursor:default">${dot(r.Pet)}<div class="g big">${r.Kg} <small>kg</small></div><span class="m">${fmt(r.Date)}</span>${pin?ib('e','Weight|'+r._row,'✏️'):''}</div>`).join('')+'</div>';
+ return o+'<div class="st"><canvas id="c" role="img" aria-label="'+t('Weight')+'"></canvas></div><div class="acts"><button class="btn o sm" data-r="Weight|0">⏰ '+t('Weekly weigh-in')+'</button></div><div class="st flat" style="margin-top:14px">'+rows.map(r=>`<div class="ck" style="${pcs(r.Pet)};cursor:default">${dot(r.Pet)}<div class="g big">${r.Kg} <small>kg</small></div><span class="m">${fmt(r.Date)}</span>${pin?ib('e','Weight|'+r._row,'✏️',t('Edit')):''}</div>`).join('')+'</div>';
 }
 function clinics(){
- return sosBar()+`<div class="acts"><button class="btn o sm" id="fv">📍 🔎</button></div><div id="nl"></div>`+D.Clinics.map(c=>{
+ return sosBtn()+`<div class="row" style="margin-top:14px"><input id="nsq" placeholder="🔎 ${t('Clinic name')}" aria-label="${t('Clinic name')}"><button class="btn ib" id="fv2" aria-label="${t('Search')}">🔎</button><button class="btn o ib" id="fv" aria-label="${t('Near me')}">📍</button></div><div id="nl"></div>`+D.Clinics.map(c=>{
   const wa=String(c.WhatsApp||'').replace(/\D/g,''),ph=String(c.Phone||'').replace(/[^\d+]/g,''),web=/^https?:\/\//.test(c.Website)?c.Website:'',mp=/^https?:\/\//.test(c['Maps Link'])?c['Maps Link']:M(c.Name+' '+c.Area);
-  return`<div class="slip"><div class="row"><div class="t g">🏥 ${E(c.Name)}</div>${pin?ib('e','Clinics|'+c._row,'✏️'):''}</div><div class="m">📍 ${E(c.Area)}\n🕒 ${E(c.Hours)}${c.Notes?'\n📝 '+E(c.Notes):''}</div><div class="acts">${ph?`<a class="btn ib" target="_top" href="tel:${ph}" aria-label="Call">📞</a>`:''}${wa?`<a class="btn ib" target="_blank" rel="noopener" href="https://wa.me/${wa}" aria-label="WhatsApp">💬</a>`:''}${web?`<a class="btn ib o" target="_blank" rel="noopener" href="${E(web)}" aria-label="Website">🌐</a>`:''}<a class="btn ib o" target="_blank" rel="noopener" href="${E(mp)}" aria-label="Maps">📍</a></div></div>`}).join('');
+  return`<div class="st slip"><div class="row"><div class="t g">🏥 ${E(c.Name)}</div>${pin?ib('e','Clinics|'+c._row,'✏️',t('Edit')):''}</div><div class="m">📍 ${E(c.Area)}\n🕒 ${E(c.Hours)}${c.Notes?'\n📝 '+E(c.Notes):''}</div><div class="acts">${ph?`<a class="btn ib" target="_top" href="tel:${ph}" aria-label="${t('Phone')}">📞</a>`:''}${wa?`<a class="btn ib" target="_blank" rel="noopener" href="https://wa.me/${wa}" aria-label="WhatsApp">💬</a>`:''}${web?`<a class="btn ib o" target="_blank" rel="noopener" href="${E(web)}" aria-label="${t('Website')}">🌐</a>`:''}<a class="btn ib o" target="_blank" rel="noopener" href="${E(mp)}" aria-label="Maps">📍</a></div></div>`}).join('');
 }
 const md=a=>E(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^[*\-] /gm,'• ').replace(/\n/g,'<br>');
 function ai(){
- return`<div class="box p"><div class="pills">${QS.map((q,i)=>`<span class="pill" data-q="${i}">${q[0]}</span>`).join('')}</div><textarea id="aq" rows="2" placeholder="💬 ?"></textarea><div class="acts"><button class="btn" id="ask">🚀</button>${pin?'':'<span class="m">🔒</span>'}</div></div><div id="ao">${chat.map(c=>`<div class="q">${E(c.q)}</div><div class="a">${md(c.a)}</div>`).join('')}</div><div class="m" style="text-align:center;margin-top:10px">🩺 ≠ vet</div>`;
+ if(!AIOK)return`<div class="st"><div class="t">🤖 ${t('AI needs a free Google key')}</div><p>${t('1. Get a key at aistudio.google.com/apikey')}</p><p>${t('2. Apps Script → Project Settings ⚙️ → Script properties → add GEMINI_KEY')}</p><p>${t('3. Come back here and tap Refresh')}</p><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">🔑</a><button class="btn o" data-set="1">🔄 ${t('Refresh')}</button></div></div>`;
+ return`<div class="st"><div class="pills" role="group">${QS.map((q,i)=>`<button class="pill" data-q="${i}" aria-label="${E(q[1])}">${q[0]}</button>`).join('')}</div><label for="aq">💬 ${t('Ask')}</label><textarea id="aq" rows="2"></textarea><div class="acts"><button class="btn" id="ask">🚀 ${t('Ask')}</button>${pin?'':'<span class="m">🔒</span>'}</div></div><div id="ao" aria-live="polite">${chat.map(c=>`<div class="q1">${E(c.q)}</div><div class="a1">${md(c.a)}</div>`).join('')}</div><p class="m" style="text-align:center">🩺 ${t('Not a vet. Urgent signs: call a clinic.')}</p>`;
 }
 function ask(q){
  q=(q||'').trim();if(!q||busy)return;if(!pin)return unlock(()=>ask(q));busy=true;
- $('#ao').insertAdjacentHTML('afterbegin','<div class="a" id="ld"><span class="spin"></span> 🤔</div>');
- call('askAI',q,pin).then(a=>{busy=false;chat.unshift({q,a});render()},e=>{busy=false;const l=$('#ld');if(l)l.remove();fail(e)});
+ $('#ao').insertAdjacentHTML('afterbegin','<div class="a1" id="ld"><span class="spin"></span> 🤔</div>');
+ call('askAI',q,pin,lang).then(a=>{busy=false;chat.unshift({q,a});render()},e=>{busy=false;const l=$('#ld');if(l)l.remove();if(/AI_SETUP/.test(e.message||'')){AIOK=false;render()}else fail(e)});
 }
 function wchart(){
- if(!window.Chart){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';s.onload=()=>{if(tab=='Weight')wchart()};document.head.appendChild(s);return}
+ if(!window.Chart){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';s.onload=()=>{if(tab=='Health'&&hv=='wt')wchart()};document.head.appendChild(s);return}
  const ds=[...new Set(D.Weight.map(r=>r.Date))].sort();
- ch.push(new Chart($('#c'),{type:'line',data:{labels:ds.map(fmt),datasets:D.Pets.filter(p=>pet=='All'||p.Name==pet).map(p=>({label:p.Name,spanGaps:true,tension:.3,borderWidth:3,pointRadius:4,borderColor:PCOL[pi(p.Name)%3][0],backgroundColor:PCOL[pi(p.Name)%3][0],data:ds.map(d=>{const x=D.Weight.find(r=>r.Pet==p.Name&&r.Date==d);return x?x.Kg:null})}))},options:{scales:{y:{title:{display:true,text:'kg'}}}}}));
+ ch.push(new Chart($('#c'),{type:'line',data:{labels:ds.map(fmt),datasets:D.Pets.filter(p=>pet=='All'||p.Name==pet).map(p=>({label:p.Name,spanGaps:true,tension:.3,borderWidth:4,pointRadius:5,borderColor:PCOL[pi(p.Name)%3][0],backgroundColor:PCOL[pi(p.Name)%3][0],data:ds.map(d=>{const x=D.Weight.find(r=>r.Pet==p.Name&&r.Date==d);return x?x.Kg:null})}))},options:{scales:{y:{title:{display:true,text:'kg'}}}}}));
 }
+const TABS=[['home','🏠','Home'],['Today','✅','Today'],['Health','🏥','Health'],['Clinics','🚨','Vets'],['AI','🤖','AI']];
 function render(){
- $('#dock').innerHTML=TABS.map(t=>`<a class="${t[0]==tab?'on':''}" data-t="${t[0]}" role="button" aria-label="${t[2]}">${t[1]}</a>`).join('');
+ document.documentElement.lang=lang=='zh'?'zh-CN':'en';
+ $('#tabs').innerHTML=TABS.map(x=>`<button class="tab" role="tab" aria-selected="${x[0]==tab}" data-t="${x[0]}"><span class="e">${x[1]}</span>${t(x[2])}</button>`).join('');
  ch.forEach(c=>c.destroy());ch=[];
- $('#lock').textContent=pin?'🔓':'🔒';$('#add').hidden=!pin;
- const h=new Date().getHours();$('#greet').textContent=(h<11?'🌅 ':h<18?'☀️ ':'🌙 ')+new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
- $('#v').innerHTML=({home,Today:today_,Health:health,Weight:weight,Clinics:clinics,AI:ai}[tab])();
- first=false;tick='';
- if(tab=='Weight')wchart();
+ const h=new Date().getHours();$('#greet').textContent=(h<11?'🌅 ':h<18?'☀️ ':'🌙 ')+new Date().toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
+ $('#sos').href=M('24 hour emergency vet');
+ $('#v').innerHTML=({home,Today:today_,Health:health,Clinics:clinics,AI:ai}[tab])();
+ $('#fab').hidden=!(pin&&tab!='AI');tick='';
+ if(tab=='Health'&&hv=='wt')wchart();
 }
-
-/* ---------- bottom sheet ---------- */
-const setSheet=h=>{$('#panel').innerHTML='<div class="grab"></div>'+h;const s=$('#sheet');if(s.hidden){s.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('open')))}};
-const closeSheet=()=>{const s=$('#sheet');s.classList.remove('open');setTimeout(()=>{s.hidden=true;$('#panel').innerHTML=''},220)};
+/* ---------- sheet ---------- */
+const setSheet=(h,lbl)=>{const p=$('#panel');p.innerHTML='<div class="grab"></div>'+h;p.setAttribute('aria-label',lbl||'');const s=$('#sheet');if(s.hidden){lastFocus=document.activeElement;s.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{s.classList.add('open');const f=p.querySelector('input,select,textarea,button')||p;f.focus()}))}};
+const closeSheet=()=>{const s=$('#sheet');s.classList.remove('open');setTimeout(()=>{s.hidden=true;$('#panel').innerHTML='';if(lastFocus&&lastFocus.focus)lastFocus.focus()},220)};
 function addMenu(){
- const it=[['🍽️','Meal','Feeding'],['🛁','Care','Care'],['⚖️','Weight','Weight'],['💉','Record','Health'],['🩺','Visit','Visits'],['🏥','Vet','Clinics']];
- setSheet('<div class="menu">'+it.map(x=>`<div data-add="${x[2]}">${x[0]}<small>${x[1]}</small></div>`).join('')+'</div>');
+ const all={Feeding:['🍽️','Meal'],Care:['🛁','Care'],Health:['💉','Record'],Visits:['🩺','Visit'],Weight:['⚖️','Weight'],Clinics:['🏥','Vet']};
+ const by={home:Object.keys(all),Today:['Feeding','Care'],Health:['Health','Visits','Weight'],Clinics:['Clinics']}[tab]||Object.keys(all);
+ setSheet('<div class="menu">'+by.map(k=>`<button class="btn o" data-add="${k}"><span>${all[k][0]}</span>${t(all[k][1])}</button>`).join('')+'</div>',t('Add'));
+}
+function settings(){
+ setSheet(`<div class="fl">🌐 ${t('Language')}</div><div class="pills"><button class="pill" aria-pressed="${lang=='en'}" data-lang="en">English</button><button class="pill" aria-pressed="${lang=='zh'}" data-lang="zh">中文</button></div><div class="acts"><button class="btn ${pin?'o':''}" data-lock="1">${pin?'🔓 '+t('Lock'):'🔒 '+t('Unlock')}</button><button class="btn o" data-rf="1">🔄 ${t('Refresh')}</button></div>`,t('Settings'));
 }
 function unlock(cb){
- setSheet('<form id="pf2"><div class="fl">🔑</div><input id="pn" type="password" inputmode="numeric" autocomplete="off"><div class="acts"><button class="btn">🔓</button></div></form>');
- $('#pn').focus();
- $('#pf2').onsubmit=e=>{e.preventDefault();const p=$('#pn').value;call('checkPin',p).then(ok=>{if(ok){pin=p;try{localStorage.setItem('pin',p)}catch(x){}closeSheet();render();if(cb)cb()}else toast('❌ PIN')},fail)};
+ setSheet(`<label for="pn">🔑 ${t('Enter PIN')}</label><input id="pn" type="password" inputmode="numeric" autocomplete="off"><div class="acts"><button class="btn" id="pgo">🔓 ${t('Unlock')}</button></div>`,t('Unlock'));
+ const go=()=>call('checkPin',$('#pn').value).then(ok=>{if(ok){pin=$('#pn').value;try{localStorage.setItem('pin',pin)}catch(x){}closeSheet();render();toast('🔓 '+t('Unlocked'));if(cb)cb()}else toast('❌ '+t('Wrong PIN'))},fail);
+ $('#pgo').onclick=go;$('#pn').onkeydown=e=>{if(e.key=='Enter')go()};
 }
-
 /* ---------- edit form ---------- */
 const lk=(sh,k,r)=>({Feeding:{Meal:'Meal',Food:'Food',Amount:'Amount',Notes:'Feeding Notes'},Health:{Type:'Type',Item:'Item:'+r.Type},Care:{Task:'Task',Details:'Details:'+r.Task},Visits:{Reason:'Reason'}}[sh]||{})[k];
 function fld(sh,k,r){
- const v=r[k]==null?'':r[k];let o=LS[lk(sh,k,r)];
- if(k=='Photo'||k=='Report')return`<div class="row"><input type="hidden" name="${k}" value="${E(v)}">${v?th(v,'pv'):'<div class="pv">🐾</div>'}<label class="btn o sm">📷<input type="file" id="pf" data-f="${k}" accept="image/*" hidden></label>${v?`<button type="button" class="btn o sm" id="pr" data-f="${k}">🗑️</button>`:''}</div>`;
- if(k=='Pet')return`<select name="Pet"><option value="">${sh=='Care'?'🐶🐶':'—'}</option>${pets().map(p=>`<option ${p==v?'selected':''}>${E(p)}</option>`).join('')}</select>`;
+ const v=r[k]==null?'':r[k],id='f_'+k.replace(/\W/g,'');let o=LS[lk(sh,k,r)];
+ if(k=='Photo'||k=='Report')return`<div class="row"><input type="hidden" name="${k}" value="${E(v)}">${v?th(v,'pv',k):'<div class="pv">🐾</div>'}<label class="btn o sm" style="margin:0">📷<input type="file" id="pf" data-f="${k}" accept="image/*" hidden></label>${v?`<button type="button" class="btn o sm" id="pr" data-f="${k}" aria-label="${t('Delete')}">🗑️</button>`:''}</div>`;
+ if(k=='Pet')return`<select id="${id}" name="Pet"><option value="">${sh=='Care'||sh=='Feeding'?'🐶🐶 '+t('Both'):'—'}</option>${pets().map(p=>`<option ${p==v?'selected':''}>${E(p)}</option>`).join('')}</select>`;
  if(k=='Clinic')o=D.Clinics.map(c=>c.Name);
- if(o){const ino=v&&!o.includes(v);return`<select name="${k}" data-k="${k}"><option value="">—</option>${o.map(x=>`<option ${x==v?'selected':''}>${E(x)}</option>`).join('')}<option value="__o" ${ino?'selected':''}>✏️ …</option></select><input name="${k}__o" placeholder="✏️" value="${ino?E(v):''}" ${ino?'':'hidden'}>`+(k=='Clinic'?'<div class="acts"><button type="button" class="btn o sm" id="nbf">📍 🔎</button></div><div id="nlf"></div>':'')}
- if(/Date|Birthday|Due|Appt/.test(k))return`<input name="${k}" type="date" value="${E(v)}">`+(/Due|Appt/.test(k)?'<div class="acts">'+[['+2w',0.5],['+1m',1],['+3m',3],['+6m',6],['+1y',12]].map(x=>`<button type="button" class="btn o sm" data-mo="${x[1]}" data-nf="${k}">${x[0]}</button>`).join('')+'</div>':'');
- if(k=='Kg')return`<input name="Kg" type="number" step="0.05" inputmode="decimal" value="${E(v)}">`;
- if(/Notes|Details|Hours|Diagnosis|Advice/.test(k))return`<textarea name="${k}" rows="3">${E(v)}</textarea>`;
- return`<input name="${k}" value="${E(v)}">`;
+ if(o){const ino=v&&!o.includes(v);return`<select id="${id}" name="${k}" data-k="${k}"><option value="">—</option>${o.map(x=>`<option value="${E(x)}" ${x==v?'selected':''}>${E(t(x))}</option>`).join('')}<option value="__o" ${ino?'selected':''}>✏️ …</option></select><input name="${k}__o" aria-label="${t(k)}" placeholder="✏️" value="${ino?E(v):''}" ${ino?'':'hidden'}>`+(k=='Clinic'?`<div class="acts"><button type="button" class="btn o sm" id="nbf">📍 ${t('Near me')}</button><button type="button" class="btn o sm" id="nsf">🔎 ${t('Search')}</button></div><div id="nlf"></div>`:'')}
+ if(/Date|Birthday|Due|Appt/.test(k))return`<input id="${id}" name="${k}" type="date" value="${E(v)}">`+(/Due|Appt/.test(k)?'<div class="acts">'+[['+2w',0.5],['+1m',1],['+3m',3],['+6m',6],['+1y',12]].map(x=>`<button type="button" class="btn o sm" data-mo="${x[1]}" data-nf="${k}">${x[0]}</button>`).join('')+'</div>':'');
+ if(k=='Kg')return`<input id="${id}" name="Kg" type="number" step="0.05" inputmode="decimal" value="${E(v)}">`;
+ if(/Notes|Details|Hours|Diagnosis|Advice/.test(k))return`<textarea id="${id}" name="${k}" rows="3">${E(v)}</textarea>`;
+ return`<input id="${id}" name="${k}" value="${E(v)}">`;
 }
 function collect(){const fd=new FormData($('#f')),o={_row:cr};H[cs].forEach(k=>{let v=fd.get(k);if(v=='__o')v=fd.get(k+'__o')||'';o[k]=v==null?'':v});return o}
-const done=()=>{closeSheet();load()};
+const done=()=>{closeSheet();toast('✅ '+t('Saved'));load()};
 function edit(sh,row,keep){
  cs=sh;cr=row;delArm=false;const r=Object.assign({},keep||D[sh].find(x=>x._row==row)||{});
  if(!row&&!keep){if(H[sh].includes('Date'))r.Date=td();if(pet!='All'&&H[sh].includes('Pet'))r.Pet=pet}
  const ks=[...H[sh]].sort((a,b)=>(b=='Pet')-(a=='Pet'));
- setSheet(`<form id="f"><div class="t">${row?'✏️':'＋'} ${sh}</div>${ks.map(k=>`<div class="fl">${FI[k]||''} ${E(k)}</div>${fld(sh,k,r)}`).join('')}<div class="acts"><button class="btn">💾</button>${row?'<button type="button" class="btn o" id="del">🗑️</button>':''}<button type="button" class="btn o" data-close>✖️</button></div></form>`);
+ setSheet(`<form id="f"><div class="t" style="font:800 20px var(--disp)">${row?'✏️':'＋'} ${t(sh=='Feeding'?'Meal':sh=='Clinics'?'Vet':sh=='Health'?'Record':sh)}</div>${ks.map(k=>`<label class="fl" for="f_${k.replace(/\W/g,'')}">${FI[k]||''} ${E(t(k))}</label>${fld(sh,k,r)}`).join('')}<div class="acts"><button class="btn">💾 ${t('Save')}</button>${row?`<button type="button" class="btn o" id="del">🗑️</button>`:''}<button type="button" class="btn o" data-close>${t('Cancel')}</button></div></form>`,t('Edit'));
  $('#f').onsubmit=e=>{e.preventDefault();call('saveRow',sh,collect(),pin).then(done,fail)};
 }
 function resize(file,mx,q,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q).split(',')[1])};i.onerror=()=>toast('⚠️ 📷');i.src=r.result};r.readAsDataURL(file)}
 $('#panel').addEventListener('change',e=>{
- const t=e.target;
- if(t.id=='pf'&&t.files[0]){const f=t.dataset.f;toast('⏳ 📷');resize(t.files[0],f=='Report'?1200:560,f=='Report'?.68:.72,b=>call('savePhoto',b,pin).then(id=>{PH[id]='data:image/jpeg;base64,'+b;const o=collect();o[f]=id;edit(cs,cr,o)},fail))}
- else if(t.dataset.k){
-  if(t.value=='__o')t.nextElementSibling.hidden=false;else if(t.nextElementSibling&&t.nextElementSibling.name==t.name+'__o')t.nextElementSibling.hidden=true;
-  if(t.dataset.k=='Type'||t.dataset.k=='Task'){const o=collect();if(cs=='Health')o.Item='';else o.Details='';edit(cs,cr,o)}
+ const x=e.target;
+ if(x.id=='pf'&&x.files[0]){const f=x.dataset.f;toast('⏳ 📷');resize(x.files[0],f=='Report'?1200:560,f=='Report'?.68:.72,b=>call('savePhoto',b,pin).then(id=>{PH[id]='data:image/jpeg;base64,'+b;const o=collect();o[f]=id;edit(cs,cr,o)},fail))}
+ else if(x.dataset.k){
+  if(x.value=='__o')x.nextElementSibling.hidden=false;else if(x.nextElementSibling&&x.nextElementSibling.name==x.name+'__o')x.nextElementSibling.hidden=true;
+  if(x.dataset.k=='Type'||x.dataset.k=='Task'){const o=collect();if(cs=='Health')o.Item='';else o.Details='';edit(cs,cr,o)}
  }
 });
-
-/* ---------- nearby clinics (OpenStreetMap, free) ---------- */
-const km=(a,b,c,d)=>{const R=6371,t=x=>x*Math.PI/180,h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+/* ---------- find a clinic: near me (OpenStreetMap) or by name ---------- */
+const km=(a,b,c,d)=>{const R=6371,r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+function showNB(mode,target,d0){const box=$(target);box.innerHTML=NB.length?NB.map((x,i)=>`<div class="ck" role="button" tabindex="0" data-np="${mode}|${i}"><span class="dot" style="--pc:#fff;--pt:#10294a">🏥</span><div class="g"><div class="t">${E(x.n)}</div><div class="m">${x.d!=null?x.d.toFixed(1)+' km  ':''}${E(x.a)}</div></div><span aria-hidden="true">${mode=='pick'?'👆':'＋'}</span></div>`).join(''):'<p class="m">🤷</p>'}
+function geoHelp(code){
+ if(HAS)return setSheet(`<div class="t">📍 ${t('Open the GitHub link, not the Apps Script page')}</div>`,'Location');
+ setSheet(`<div class="t" style="font:800 20px var(--disp)">📍 ${t('Location is blocked')}${code==1?'':' ('+code+')'}</div><p>1️⃣ ${t('iPhone Settings → Privacy & Security → Location Services → On')}</p><p>2️⃣ ${t('Then scroll to Safari Websites (or this app) → While Using')}</p><p>🔎 ${t('Or search a clinic by name with 🔎')}</p><div class="acts"><button class="btn" data-close>OK</button></div>`,'Location');
+}
 function findVets(mode,target){
- if(!navigator.geolocation)return toast('📍 ✖️');
- const box=$(target);box.innerHTML='<div class="m"><span class="spin"></span> 📍</div>';
+ if(!navigator.geolocation)return geoHelp(0);
+ $(target).innerHTML='<p class="m"><span class="spin"></span> 📍</p>';
  navigator.geolocation.getCurrentPosition(p=>{
-  const la=p.coords.latitude,lo=p.coords.longitude,q=`[out:json][timeout:20];nwr["amenity"="veterinary"](around:5000,${la},${lo});out center 40;`;
-  const urls=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+  const la=p.coords.latitude,lo=p.coords.longitude,q=`[out:json][timeout:20];nwr["amenity"="veterinary"](around:5000,${la},${lo});out center 40;`,urls=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
   const go=i=>fetch(urls[i]+'?data='+encodeURIComponent(q)).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{if(i+1<urls.length)return go(i+1);throw e});
-  go(0).then(j=>{NB=j.elements.map(e=>{const c=e.center||e,t=e.tags||{};return{n:t.name||t['name:en']||'',a:[t['addr:street'],t['addr:city']].filter(Boolean).join(', '),ph:t.phone||t['contact:phone']||'',w:t.website||t['contact:website']||'',d:km(la,lo,c.lat,c.lon),lat:c.lat,lon:c.lon}}).filter(x=>x.n).sort((a,b)=>a.d-b.d).slice(0,8);
-   box.innerHTML=NB.length?NB.map((x,i)=>`<div class="ck" style="cursor:pointer" data-np="${mode}|${i}"><span class="cb" style="border-color:var(--ink)">🏥</span><div class="g"><div class="t">${E(x.n)}</div><div class="m">${x.d.toFixed(1)} km  ${E(x.a)}</div></div><span>${mode=='pick'?'👆':'＋'}</span></div>`).join(''):'<div class="m">🤷</div>'},()=>{box.innerHTML='';toast('⚠️ 📶')});
- },()=>{box.innerHTML='';toast('📍 🔒 Allow location (use the Home Screen app, not the Apps Script page)')},{timeout:12000});
+  go(0).then(j=>{NB=j.elements.map(e=>{const c=e.center||e,x=e.tags||{};return{n:x.name||x['name:en']||'',a:[x['addr:street'],x['addr:city']].filter(Boolean).join(', '),ph:x.phone||x['contact:phone']||'',w:x.website||x['contact:website']||'',d:km(la,lo,c.lat,c.lon),lat:c.lat,lon:c.lon}}).filter(x=>x.n).sort((a,b)=>a.d-b.d).slice(0,8);showNB(mode,target)},()=>{$(target).innerHTML='';toast('⚠️ 📶')});
+ },er=>{$(target).innerHTML='';geoHelp(er&&er.code||0)},{timeout:15000,maximumAge:300000});
+}
+function searchVets(mode,target,text){
+ text=(text||'').trim();if(!text)return toast('🔎 ?');$(target).innerHTML='<p class="m"><span class="spin"></span> 🔎</p>';
+ fetch('https://nominatim.openstreetmap.org/search?format=json&limit=6&q='+encodeURIComponent(text)).then(r=>r.json()).then(j=>{NB=j.map(x=>({n:(x.name||x.display_name.split(',')[0]),a:x.display_name,ph:'',w:'',d:null,lat:x.lat,lon:x.lon}));showNB(mode,target)},()=>{$(target).innerHTML='';toast('⚠️ 📶')});
 }
 function pickNP(s){
  const[m,i]=s.split('|'),x=NB[+i];if(!x)return;
- if(m=='pick'){const f=$('#f');f.elements.Clinic.value='__o';const t=f.elements['Clinic__o'];t.hidden=false;t.value=x.n;$('#nlf').innerHTML='';toast('✅ '+x.n)}
+ if(m=='pick'){const f=$('#f');f.elements.Clinic.value='__o';const e=f.elements['Clinic__o'];e.hidden=false;e.value=x.n;$('#nlf').innerHTML='';toast('✅ '+x.n)}
  else{if(!pin)return unlock(()=>pickNP(s));call('saveRow','Clinics',{_row:0,Name:x.n,Area:x.a,Phone:x.ph,Website:/^https?:/.test(x.w)?x.w:'','Maps Link':M(x.n+' '+x.lat+','+x.lon),Hours:'',Notes:''},pin).then(()=>{toast('✅ '+x.n);load()},fail)}
 }
-
 /* ---------- checklist ---------- */
 function tog(s){
  if(!pin)return unlock(()=>tog(s));
@@ -297,7 +299,6 @@ function tog(s){
  if(on)D.Log.push({Date:d,Kind:k,Key:key});else D.Log=D.Log.filter(l=>!(l.Kind==k&&String(l.Key)==key&&l.Date==d));
  tick=on?s:'';render();call('logToggle',k,key,d,on,pin).then(()=>{last=''},e=>{fail(e);load()});
 }
-
 /* ---------- reminders → calendar ---------- */
 function remind(sh,row){
  const r=D[sh].find(x=>x._row==row)||{},w=r.Pet||'Woody & Bonnie',cl=D.Clinics.find(c=>c.Name==r.Clinic);
@@ -309,32 +310,36 @@ function remind(sh,row){
  else if(sh=='Care'){q.t=(CI[r.Task]||'✅')+' '+w+' · '+r.Task;q.x='Task: '+r.Task+'\nDetails: '+(r.Details||'-')}
  else{q.t='⚖️ Weigh Woody & Bonnie';q.rep='FREQ=WEEKLY';q.tm='09:00';q.x='Weekly weigh-in.'}
  q.x+='\n\nHandbook: '+U;
- setSheet(`<div class="t">📅</div><div class="fl">🏷️</div><input id="rt" value="${E(q.t)}"><div class="fl">📅</div><input id="rd" type="date" value="${q.d}"><div class="fl">🕒</div><input id="rm" type="time" value="${q.tm}"><div class="fl">🔁</div><select id="rr">${REP.map(x=>`<option value="${x[0]}" ${x[0]==q.rep?'selected':''}>${x[1]}</option>`).join('')}</select><div class="fl">🔔</div><select id="ra">${ALR.map(x=>`<option value="${x[0]}" ${x[0]==q.al?'selected':''}>${x[1]}</option>`).join('')}</select><div class="fl">📝</div><textarea id="rx" rows="6">${E(q.x)}</textarea><div class="acts"><button class="btn" id="ri">🍎</button><button class="btn o" id="rg">📆</button><button class="btn o" data-close>✖️</button></div>`);
+ setSheet(`<div class="t" style="font:800 20px var(--disp)">📅</div><label class="fl" for="rt">🏷️</label><input id="rt" value="${E(q.t)}"><label class="fl" for="rd">📅</label><input id="rd" type="date" value="${q.d}"><label class="fl" for="rm">🕒</label><input id="rm" type="time" value="${q.tm}"><label class="fl" for="rr">🔁</label><select id="rr">${REP.map(x=>`<option value="${x[0]}" ${x[0]==q.rep?'selected':''}>${t(x[1])}</option>`).join('')}</select><label class="fl" for="ra">🔔</label><select id="ra">${ALR.map(x=>`<option value="${x[0]}" ${x[0]==q.al?'selected':''}>${x[1]}</option>`).join('')}</select><label class="fl" for="rx">📝</label><textarea id="rx" rows="6">${E(q.x)}</textarea><div class="acts"><button class="btn" id="ri">🍎 Calendar</button><button class="btn o" id="rg">📆 Google</button><button class="btn o" data-close>${t('Cancel')}</button></div>`,t('Remind')||'Reminder');
  const g=()=>({title:$('#rt').value,date:$('#rd').value,time:$('#rm').value,rep:$('#rr').value,alerts:$('#ra').value,desc:$('#rx').value.slice(0,900),loc:rl});
  $('#ri').onclick=()=>{const p=g();if(!p.date)return toast('📅 ?');window.open(U+'?'+new URLSearchParams(Object.assign({ics:1},p)),'_blank')};
  $('#rg').onclick=()=>{const p=g();if(!p.date)return toast('📅 ?');const d=p.date.replace(/-/g,''),e=p.time?(+p.time.slice(0,2)+1)%24:0;
   const dates=p.time?d+'T'+p.time.replace(':','')+'00/'+d+'T'+String(e).padStart(2,'0')+p.time.slice(3,5)+'00':d+'/'+addDays(p.date,1).replace(/-/g,'');
   window.open('https://calendar.google.com/calendar/render?'+new URLSearchParams(Object.assign({action:'TEMPLATE',text:p.title,dates:dates,details:p.desc,location:p.loc},p.rep?{recur:'RRULE:'+p.rep}:{})),'_blank')};
 }
-
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const g=e.target;
  if(g.closest('[data-close]'))return closeSheet();
- if(g.id=='rf'||g.id=='rt0'){if(!D.Pets)$('#v').innerHTML='<div class="sk"></div><div class="sk"></div>';return load()}
- if(g.id=='lock'){if(pin){pin=null;try{localStorage.removeItem('pin')}catch(x){}return render()}return unlock()}
- if(g.id=='add')return addMenu();
+ if(g.closest('#set'))return settings();
+ if(g.closest('#fab'))return addMenu();
  if(g.id=='ask')return ask($('#aq').value);
  if(g.id=='fv')return findVets('save','#nl');
+ if(g.id=='fv2')return searchVets('save','#nl',$('#nsq').value);
  if(g.id=='nbf')return findVets('pick','#nlf');
+ if(g.id=='nsf'){const f=$('#f');f.elements.Clinic.value='__o';const x=f.elements['Clinic__o'];x.hidden=false;if(!x.value){x.focus();return toast('🔎 ?')}return searchVets('pick','#nlf',x.value)}
  if(g.id=='pr'){const o=collect();o[g.dataset.f]='';return edit(cs,cr,o)}
- if(g.id=='del'){if(!delArm){delArm=true;g.textContent='🗑️ ❓';return}return call('deleteRow',cs,cr,pin).then(done,fail)}
- if(g.id=='ck2')return;
+ if(g.id=='del'){if(!delArm){delArm=true;g.textContent='🗑️ '+t('Tap again to delete');return}return call('deleteRow',cs,cr,pin).then(done,fail)}
+ if(g.id=='rt0'||g.closest('[data-rf]')){closeSheet();if(!D.Pets)$('#v').innerHTML='<div class="sk"></div><div class="sk"></div>';return load()}
+ if(g.id=='ra0'){try{localStorage.removeItem('api')}catch(x){}API='';return apiSetup()}
+ const lg=g.closest('[data-lang]');if(lg){lang=lg.dataset.lang;try{localStorage.setItem('lang',lang)}catch(x){}closeSheet();return render()}
+ if(g.closest('[data-lock]')){closeSheet();if(pin){pin=null;try{localStorage.removeItem('pin')}catch(x){}toast('🔒 '+t('Locked'));return render()}return setTimeout(unlock,240)}
  const l=g.closest('[data-img]');if(l){const v=src(l.dataset.img);if(v){$('#lb').innerHTML=`<img src="${E(v)}" alt="">`;$('#lb').hidden=false}return}
  if(g.closest('#lb')){$('#lb').hidden=true;return}
  const m=g.closest('[data-mo]');if(m){const f=$('#f'),base=f.elements.Date&&f.elements.Date.value||td(),n=+m.dataset.mo;f.elements[m.dataset.nf].value=n<1?addDays(base,14):addMo(base,n);return}
- const t=g.closest('[data-add],[data-np],[data-q],[data-hv],[data-p],[data-r],[data-e],[data-k],[data-t]');if(!t)return;
- const d=t.dataset;
+ const x=g.closest('[data-add],[data-np],[data-q],[data-hv],[data-p],[data-r],[data-e],[data-k],[data-t],[data-set]');if(!x)return;
+ const d=x.dataset;
+ if(d.set){return}
  if(d.add){const sh=d.add;closeSheet();return setTimeout(()=>edit(sh,0),240)}
  if(d.np)return pickNP(d.np);
  if(d.q!=null)return ask(QS[+d.q][1]);
@@ -346,21 +351,23 @@ document.addEventListener('click',e=>{
  if(d.t){tab=d.t;window.scrollTo(0,0)}
  render();
 });
-
+document.addEventListener('keydown',e=>{
+ if(e.key=='Escape'&&!$('#sheet').hidden)return closeSheet();
+ if((e.key=='Enter'||e.key==' ')&&e.target.matches('[role=checkbox],[role=button]')){e.preventDefault();e.target.click()}
+});
 /* ---------- loading: cached data first, refresh in the background ---------- */
-function apply(r){const s=JSON.stringify(r);if(s===last)return;last=s;D=r.data;H=r.headers;LS=r.lists||{};U=r.url||API;['Log','Visits'].forEach(k=>{D[k]=D[k]||[];H[k]=H[k]||[]});render()}
+function apply(r){const s=JSON.stringify(r);if(s===last)return;last=s;D=r.data;H=r.headers;LS=r.lists||{};U=r.url||API;AIOK=r.ai!==false;['Log','Visits'].forEach(k=>{D[k]=D[k]||[];H[k]=H[k]||[]});render()}
 function apiSetup(){
- $('#v').innerHTML='<div class="box p"><div class="t">🔗</div><div class="m">Paste your web app link (ends with /exec)</div><input id="au" placeholder="https://script.google.com/…/exec"><div class="acts"><button class="btn" id="as">💾</button></div></div>';
+ $('#v').innerHTML=`<div class="st"><label class="fl" for="au">🔗 ${t('Paste your web app link (ends with /exec)')}</label><input id="au" placeholder="https://script.google.com/…/exec"><div class="acts"><button class="btn" id="as">💾 ${t('Save')}</button></div></div>`;
  $('#as').onclick=()=>{const v=$('#au').value.trim();if(!/^https:\/\//.test(v))return toast('⚠️ https://…/exec');API=v;try{localStorage.setItem('api',v)}catch(e){}$('#v').innerHTML='<div class="sk"></div><div class="sk"></div>';load()};
 }
 function load(){
  if(!HAS&&!/^https/.test(API))return apiSetup();
  try{const c=localStorage.getItem('wb');if(c&&!D.Pets)apply(JSON.parse(c))}catch(e){}
- const wd=setTimeout(()=>{if(!D.Pets)$('#v').innerHTML='<div class="box p"><div class="t">⏳</div><div class="m">No answer yet. Check the Apps Script web app: access Anyone, latest version.</div><div class="acts"><button class="btn" id="rt0">🔄</button></div></div>'},12000);
+ const wd=setTimeout(()=>{if(!D.Pets)$('#v').innerHTML=`<div class="st"><div class="t">⏳</div><p class="m">${t('No answer yet. Check the Apps Script deployment.')}</p><div class="acts"><button class="btn" id="rt0">🔄</button><button class="btn o" id="ra0">🔗</button></div></div>`},12000);
  call('getAll').then(r=>{clearTimeout(wd);try{localStorage.setItem('wb',JSON.stringify(r))}catch(e){}apply(r)},e=>{clearTimeout(wd);
-  if(D.Pets)toast('⚠️ offline');else $('#v').innerHTML='<div class="box p"><div class="t">⚠️</div><div class="m">'+E(e.message||e)+'</div><div class="acts"><button class="btn" id="rt0">🔄</button><button class="btn o" id="ra0">🔗</button></div></div>'});
+  if(D.Pets)toast('📴 '+t('Offline'));else $('#v').innerHTML='<div class="st"><div class="t">⚠️ '+t('Could not load')+'</div><p class="m">'+E(e.message||e)+'</p><div class="acts"><button class="btn" id="rt0">🔄</button><button class="btn o" id="ra0">🔗</button></div></div>'});
 }
-document.addEventListener('click',e=>{if(e.target.id=='ra0'){try{localStorage.removeItem('api')}catch(x){}API='';apiSetup()}});
-window.addEventListener('error',e=>{if(!D.Pets)$('#v').innerHTML='<div class="box p"><div class="t">⚠️ Page error</div><div class="m">'+E(e.message)+'</div></div>'});
+window.addEventListener('error',e=>{if(!D.Pets)$('#v').innerHTML='<div class="st"><div class="t">⚠️</div><p class="m">'+E(e.message)+'</p></div>'});
 load();
 </script></body></html>
