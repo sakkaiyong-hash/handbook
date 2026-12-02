@@ -108,6 +108,28 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border-radius
 #pop .arr{position:absolute;width:14px;height:14px;background:var(--paper);border:var(--bw) solid var(--bd);transform:rotate(45deg)}#pop[data-side=b] .arr{top:-9px;border-right:0;border-bottom:0}#pop[data-side=t] .arr{bottom:-9px;border-left:0;border-top:0}
 #pop .btn{justify-content:flex-start;position:relative}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* no double-tap zoom (pinch zoom stays available), no accidental text selection */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{touch-action:manipulation}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,.a1,.q1{-webkit-user-select:text;user-select:text}
+/* steadier flip card on iPhone */
+.flip .in{will-change:transform;transition:transform .55s var(--ease)}
+.flip:active{scale:1}
+.dogs .flip .face{overflow:visible}
+.dogs .flip .face span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* forms and sheets that fit the phone */
+.panel{max-height:88vh;max-height:88dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-left:16px;padding-right:16px}
+.panel form{display:block;width:100%}
+input,select,textarea{display:block;max-width:100%;font-size:16px;line-height:1.3;-webkit-appearance:none;appearance:none}
+input[type=date],input[type=time]{min-width:0;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+select{padding-right:40px;background-repeat:no-repeat;background-position:right 14px center;background-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2310294a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23eaf2ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+.panel .acts{position:sticky;bottom:0;background:var(--paper);padding:12px 0 4px;margin-top:14px;z-index:2}
+.panel .acts .btn{flex:1 1 auto}
+.panel .row{flex-wrap:wrap}
 </style></head>
 <body>
 <div id="app">
@@ -155,8 +177,9 @@ const dot=n=>`<span class="dot" style="${n?pcs(n):'--pc:#fff;--pt:#10294a'}" tit
 let PH={};try{PH=JSON.parse(localStorage.getItem('ph')||'{}')}catch(e){}
 const pend={};
 function src(v){if(!v)return'';if(!/^ph:/.test(v))return v;if(PH[v])return PH[v];
- if(!pend[v]){pend[v]=1;call('getPhoto',v).then(d=>{PH[v]=d;try{localStorage.setItem('ph',JSON.stringify(PH))}catch(e){try{localStorage.removeItem('ph')}catch(x){}}pend[v]=0;render()},()=>{pend[v]=2})}return''}
-const th=(v,c,alt)=>v?(src(v)?`<img class="${c||'th'}" src="${E(src(v))}" data-img="${E(v)}" alt="${E(alt||'')}">`:`<div class="${c||'th'}"><span class="spin"></span></div>`):'';
+ if(!pend[v]){pend[v]=1;call('getPhoto',v).then(d=>{PH[v]=d;try{localStorage.setItem('ph',JSON.stringify(PH))}catch(e){try{localStorage.removeItem('ph')}catch(x){}}pend[v]=0;phFill(v,d)},()=>{pend[v]=2})}return''}
+function phFill(v,d){document.querySelectorAll('[data-phid]').forEach(e=>{if(e.dataset.phid!==v)return;const i=new Image();i.className=e.className.replace(/\bph-wait\b/,'').trim();i.alt=e.dataset.alt||'';i.decoding='async';i.dataset.img=v;i.onload=()=>e.replaceWith(i);i.src=d})}
+const th=(v,c,alt)=>v?(src(v)?`<img class="${c||'th'}" src="${E(src(v))}" data-img="${E(v)}" alt="${E(alt||'')}" decoding="async">`:`<div class="${c||'th'} ph-wait" data-phid="${E(v)}" data-alt="${E(alt||'')}"><span class="spin"></span></div>`):'';
 function age(b){const d=dt(b);if(!d)return'';const n=today();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return Math.floor(m/12)+'y '+(m%12)+'m'}
 function hs(r){if(!r['Next Due'])return['❔',''];const n=dd(r['Next Due']);return n<0?['🔴 '+(-n)+'d','r']:n<=30?['🟠 '+n+'d','']:['🟢','g']}
 const bd=(x,c)=>`<span class="bd ${c||''}">${x}</span>`;
@@ -186,7 +209,7 @@ function home(){
   return`<div class="dg">${dot(p.Name)}<b>${E(p.Name)}</b><div class="pr"><span>🍽️</span>${barH(ml.filter(x=>x.done).length,ml.length,c)}<span>${ml.filter(x=>x.done).length}/${ml.length}</span></div><div class="pr"><span>🛁</span>${barH(cl.filter(x=>x.done).length,cl.length,c)}<span>${cl.filter(x=>x.done).length}/${cl.length}</span></div></div>`}).join('');
  const sk=streak(),it=items().filter(x=>x.d).sort((a,b)=>a.d>b.d?1:-1);
  const dogs=D.Pets.map(p=>{const w=latest(p.Name),ws=D.Weight.filter(x=>x.Pet==p.Name).sort((a,b)=>a.Date>b.Date?1:-1).slice(-3).map(x=>x.Kg).join(' → '),nx=items().filter(x=>x.d&&x.p==p.Name).sort((a,b)=>a.d>b.d?1:-1)[0],lv=D.Visits.filter(v=>v.Pet==p.Name).sort((a,b)=>a.Date<b.Date?1:-1)[0],on=flipSet.has(p.Name);
-  return`<div class="flip ${on?'on':''}" data-flip="${E(p.Name)}" style="${pcs(p.Name)}"><div class="in"><div class="face st front" role="button" tabindex="${on?-1:0}" aria-pressed="${on}" aria-label="${E(p.Name)}">${p.Photo&&src(p.Photo)?th(p.Photo,'av',p.Name):'<div class="av">🐶</div>'}<b>${E(p.Name)}</b><span>🎂 ${age(p.Birthday)}</span><span>⚖️ ${w.l?w.l.Kg+' kg'+arrow(w.d):'—'}</span>${pin?`<button class="btn q" data-e="Pets|${p._row}" aria-label="${t('Edit')} ${E(p.Name)}">✏️</button>`:''}</div><div class="face st back" aria-hidden="${!on}"><b>${E(p.Name)}</b><span>🎂 ${fmt(p.Birthday)}</span><span>⚖️ ${ws||'—'}</span><span>⏭️ ${nx?nx.i+' '+fmt(nx.d):'—'}</span><span>🩺 ${lv?fmt(lv.Date):'—'}</span><button class="btn sm" data-p="${E(p.Name)}" data-t="Today" tabindex="${on?0:-1}">✅ ${t('Today')}</button></div></div></div>`}).join('');
+  return`<div class="flip ${on?'on':''}" data-flip="${E(p.Name)}" style="${pcs(p.Name)}"><div class="in"><div class="face st front" role="button" tabindex="${on?-1:0}" aria-pressed="${on}" aria-label="${E(p.Name)}">${p.Photo?th(p.Photo,'av',p.Name):'<div class="av">🐶</div>'}<b>${E(p.Name)}</b><span>🎂 ${age(p.Birthday)}</span><span>⚖️ ${w.l?w.l.Kg+' kg'+arrow(w.d):'—'}</span>${pin?`<button class="btn q" data-e="Pets|${p._row}" aria-label="${t('Edit')} ${E(p.Name)}">✏️</button>`:''}</div><div class="face st back" aria-hidden="${!on}"><b>${E(p.Name)}</b><span>🎂 ${fmt(p.Birthday)}</span><span>⚖️ ${ws||'—'}</span><span>⏭️ ${nx?nx.i+' '+fmt(nx.d):'—'}</span><span>🩺 ${lv?fmt(lv.Date):'—'}</span><button class="btn sm" data-p="${E(p.Name)}" data-t="Today" tabindex="${on?0:-1}">✅ ${t('Today')}</button></div></div></div>`}).join('');
  return`<div class="st hero" role="button" tabindex="0" data-t="Today"><svg class="ring" viewBox="0 0 140 140" width="124" height="124" role="img" aria-label="${dn}/${ts.length}"><circle class="tr" cx="70" cy="70" r="54" fill="none" stroke-width="16"/><circle class="pg" cx="70" cy="70" r="54" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 70 70)"/><text x="70" y="80" text-anchor="middle">${pct}%</text></svg><div class="legend">${legend}<div class="streak">🔥 ${sk} ${sk==1?'day':'days'}</div></div></div>`
   +`<div class="dogs">${dogs}</div><h2>⏭️ ${t('Next up')}</h2><div class="st flat">${it.length?`<div class="rail">${it.slice(0,3).map(node).join('')}</div>`:'<p class="m">📅 ＋ 🏥</p>'}</div>`;
 }
@@ -347,6 +370,22 @@ function tog(s){
  tick=on?s:'';render();call('logToggle',k,key,d,on,pin).then(()=>{last=''},e=>{fail(e);load()});
 }
 /* ---------- reminders → calendar ---------- */
+function icsText(p){
+ const esc=x=>String(x||'').replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\r?\n/g,'\\n'),z=n=>String(n).padStart(2,'0'),d=p.date.replace(/-/g,''),timed=/^\d\d:\d\d$/.test(p.time||'');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Woody Bonnie Handbook//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+Date.now()+Math.random().toString(36).slice(2)+'@woody-bonnie','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')];
+ if(timed){const h=+p.time.slice(0,2),mm=p.time.slice(3,5);L.push('DTSTART:'+d+'T'+z(h)+mm+'00','DTEND:'+(h==23?addDays(p.date,1).replace(/-/g,'')+'T00':d+'T'+z(h+1))+mm+'00')}
+ else L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+addDays(p.date,1).replace(/-/g,''));
+ L.push('SUMMARY:'+esc(p.title),'DESCRIPTION:'+esc(p.desc));if(p.loc)L.push('LOCATION:'+esc(p.loc));
+ if(/^FREQ=(DAILY|WEEKLY|MONTHLY|YEARLY)(;INTERVAL=\d+)?$/.test(p.rep||''))L.push('RRULE:'+p.rep);
+ String(p.alerts||'').split(',').filter(x=>/^\d{1,2}$/.test(x)).forEach(n=>{n=+n;L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(p.title),'TRIGGER:'+(timed?(n?'-P'+n+'D':'-PT15M'):(n?'-P'+(n-1)+'DT15H':'PT9H')),'END:VALARM')});
+ L.push('END:VEVENT','END:VCALENDAR');return L.join('\r\n');
+}
+async function toCal(p){
+ const txt=icsText(p),name=((p.title||'reminder').replace(/[^\w\u4e00-\u9fa5]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'reminder')+'.ics';
+ try{const f=new File([txt],name,{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:p.title});return}}catch(e){if(e&&e.name=='AbortError')return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('📥 '+name);return}catch(e){}
+ window.open(U+'?'+new URLSearchParams(Object.assign({ics:1},p)),'_blank');
+}
 function remind(sh,row){
  const r=D[sh].find(x=>x._row==row)||{},w=r.Pet||'Woody & Bonnie',cl=D.Clinics.find(c=>c.Name==r.Clinic);
  const q={t:'',d:addDays(td(),1),tm:'',rep:'',al:'1',x:''};rl=cl?cl.Name+(cl.Area?', '+cl.Area:''):(r.Clinic||'');
@@ -357,9 +396,10 @@ function remind(sh,row){
  else if(sh=='Care'){q.t=(CI[r.Task]||'✅')+' '+w+' · '+r.Task;q.x='Task: '+r.Task+'\nDetails: '+(r.Details||'-')}
  else{q.t='⚖️ Weigh Woody & Bonnie';q.rep='FREQ=WEEKLY';q.tm='09:00';q.x='Weekly weigh-in.'}
  q.x+='\n\nHandbook: '+U;
- setSheet(`<div class="t" style="font:800 20px var(--disp)">📅</div><label class="fl" for="rt">🏷️</label><input id="rt" value="${E(q.t)}"><label class="fl" for="rd">📅</label><input id="rd" type="date" value="${q.d}"><label class="fl" for="rm">🕒</label><input id="rm" type="time" value="${q.tm}"><label class="fl" for="rr">🔁</label><select id="rr">${REP.map(x=>`<option value="${x[0]}" ${x[0]==q.rep?'selected':''}>${t(x[1])}</option>`).join('')}</select><label class="fl" for="ra">🔔</label><select id="ra">${ALR.map(x=>`<option value="${x[0]}" ${x[0]==q.al?'selected':''}>${x[1]}</option>`).join('')}</select><label class="fl" for="rx">📝</label><textarea id="rx" rows="6">${E(q.x)}</textarea><div class="acts"><button class="btn" id="ri">🍎 Calendar</button><button class="btn o" id="rg">📆 Google</button><button class="btn o" data-close>${t('Cancel')}</button></div>`,t('Remind')||'Reminder');
+ setSheet(`<div class="t" style="font:800 20px var(--disp)">📅</div><label class="fl" for="rt">🏷️</label><input id="rt" value="${E(q.t)}"><label class="fl" for="rd">📅</label><input id="rd" type="date" value="${q.d}"><label class="fl" for="rm">🕒</label><input id="rm" type="time" value="${q.tm}"><label class="fl" for="rr">🔁</label><select id="rr">${REP.map(x=>`<option value="${x[0]}" ${x[0]==q.rep?'selected':''}>${t(x[1])}</option>`).join('')}</select><label class="fl" for="ra">🔔</label><select id="ra">${ALR.map(x=>`<option value="${x[0]}" ${x[0]==q.al?'selected':''}>${x[1]}</option>`).join('')}</select><label class="fl" for="rx">📝</label><textarea id="rx" rows="6">${E(q.x)}</textarea><div class="acts"><button class="btn" id="ri">🍎 Calendar</button><button class="btn o" id="rg">📆 Google</button><button class="btn o" id="rs" aria-label=".ics link">🔗</button><button class="btn o" data-close>${t('Cancel')}</button></div>`,t('Remind')||'Reminder');
  const g=()=>({title:$('#rt').value,date:$('#rd').value,time:$('#rm').value,rep:$('#rr').value,alerts:$('#ra').value,desc:$('#rx').value.slice(0,900),loc:rl});
- $('#ri').onclick=()=>{const p=g();if(!p.date)return toast('📅 ?');window.open(U+'?'+new URLSearchParams(Object.assign({ics:1},p)),'_blank')};
+ $('#ri').onclick=()=>{const p=g();if(!p.date)return toast('📅 ?');toCal(p)};
+ $('#rs').onclick=()=>{const p=g();if(!p.date)return toast('📅 ?');window.open(U+'?'+new URLSearchParams(Object.assign({ics:1},p)),'_blank')};
  $('#rg').onclick=()=>{const p=g();if(!p.date)return toast('📅 ?');const d=p.date.replace(/-/g,''),e=p.time?(+p.time.slice(0,2)+1)%24:0;
   const dates=p.time?d+'T'+p.time.replace(':','')+'00/'+d+'T'+String(e).padStart(2,'0')+p.time.slice(3,5)+'00':d+'/'+addDays(p.date,1).replace(/-/g,'');
   window.open('https://calendar.google.com/calendar/render?'+new URLSearchParams(Object.assign({action:'TEMPLATE',text:p.title,dates:dates,details:p.desc,location:p.loc},p.rep?{recur:'RRULE:'+p.rep}:{})),'_blank')};
@@ -420,6 +460,7 @@ function load(){
  call('getAll').then(r=>{clearTimeout(wd);try{localStorage.setItem('wb',JSON.stringify(r))}catch(e){}apply(r)},e=>{clearTimeout(wd);
   if(D.Pets)toast('📴 '+t('Offline'));else $('#v').innerHTML='<div class="st"><div class="t">⚠️ '+t('Could not load')+'</div><p class="m">'+E(e.message||e)+'</p><div class="acts"><button class="btn" id="rt0">🔄</button><button class="btn o" id="ra0">🔗</button></div></div>'});
 }
+document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea,select'))e.preventDefault()});
 window.addEventListener('error',e=>{if(!D.Pets)$('#v').innerHTML='<div class="st"><div class="t">⚠️</div><p class="m">'+E(e.message)+'</p></div>'});
 window.addEventListener('scroll',closePop,{passive:true});window.addEventListener('resize',closePop);
 load();
