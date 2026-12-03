@@ -130,10 +130,12 @@ select{padding-right:40px;background-repeat:no-repeat;background-position:right 
 .panel .acts{position:sticky;bottom:0;background:var(--paper);padding:12px 0 4px;margin-top:14px;z-index:2}
 .panel .acts .btn{flex:1 1 auto}
 .panel .row{flex-wrap:wrap}
+mark{background:var(--sun);color:#10294a;border-radius:4px;padding:0 2px}
+#net{min-height:18px;font-weight:700}
 </style></head>
 <body>
 <div id="app">
-<header class="top"><div id="greet"></div><div class="tools"><a class="btn bad ib" id="sos" target="_blank" rel="noopener" aria-label="Emergency vet">🚨</a><button class="btn o ib" id="set" aria-label="Settings">⚙️</button></div></header>
+<header class="top"><div><div id="greet"></div><div id="net" class="m" role="status"></div></div><div class="tools"><button class="btn o ib" id="srch" aria-label="Search">🔍</button><a class="btn bad ib" id="sos" target="_blank" rel="noopener" aria-label="Emergency vet">🚨</a><button class="btn o ib" id="set" aria-label="Settings">⚙️</button></div></header>
 <main id="v"><div class="sk"></div><div class="sk"></div><div class="sk" style="height:70px"></div></main>
 </div>
 <div id="dial" hidden><div id="dialItems" role="menu" style="display:contents"></div><button class="btn ib" id="fab" aria-label="Add" aria-expanded="false" aria-haspopup="menu">＋</button></div>
@@ -141,13 +143,13 @@ select{padding-right:40px;background-repeat:no-repeat;background-position:right 
 <div class="sheet" id="sheet" hidden><div class="scrim" data-close></div><div class="panel" id="panel" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div id="lb" hidden></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
-const ZH={'Home':'首页','Today':'今日','Health':'健康','Vets':'兽医','AI':'智能','Weight':'体重','Timeline':'时间线','Records':'记录','Visits':'就诊','Overdue':'已逾期','This week':'本周','This month':'本月','Later':'之后','No date':'未设日期','Next up':'即将到来','Settings':'设置','Language':'语言','Unlock':'解锁','Lock':'锁定','Refresh':'刷新','Save':'保存','Cancel':'取消','Delete':'删除','Add':'添加','Edit':'编辑','Both':'两只','Meal':'餐别','Care':'护理','Record':'记录','Visit':'就诊','Vet':'兽医','Streak':'连续','Remind':'提醒','More':'更多','Near me':'附近','Search':'搜索','Enter PIN':'输入密码','Wrong PIN':'密码错误','Saved':'已保存','Offline':'离线','Ask':'提问','Nothing here yet':'暂无内容','Weekly weigh-in':'每周称重','Morning':'早上','Noon':'中午','Evening':'晚上','Snack':'零食','Pet':'狗狗','Date':'日期','Next Due':'下次到期','Next Appt':'下次预约','Clinic':'诊所','Reason':'原因','Diagnosis':'诊断','Advice':'医嘱','Medication':'药物','Notes':'备注','Report':'报告','Photo':'照片','Food':'食物','Amount':'份量','Task':'任务','Details':'详情','Type':'类型','Item':'项目','Kg':'公斤','Name':'名字','Chinese Name':'中文名','Birthday':'生日','Area':'地区','Phone':'电话','Website':'网站','Maps Link':'地图链接','Hours':'营业时间','Kibble':'狗粮','Kibble + chicken':'狗粮+鸡肉','Wet food':'湿粮','Cooked meat':'熟肉','Treats':'零食','Add water':'加水','Small portion':'小份量','Mix with chicken':'拌鸡肉','Soak kibble':'泡软狗粮','Vaccination':'疫苗','Deworming':'驱虫','Grooming':'美容','Abnormal':'异常','Other':'其他','Rabies':'狂犬病','DHPP (5-in-1)':'五联疫苗','Bordetella (kennel cough)':'犬窝咳','Leptospirosis':'钩端螺旋体','Booster':'加强针','Internal worms':'体内驱虫','Heartworm':'心丝虫','Flea & tick':'驱跳蚤蜱虫','Combined':'综合','Bath':'洗澡','Haircut':'剪毛','Nail trim':'剪指甲','Ear cleaning':'清耳','Teeth cleaning':'洁牙','Vomiting':'呕吐','Diarrhoea':'腹泻','Limping':'跛行','Skin / itching':'皮肤/瘙痒','Ear problem':'耳朵问题','Not eating':'不吃东西','DBKL licence':'DBKL 狗牌','Blood test':'验血','Vet check-up':'兽医检查','Microchip':'芯片','Insurance renewal':'保险续期','Check-up':'检查','Illness':'生病','Injury':'受伤','Surgery':'手术','Dental':'牙科','Follow-up':'复诊','Bathing':'洗澡','Shampoo':'沐浴露','Brushing':'梳毛','Nail trimming':'剪指甲','Teeth brushing':'刷牙','Eye cleaning':'清洁眼睛','Every week':'每周','Every 2 weeks':'每两周','Every month':'每月','Daily':'每天','Every 2-3 days':'每2-3天','Weekly':'每周','Every 6 weeks':'每6周','Hypoallergenic':'低敏','Oatmeal':'燕麦','Medicated (vet advised)':'药用（兽医建议）','Puppy / gentle':'幼犬/温和','Ear cleaner + cotton pad':'洗耳液+棉片','Damp cotton only':'湿棉花','Vet-recommended solution':'兽医推荐药水','Daily wipe':'每天擦拭','Weekly wipe':'每周擦拭',
+const ZH={'Who':'谁','Who?':'谁？','I am':'我是','Done by':'执行者','Brought by':'带去的人','Weighed by':'称重者','Dad':'爸爸','Mum':'妈妈','Sister':'姐姐','Eldest brother':'大哥','2nd brother':'二哥','Brother':'哥哥','Husband':'老公','Wife':'老婆','Helper':'帮佣','Synced':'已同步','Pending':'待同步','Search':'搜索','Search everything':'搜索全部','Home':'首页','Today':'今日','Health':'健康','Vets':'兽医','AI':'智能','Weight':'体重','Timeline':'时间线','Records':'记录','Visits':'就诊','Overdue':'已逾期','This week':'本周','This month':'本月','Later':'之后','No date':'未设日期','Next up':'即将到来','Settings':'设置','Language':'语言','Unlock':'解锁','Lock':'锁定','Refresh':'刷新','Save':'保存','Cancel':'取消','Delete':'删除','Add':'添加','Edit':'编辑','Both':'两只','Meal':'餐别','Care':'护理','Record':'记录','Visit':'就诊','Vet':'兽医','Streak':'连续','Remind':'提醒','More':'更多','Near me':'附近','Search':'搜索','Enter PIN':'输入密码','Wrong PIN':'密码错误','Saved':'已保存','Offline':'离线','Ask':'提问','Nothing here yet':'暂无内容','Weekly weigh-in':'每周称重','Morning':'早上','Noon':'中午','Evening':'晚上','Snack':'零食','Pet':'狗狗','Date':'日期','Next Due':'下次到期','Next Appt':'下次预约','Clinic':'诊所','Reason':'原因','Diagnosis':'诊断','Advice':'医嘱','Medication':'药物','Notes':'备注','Report':'报告','Photo':'照片','Food':'食物','Amount':'份量','Task':'任务','Details':'详情','Type':'类型','Item':'项目','Kg':'公斤','Name':'名字','Chinese Name':'中文名','Birthday':'生日','Area':'地区','Phone':'电话','Website':'网站','Maps Link':'地图链接','Hours':'营业时间','Kibble':'狗粮','Kibble + chicken':'狗粮+鸡肉','Wet food':'湿粮','Cooked meat':'熟肉','Treats':'零食','Add water':'加水','Small portion':'小份量','Mix with chicken':'拌鸡肉','Soak kibble':'泡软狗粮','Vaccination':'疫苗','Deworming':'驱虫','Grooming':'美容','Abnormal':'异常','Other':'其他','Rabies':'狂犬病','DHPP (5-in-1)':'五联疫苗','Bordetella (kennel cough)':'犬窝咳','Leptospirosis':'钩端螺旋体','Booster':'加强针','Internal worms':'体内驱虫','Heartworm':'心丝虫','Flea & tick':'驱跳蚤蜱虫','Combined':'综合','Bath':'洗澡','Haircut':'剪毛','Nail trim':'剪指甲','Ear cleaning':'清耳','Teeth cleaning':'洁牙','Vomiting':'呕吐','Diarrhoea':'腹泻','Limping':'跛行','Skin / itching':'皮肤/瘙痒','Ear problem':'耳朵问题','Not eating':'不吃东西','DBKL licence':'DBKL 狗牌','Blood test':'验血','Vet check-up':'兽医检查','Microchip':'芯片','Insurance renewal':'保险续期','Check-up':'检查','Illness':'生病','Injury':'受伤','Surgery':'手术','Dental':'牙科','Follow-up':'复诊','Bathing':'洗澡','Shampoo':'沐浴露','Brushing':'梳毛','Nail trimming':'剪指甲','Teeth brushing':'刷牙','Eye cleaning':'清洁眼睛','Every week':'每周','Every 2 weeks':'每两周','Every month':'每月','Daily':'每天','Every 2-3 days':'每2-3天','Weekly':'每周','Every 6 weeks':'每6周','Hypoallergenic':'低敏','Oatmeal':'燕麦','Medicated (vet advised)':'药用（兽医建议）','Puppy / gentle':'幼犬/温和','Ear cleaner + cotton pad':'洗耳液+棉片','Damp cotton only':'湿棉花','Vet-recommended solution':'兽医推荐药水','Daily wipe':'每天擦拭','Weekly wipe':'每周擦拭',
 'AI needs a free Google key':'智能助手需要免费的 Google 密钥','1. Get a key at aistudio.google.com/apikey':'1. 在 aistudio.google.com/apikey 获取密钥','2. Apps Script → Project Settings ⚙️ → Script properties → add GEMINI_KEY':'2. Apps Script → 项目设置 ⚙️ → 脚本属性 → 添加 GEMINI_KEY','3. Come back here and tap Refresh':'3. 回到这里点“刷新”','Not a vet. Urgent signs: call a clinic.':'这不是兽医。情况紧急请联系诊所。','Location is blocked':'位置权限被关闭','iPhone Settings → Privacy & Security → Location Services → On':'iPhone 设置 → 隐私与安全性 → 定位服务 → 开启','Then scroll to Safari Websites (or this app) → While Using':'然后找到“Safari 网站”（或此 App）→ 使用期间','Or search a clinic by name with 🔎':'或用 🔎 按名字搜索诊所','Open the GitHub link, not the Apps Script page':'请打开 GitHub 链接，不要用 Apps Script 页面','Clinic name':'诊所名字','Paste your web app link (ends with /exec)':'粘贴你的网页应用链接（以 /exec 结尾）','Tap again to delete':'再点一次删除','No answer yet. Check the Apps Script deployment.':'暂无响应。请检查 Apps Script 部署。','Could not load':'无法加载','Unlocked':'已解锁','Locked':'已锁定','Report':'报告'};
 let lang='en';try{lang=localStorage.getItem('lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){}
 const t=s=>lang=='zh'&&ZH[s]||s,loc=()=>lang=='zh'?'zh-CN':undefined;
 const MI={Morning:'🌅',Noon:'☀️',Evening:'🌙',Snack:'🦴'},CI={Bathing:'🛁',Shampoo:'🧴',Brushing:'🪮','Nail trimming':'💅','Ear cleaning':'👂','Teeth brushing':'🪥','Eye cleaning':'👁️'};
 const TI={Vaccination:'💉',Deworming:'🪱',Grooming:'✂️',Abnormal:'⚠️',Other:'📌'},RI={'Check-up':'🩺',Vaccination:'💉',Illness:'🤒',Injury:'🩹',Surgery:'🏥',Dental:'🦷','Follow-up':'🔁',Other:'📋'};
-const FI={Pet:'🐶',Date:'📅','Next Due':'⏭️','Next Appt':'⏭️',Clinic:'🏥',Reason:'📋',Diagnosis:'🔎',Advice:'💬',Medication:'💊',Notes:'📝',Report:'📄',Photo:'📷',Meal:'🍽️',Food:'🥣',Amount:'⚖️',Task:'✅',Details:'🔁',Type:'🏷️',Item:'🔖',Kg:'⚖️',Name:'🐾','Chinese Name':'🈶',Birthday:'🎂',Area:'📍',Phone:'📞',WhatsApp:'💬',Website:'🌐','Maps Link':'🗺️',Hours:'🕒'};
+const FI={Who:'🧑',Pet:'🐶',Date:'📅','Next Due':'⏭️','Next Appt':'⏭️',Clinic:'🏥',Reason:'📋',Diagnosis:'🔎',Advice:'💬',Medication:'💊',Notes:'📝',Report:'📄',Photo:'📷',Meal:'🍽️',Food:'🥣',Amount:'⚖️',Task:'✅',Details:'🔁',Type:'🏷️',Item:'🔖',Kg:'⚖️',Name:'🐾','Chinese Name':'🈶',Birthday:'🎂',Area:'📍',Phone:'📞',WhatsApp:'💬',Website:'🌐','Maps Link':'🗺️',Hours:'🕒'};
 const PCOL=[['#ffc82e','#10294a'],['#b7a3ff','#10294a'],['#7fd8c0','#10294a']];
 const QS=[['✨','Give a full summary of both dogs: overview, weight trend, feeding, health records and visits, upcoming dates, and any advice.'],['⏰','What is due or overdue soon, and what should I do first?'],['⚖️','Analyse the weight trend of each dog and say whether anything needs attention.'],['🍽️','Review the feeding plan for each dog and give suggestions.'],['🛁','Review the care routine and how consistently it was done, and suggest improvements.']];
 const REP=[['','—'],['FREQ=DAILY','Daily'],['FREQ=WEEKLY','Weekly'],['FREQ=WEEKLY;INTERVAL=2','Every 2 weeks'],['FREQ=MONTHLY','Every month'],['FREQ=MONTHLY;INTERVAL=3','3 mo'],['FREQ=MONTHLY;INTERVAL=6','6 mo'],['FREQ=YEARLY','1 y']];
@@ -156,11 +158,34 @@ let D={Log:[],Visits:[]},H={},LS={},U='',AIOK=true,tab='home',pet='All',hv='tl',
 const HAS=!!(window.google&&google.script&&google.script.run);
 try{pin=localStorage.getItem('pin')}catch(e){}
 try{if(!API)API=localStorage.getItem('api')||''}catch(e){}
-function call(fn,...a){
+function raw(fn,...a){
  if(HAS)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
  const q=fn=='getAll'?fetch(API+'?fn=getAll'):fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:a})});
  return q.then(r=>r.json()).then(r=>{if(r.error||r.ok===false)throw new Error(r.error);return fn=='getAll'?r:r.result});
 }
+/* offline: ticks, saves and deletes wait in an outbox and are sent when the connection returns */
+const WR=new Set(['saveRow','deleteRow','logToggle']);let OB=[],flushing=false;
+try{OB=JSON.parse(localStorage.getItem('ob')||'[]')}catch(e){}
+const saveOB=()=>{try{localStorage.setItem('ob',JSON.stringify(OB))}catch(e){}};
+function call(fn,...a){
+ if(HAS)return raw(fn,...a);
+ if(!WR.has(fn))return raw(fn,...a).catch(e=>{if(fn!='getAll'&&(!navigator.onLine||e instanceof TypeError))throw new Error('📴 '+t('Offline'));throw e});
+ if(OB.length||!navigator.onLine)return enqueue(fn,a);
+ return raw(fn,...a).catch(e=>{if(e instanceof TypeError||!navigator.onLine)return enqueue(fn,a);throw e});
+}
+function enqueue(fn,a){OB.push({fn,a});saveOB();localApply(fn,a);netBadge();toast('📴 '+t('Pending')+' '+OB.length);return Promise.resolve('queued')}
+function localApply(fn,a){
+ if(fn=='saveRow'){const sh=a[0],o=a[1];if(!D[sh])return;if(o._row){const r=D[sh].find(x=>x._row==o._row);if(r)Object.assign(r,o,{_pending:1})}else D[sh].push(Object.assign({},o,{_row:0,_pending:1}))}
+ else if(fn=='deleteRow'){D[a[0]]=D[a[0]].filter(x=>x._row!=a[1])}
+ last='';if(typeof render=='function'&&D.Pets)render();
+}
+async function flush(){
+ if(flushing||!OB.length||!navigator.onLine||HAS)return;flushing=true;
+ while(OB.length){const it=OB[0];try{await raw(it.fn,...it.a);OB.shift();saveOB()}catch(e){if(e instanceof TypeError||!navigator.onLine)break;OB.shift();saveOB();toast('⚠️ '+(e.message||e))}}
+ flushing=false;netBadge();if(!OB.length){toast('✅ '+t('Synced'));load()}
+}
+function netBadge(){const n=document.getElementById('net');if(!n)return;n.textContent=!navigator.onLine?'📴 '+t('Offline')+(OB.length?'  ⏳ '+OB.length:''):OB.length?'⏳ '+OB.length:''}
+window.addEventListener('online',()=>{netBadge();flush()});window.addEventListener('offline',netBadge);
 const $=s=>document.querySelector(s);
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DAY=864e5,today=()=>new Date(new Date().toDateString()),dt=s=>s?new Date(s+'T00:00:00'):null;
@@ -171,6 +196,13 @@ const fmt=s=>{const d=dt(s);return d?d.toLocaleDateString(loc(),{day:'numeric',m
 const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400+String(m).length*30)};
 const fail=e=>toast('⚠️ '+(e&&e.message||e));
+let ME='',whoCb=null;try{ME=localStorage.getItem('me')||''}catch(e){}
+const setME=v=>{ME=v;try{localStorage.setItem('me',v)}catch(e){}};
+const whoNames=()=>(LS.Who&&LS.Who.length?LS.Who:['Dad','Mum','Sister','Eldest brother','2nd brother','Brother','Husband','Wife','Helper']);
+const logEntry=(k,key,d)=>D.Log.find(l=>l.Kind==k&&String(l.Key)==key&&l.Date==d);
+const whoTag=(k,key)=>{const l=logEntry(k,key,td());return l?'\n✅ '+(l.Who?E(t(l.Who))+' ':'')+(l.Time?E(l.Time):''):''};
+const pendRow=(sh,row)=>{const r=(D[sh]||[]).find(x=>x._row==row);return !!(r&&r._pending)};
+function askWho(cb){whoCb=cb;setSheet(`<div class="t" style="font:800 20px var(--disp)">🧑 ${t('Who?')}</div><div class="menu">${whoNames().map(n=>`<button class="btn o" data-who="${E(n)}">${E(t(n))}</button>`).join('')}</div>`,t('Who?'))}
 const pets=()=>(D.Pets||[]).map(p=>p.Name),pi=n=>Math.max(0,pets().indexOf(n)),pcs=n=>`--pc:${PCOL[pi(n)%3][0]};--pt:${PCOL[pi(n)%3][1]}`;
 const dot=n=>`<span class="dot" style="${n?pcs(n):'--pc:#fff;--pt:#10294a'}" title="${E(n||t('Both'))}">${n?E(n[0]):'🐾'}</span>`;
 /* photos live in the Sheet; fetched once, cached on the phone */
@@ -213,7 +245,7 @@ function home(){
  return`<div class="st hero" role="button" tabindex="0" data-t="Today"><svg class="ring" viewBox="0 0 140 140" width="124" height="124" role="img" aria-label="${dn}/${ts.length}"><circle class="tr" cx="70" cy="70" r="54" fill="none" stroke-width="16"/><circle class="pg" cx="70" cy="70" r="54" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 70 70)"/><text x="70" y="80" text-anchor="middle">${pct}%</text></svg><div class="legend">${legend}<div class="streak">🔥 ${sk} ${sk==1?'day':'days'}</div></div></div>`
   +`<div class="dogs">${dogs}</div><h2>⏭️ ${t('Next up')}</h2><div class="st flat">${it.length?`<div class="rail">${it.slice(0,3).map(node).join('')}</div>`:'<p class="m">📅 ＋ 🏥</p>'}</div>`;
 }
-const chk=(k,key,on,pt,title,meta,r,sh,x)=>`<div class="ck ${on?'on':''} ${tick==k+'|'+key?'pop':''}" style="${pcs(pt)}" role="checkbox" aria-checked="${on}" tabindex="0" data-k="${E(k+'|'+key)}"><span class="cbx"></span><div class="g"><div class="t">${title}</div>${meta?`<div class="m">${meta}</div>`:''}</div>${dot(pt)}${x||''}${more(sh,r._row)}</div>`;
+const chk=(k,key,on,pt,title,meta,r,sh,x)=>`<div class="ck ${on?'on':''} ${tick==k+'|'+key?'pop':''}" style="${pcs(pt)}" role="checkbox" aria-checked="${on}" tabindex="0" data-k="${E(k+'|'+key)}"><span class="cbx"></span><div class="g"><div class="t">${title}</div>${(meta||on)?`<div class="m">${meta||''}${on?whoTag(k,key):''}</div>`:''}</div>${dot(pt)}${x||''}${more(sh,r._row)}</div>`;
 function today_(){
  const d=td(),meals=D.Feeding.filter(mine),cares=D.Care.filter(mine);let o=pills();
  const order=['Morning','Noon','Evening','Snack'];
@@ -233,15 +265,15 @@ function health(){
   if(none.length)o+=`<h2>❔ ${t('No date')}</h2><div class="st flat"><div class="rail">${none.map(node).join('')}</div></div>`;
   return o+(fl.length?'':'<div class="st m">'+t('Nothing here yet')+'</div>');
  }
- if(hv=='rec')return o+(D.Health.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>(a['Next Due']||'9')>(b['Next Due']||'9')?1:-1).map(r=>{const b=hs(r);return`<div class="st slip" style="${pcs(r.Pet)}"><div class="row"><div class="g"><div class="t">${TI[r.Type]||'📌'} ${E(t(r.Item||r.Type))}</div><div class="m">📅 ${fmt(r.Date)}   ⏭️ ${fmt(r['Next Due'])}${r.Clinic?'\n🏥 '+E(r.Clinic):''}${r.Notes?'\n📝 '+E(r.Notes):''}</div></div>${th(r.Photo)}${bd(b[0],b[1])}${more('Health',r._row)}</div></div>`}).join('')||'<div class="st m">'+t('Nothing here yet')+'</div>');
- if(hv=='vis')return o+(D.Visits.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>a.Date<b.Date?1:-1).map(r=>`<div class="st slip" style="${pcs(r.Pet)}"><div class="row"><div class="g"><div class="t">${RI[r.Reason]||'🩺'} ${E(t(r.Reason))} <span class="m">${fmt(r.Date)}</span></div><div class="m">🏥 ${E(r.Clinic||'—')}</div></div>${th(r.Report,'th',t('Report'))}${more('Visits',r._row)}</div>${[['🔎',r.Diagnosis],['💬',r.Advice],['💊',r.Medication],['⏭️',r['Next Appt']&&fmt(r['Next Appt'])]].filter(x=>x[1]).map(x=>`<div class="m" style="margin-top:4px">${x[0]} ${E(x[1])}</div>`).join('')}</div>`).join('')||'<div class="st m">'+t('Nothing here yet')+'</div>');
+ if(hv=='rec')return o+(D.Health.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>(a['Next Due']||'9')>(b['Next Due']||'9')?1:-1).map(r=>{const b=hs(r);return`<div class="st slip" style="${pcs(r.Pet)}"><div class="row"><div class="g"><div class="t">${TI[r.Type]||'📌'} ${E(t(r.Item||r.Type))}</div><div class="m">📅 ${fmt(r.Date)}   ⏭️ ${fmt(r['Next Due'])}${r.Who?'\n🧑 '+E(t(r.Who)):''}${r.Clinic?'\n🏥 '+E(r.Clinic):''}${r.Notes?'\n📝 '+E(r.Notes):''}</div></div>${th(r.Photo)}${bd(b[0],b[1])}${more('Health',r._row)}</div></div>`}).join('')||'<div class="st m">'+t('Nothing here yet')+'</div>');
+ if(hv=='vis')return o+(D.Visits.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>a.Date<b.Date?1:-1).map(r=>`<div class="st slip" style="${pcs(r.Pet)}"><div class="row"><div class="g"><div class="t">${RI[r.Reason]||'🩺'} ${E(t(r.Reason))} <span class="m">${fmt(r.Date)}</span></div><div class="m">🏥 ${E(r.Clinic||'—')}${r.Who?'   🧑 '+E(t(r.Who)):''}</div></div>${th(r.Report,'th',t('Report'))}${more('Visits',r._row)}</div>${[['🔎',r.Diagnosis],['💬',r.Advice],['💊',r.Medication],['⏭️',r['Next Appt']&&fmt(r['Next Appt'])]].filter(x=>x[1]).map(x=>`<div class="m" style="margin-top:4px">${x[0]} ${E(x[1])}</div>`).join('')}</div>`).join('')||'<div class="st m">'+t('Nothing here yet')+'</div>');
  const rows=D.Weight.filter(r=>pet=='All'||r.Pet==pet).sort((a,b)=>a.Date<b.Date?1:-1);
- return o+'<div class="st"><canvas id="c" role="img" aria-label="'+t('Weight')+'"></canvas></div><div class="acts"><button class="btn o sm" data-r="Weight|0">⏰ '+t('Weekly weigh-in')+'</button></div><div class="st flat" style="margin-top:14px">'+rows.map(r=>`<div class="ck" style="${pcs(r.Pet)};cursor:default">${dot(r.Pet)}<div class="g big">${r.Kg} <small>kg</small></div><span class="m">${fmt(r.Date)}</span>${pin?ib('e','Weight|'+r._row,'✏️',t('Edit')):''}</div>`).join('')+'</div>';
+ return o+'<div class="st"><canvas id="c" role="img" aria-label="'+t('Weight')+'"></canvas></div><div class="acts"><button class="btn o sm" data-r="Weight|0">⏰ '+t('Weekly weigh-in')+'</button></div><div class="st flat" style="margin-top:14px">'+rows.map(r=>`<div class="ck" style="${pcs(r.Pet)};cursor:default">${dot(r.Pet)}<div class="g big">${r.Kg} <small>kg</small></div><span class="m">${r.Who?'🧑 '+E(t(r.Who))+'  ':''}${fmt(r.Date)}</span>${pin&&!r._pending?ib('e','Weight|'+r._row,'✏️',t('Edit')):''}</div>`).join('')+'</div>';
 }
 function clinics(){
  return sosBtn()+`<div class="row" style="margin-top:14px"><input id="nsq" placeholder="🔎 ${t('Clinic name')}" aria-label="${t('Clinic name')}"><button class="btn ib" id="fv2" aria-label="${t('Search')}">🔎</button><button class="btn o ib" id="fv" aria-label="${t('Near me')}">📍</button></div><div id="nl"></div>`+D.Clinics.map(c=>{
   const wa=String(c.WhatsApp||'').replace(/\D/g,''),ph=String(c.Phone||'').replace(/[^\d+]/g,''),web=/^https?:\/\//.test(c.Website)?c.Website:'',mp=/^https?:\/\//.test(c['Maps Link'])?c['Maps Link']:M(c.Name+' '+c.Area);
-  return`<div class="st slip"><div class="row"><div class="t g">🏥 ${E(c.Name)}</div>${pin?ib('e','Clinics|'+c._row,'✏️',t('Edit')):''}</div><div class="m">📍 ${E(c.Area)}\n🕒 ${E(c.Hours)}${c.Notes?'\n📝 '+E(c.Notes):''}</div><div class="acts">${ph?`<a class="btn ib" target="_top" href="tel:${ph}" aria-label="${t('Phone')}">📞</a>`:''}${wa?`<a class="btn ib" target="_blank" rel="noopener" href="https://wa.me/${wa}" aria-label="WhatsApp">💬</a>`:''}${web?`<a class="btn ib o" target="_blank" rel="noopener" href="${E(web)}" aria-label="${t('Website')}">🌐</a>`:''}<a class="btn ib o" target="_blank" rel="noopener" href="${E(mp)}" aria-label="Maps">📍</a></div></div>`}).join('');
+  return`<div class="st slip"><div class="row"><div class="t g">🏥 ${E(c.Name)}</div>${pin&&!c._pending?ib('e','Clinics|'+c._row,'✏️',t('Edit')):''}</div><div class="m">📍 ${E(c.Area)}\n🕒 ${E(c.Hours)}${c.Notes?'\n📝 '+E(c.Notes):''}</div><div class="acts">${ph?`<a class="btn ib" target="_top" href="tel:${ph}" aria-label="${t('Phone')}">📞</a>`:''}${wa?`<a class="btn ib" target="_blank" rel="noopener" href="https://wa.me/${wa}" aria-label="WhatsApp">💬</a>`:''}${web?`<a class="btn ib o" target="_blank" rel="noopener" href="${E(web)}" aria-label="${t('Website')}">🌐</a>`:''}<a class="btn ib o" target="_blank" rel="noopener" href="${E(mp)}" aria-label="Maps">📍</a></div></div>`}).join('');
 }
 const md=a=>E(a).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^[*\-] /gm,'• ').replace(/\n/g,'<br>');
 function ai(){
@@ -265,7 +297,7 @@ function render(){
  tb.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==tab));tb.querySelector('.tthumb').style.transform='translateX('+TABS.findIndex(x=>x[0]==tab)*100+'%)';
  ch.forEach(c=>c.destroy());ch=[];
  const h=new Date().getHours();$('#greet').textContent=(h<11?'🌅 ':h<18?'☀️ ':'🌙 ')+new Date().toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
- $('#sos').href=M('24 hour emergency vet');
+ $('#sos').href=M('24 hour emergency vet');netBadge();
  const v=$('#v');v.classList.toggle('stg',anim);v.innerHTML=({home,Today:today_,Health:health,Clinics:clinics,AI:ai}[tab])();
  if(anim)[...v.children].forEach((e,i)=>e.style.setProperty('--i',Math.min(i,9)));
  const sg=v.querySelector('.thumb');if(sg){sg.getBoundingClientRect();sg.style.transform='translateX('+Math.max(0,SEGS.indexOf(hv))*100+'%)'}
@@ -279,7 +311,7 @@ function buildDial(){const by={home:Object.keys(DIAL),Today:['Feeding','Care'],H
 function toggleDial(o){const d=$('#dial');o=o==null?!d.classList.contains('open'):o;d.classList.toggle('open',o);$('#fab').setAttribute('aria-expanded',o);d.querySelectorAll('.dit').forEach(b=>b.tabIndex=o?0:-1);if(o){const f=d.querySelector('.dit:last-child');if(f)f.focus()}}
 /* smart popover: opens below or above the button, stays inside the screen, arrow follows the button */
 const more=(sh,row)=>`<button class="btn q" data-more="${sh}|${row}" aria-haspopup="menu" aria-expanded="false" aria-label="${t('More')}">⋯</button>`;
-const popItems=(sh,row)=>`<button class="btn o sm" role="menuitem" data-r="${sh}|${row}">📅 ${t('Remind')}</button>`+(pin?`<button class="btn o sm" role="menuitem" data-e="${sh}|${row}">✏️ ${t('Edit')}</button>`:'');
+const popItems=(sh,row)=>`<button class="btn o sm" role="menuitem" data-r="${sh}|${row}">📅 ${t('Remind')}</button>`+(pin&&!pendRow(sh,row)?`<button class="btn o sm" role="menuitem" data-e="${sh}|${row}">✏️ ${t('Edit')}</button>`:'');
 function closePop(){if(popEl){popEl.remove();popEl=null}if(popAnchor){popAnchor.setAttribute('aria-expanded','false');popAnchor=null}}
 function openPop(a,html){
  closePop();const p=document.createElement('div');p.id='pop';p.setAttribute('role','menu');p.innerHTML='<i class="arr"></i>'+html;document.body.appendChild(p);popEl=p;popAnchor=a;a.setAttribute('aria-expanded','true');
@@ -299,7 +331,7 @@ function addMenu(){
  setSheet('<div class="menu">'+by.map(k=>`<button class="btn o" data-add="${k}"><span>${all[k][0]}</span>${t(all[k][1])}</button>`).join('')+'</div>',t('Add'));
 }
 function settings(){
- setSheet(`<div class="fl">🌐 ${t('Language')}</div><div class="seg2 sm" role="group" style="--n:2"><i class="thumb" style="transform:translateX(${lang=='zh'?100:0}%)"></i><button aria-pressed="${lang=='en'}" data-lang="en">English</button><button aria-pressed="${lang=='zh'}" data-lang="zh">中文</button></div><div class="acts"><button class="btn ${pin?'o':''}" data-lock="1">${pin?'🔓 '+t('Lock'):'🔒 '+t('Unlock')}</button><button class="btn o" data-rf="1">🔄 ${t('Refresh')}</button></div>`,t('Settings'));
+ setSheet(`<div class="fl">🌐 ${t('Language')}</div><div class="seg2 sm" role="group" style="--n:2"><i class="thumb" style="transform:translateX(${lang=='zh'?100:0}%)"></i><button aria-pressed="${lang=='en'}" data-lang="en">English</button><button aria-pressed="${lang=='zh'}" data-lang="zh">中文</button></div><div class="fl">🧑 ${t('I am')}</div><select id="meSel"><option value="">—</option>${whoNames().map(n=>`<option value="${E(n)}" ${n==ME?'selected':''}>${E(t(n))}</option>`).join('')}</select><div class="acts"><button class="btn ${pin?'o':''}" data-lock="1">${pin?'🔓 '+t('Lock'):'🔒 '+t('Unlock')}</button><button class="btn o" data-rf="1">🔄 ${t('Refresh')}</button></div>`,t('Settings'));
 }
 function unlock(cb){
  setSheet(`<label for="pn">🔑 ${t('Enter PIN')}</label><input id="pn" type="password" inputmode="numeric" autocomplete="off"><div class="acts"><button class="btn" id="pgo">🔓 ${t('Unlock')}</button></div>`,t('Unlock'));
@@ -307,7 +339,7 @@ function unlock(cb){
  $('#pgo').onclick=go;$('#pn').onkeydown=e=>{if(e.key=='Enter')go()};
 }
 /* ---------- edit form ---------- */
-const lk=(sh,k,r)=>({Feeding:{Meal:'Meal',Food:'Food',Amount:'Amount',Notes:'Feeding Notes'},Health:{Type:'Type',Item:'Item:'+r.Type},Care:{Task:'Task',Details:'Details:'+r.Task},Visits:{Reason:'Reason'}}[sh]||{})[k];
+const lk=(sh,k,r)=>k=='Who'?'Who':({Feeding:{Meal:'Meal',Food:'Food',Amount:'Amount',Notes:'Feeding Notes'},Health:{Type:'Type',Item:'Item:'+r.Type},Care:{Task:'Task',Details:'Details:'+r.Task},Visits:{Reason:'Reason'}}[sh]||{})[k];
 function fld(sh,k,r){
  const v=r[k]==null?'':r[k],id='f_'+k.replace(/\W/g,'');let o=LS[lk(sh,k,r)];
  if(k=='Photo'||k=='Report')return`<div class="row"><input type="hidden" name="${k}" value="${E(v)}">${v?th(v,'pv',k):'<div class="pv">🐾</div>'}<label class="btn o sm" style="margin:0">📷<input type="file" id="pf" data-f="${k}" accept="image/*" hidden></label>${v?`<button type="button" class="btn o sm" id="pr" data-f="${k}" aria-label="${t('Delete')}">🗑️</button>`:''}</div>`;
@@ -323,9 +355,9 @@ function collect(){const fd=new FormData($('#f')),o={_row:cr};H[cs].forEach(k=>{
 const done=()=>{closeSheet();toast('✅ '+t('Saved'));load()};
 function edit(sh,row,keep){
  cs=sh;cr=row;delArm=false;const r=Object.assign({},keep||D[sh].find(x=>x._row==row)||{});
- if(!row&&!keep){if(H[sh].includes('Date'))r.Date=td();if(pet!='All'&&H[sh].includes('Pet'))r.Pet=pet}
+ if(!row&&!keep){if(H[sh].includes('Who')&&ME)r.Who=ME;if(H[sh].includes('Date'))r.Date=td();if(pet!='All'&&H[sh].includes('Pet'))r.Pet=pet}
  const ks=[...H[sh]].sort((a,b)=>(b=='Pet')-(a=='Pet'));
- setSheet(`<form id="f"><div class="t" style="font:800 20px var(--disp)">${row?'✏️':'＋'} ${t(sh=='Feeding'?'Meal':sh=='Clinics'?'Vet':sh=='Health'?'Record':sh)}</div>${ks.map(k=>`<label class="fl" for="f_${k.replace(/\W/g,'')}">${FI[k]||''} ${E(t(k))}</label>${fld(sh,k,r)}`).join('')}<div class="acts"><button class="btn">💾 ${t('Save')}</button>${row?`<button type="button" class="btn o" id="del">🗑️</button>`:''}<button type="button" class="btn o" data-close>${t('Cancel')}</button></div></form>`,t('Edit'));
+ setSheet(`<form id="f"><div class="t" style="font:800 20px var(--disp)">${row?'✏️':'＋'} ${t(sh=='Feeding'?'Meal':sh=='Clinics'?'Vet':sh=='Health'?'Record':sh)}</div>${ks.map(k=>`<label class="fl" for="f_${k.replace(/\W/g,'')}">${FI[k]||''} ${E(k=='Who'?t({Health:'Done by',Visits:'Brought by',Weight:'Weighed by'}[sh]||'Who'):t(k))}</label>${fld(sh,k,r)}`).join('')}<div class="acts"><button class="btn">💾 ${t('Save')}</button>${row?`<button type="button" class="btn o" id="del">🗑️</button>`:''}<button type="button" class="btn o" data-close>${t('Cancel')}</button></div></form>`,t('Edit'));
  $('#f').onsubmit=e=>{e.preventDefault();call('saveRow',sh,collect(),pin).then(done,fail)};
 }
 function resize(file,mx,q,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q).split(',')[1])};i.onerror=()=>toast('⚠️ 📷');i.src=r.result};r.readAsDataURL(file)}
@@ -366,8 +398,10 @@ function pickNP(s){
 function tog(s){
  if(!pin)return unlock(()=>tog(s));
  const i=s.indexOf('|'),k=s.slice(0,i),key=s.slice(i+1),d=td(),on=!isDone(k,key,d);
- if(on)D.Log.push({Date:d,Kind:k,Key:key});else D.Log=D.Log.filter(l=>!(l.Kind==k&&String(l.Key)==key&&l.Date==d));
- tick=on?s:'';render();call('logToggle',k,key,d,on,pin).then(()=>{last=''},e=>{fail(e);load()});
+ if(on&&!ME)return askWho(()=>tog(s));
+ const tm=new Date().toTimeString().slice(0,5);
+ if(on)D.Log.push({Date:d,Kind:k,Key:key,Who:ME,Time:tm});else D.Log=D.Log.filter(l=>!(l.Kind==k&&String(l.Key)==key&&l.Date==d));
+ tick=on?s:'';render();call('logToggle',k,key,d,on,pin,ME,tm).then(()=>{last=''},e=>{fail(e);load()});
 }
 /* ---------- reminders → calendar ---------- */
 function icsText(p){
@@ -404,6 +438,30 @@ function remind(sh,row){
   const dates=p.time?d+'T'+p.time.replace(':','')+'00/'+d+'T'+String(e).padStart(2,'0')+p.time.slice(3,5)+'00':d+'/'+addDays(p.date,1).replace(/-/g,'');
   window.open('https://calendar.google.com/calendar/render?'+new URLSearchParams(Object.assign({action:'TEMPLATE',text:p.title,dates:dates,details:p.desc,location:p.loc},p.rep?{recur:'RRULE:'+p.rep}:{})),'_blank')};
 }
+/* ---------- search everything ---------- */
+const escRe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function sIndex(){const a=[];
+ D.Pets.forEach(r=>a.push({i:'🐶',t:r.Name,s:[r['Chinese Name'],r.Birthday],go:['home']}));
+ D.Feeding.forEach(r=>a.push({i:MI[r.Meal]||'🍽️',t:t(r.Food)+' '+(r.Amount||''),s:[r.Meal,r.Notes,r.Pet],p:r.Pet,go:['Today']}));
+ D.Care.forEach(r=>a.push({i:CI[r.Task]||'🛁',t:t(r.Task),s:[r.Details,r.Pet],p:r.Pet,go:['Today']}));
+ D.Health.forEach(r=>a.push({i:TI[r.Type]||'💉',t:t(r.Item||r.Type),s:[r.Type,r.Notes,r.Clinic,r.Who,r.Date,r['Next Due'],r.Pet],p:r.Pet,d:r['Next Due']||r.Date,go:['Health','rec']}));
+ D.Visits.forEach(r=>a.push({i:RI[r.Reason]||'🩺',t:t(r.Reason)+' '+(r.Clinic||''),s:[r.Diagnosis,r.Advice,r.Medication,r.Who,r.Date,r.Pet],p:r.Pet,d:r.Date,go:['Health','vis']}));
+ D.Weight.forEach(r=>a.push({i:'⚖️',t:r.Kg+' kg',s:[r.Date,r.Who,r.Pet],p:r.Pet,d:r.Date,go:['Health','wt']}));
+ D.Clinics.forEach(r=>a.push({i:'🏥',t:r.Name,s:[r.Area,r.Notes,r.Phone,r.Hours],go:['Clinics']}));
+ return a}
+const hay=v=>(String(v)+' '+t(String(v))).toLowerCase();
+function doSearch(q){const tk=q.toLowerCase().split(/\s+/).filter(Boolean);if(!tk.length)return[];
+ return sIndex().map(x=>({x,vals:[x.t].concat(x.s).filter(v=>v!=null&&v!=='')})).filter(o=>{const h=o.vals.map(hay).join(' \n');return tk.every(k=>h.includes(k))}).sort((a,b)=>String(b.x.d||'').localeCompare(String(a.x.d||''))).slice(0,30)}
+function renderSR(){
+ const q=$('#sq').value.trim(),box=$('#sr');if(!q){box.innerHTML='<p class="m">🔍 💉 🩺 🏥 ⚖️ 🍽️</p>';return}
+ const tk=q.toLowerCase().split(/\s+/).filter(Boolean),re=new RegExp('('+tk.map(escRe).join('|')+')','ig'),hl=x=>E(x).replace(re,'<mark>$1</mark>'),res=doSearch(q);
+ box.innerHTML=res.length?'<div class="st flat" style="margin-top:12px">'+res.map(o=>{const x=o.x,sn=o.vals.slice(1).find(v=>tk.some(k=>hay(v).includes(k)));
+  return`<div class="ck" role="button" tabindex="0" data-go="${E([x.go[0],x.go[1]||''].join('|'))}"><span style="font-size:24px" aria-hidden="true">${x.i}</span><div class="g"><div class="t">${hl(x.t)}</div><div class="m">${sn!=null?hl(t(String(sn)).slice(0,70)):''}${x.d?'   📅 '+fmt(x.d):''}</div></div>${x.p?dot(x.p):''}</div>`}).join('')+'</div>':'<p class="m">🤷 '+t('Nothing here yet')+'</p>'}
+function searchSheet(){
+ setSheet(`<label class="fl" for="sq">🔍 ${t('Search everything')}</label><input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="💉 🩺 🏥 …"><div id="sr" aria-live="polite"></div>`,t('Search'));
+ $('#sq').oninput=renderSR;$('#sq').onkeydown=e=>{if(e.key=='Enter'){const f=$('#sr [data-go]');if(f)f.click()}};renderSR();
+}
+document.addEventListener('change',e=>{if(e.target.id=='meSel')setME(e.target.value)});
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const g=e.target;
@@ -413,6 +471,9 @@ document.addEventListener('click',e=>{
  if(g.closest('#pop'))closePop();
  if(g.closest('[data-close]'))return closeSheet();
  if(g.closest('#set'))return settings();
+ if(g.closest('#srch'))return searchSheet();
+ const wh=g.closest('[data-who]');if(wh){setME(wh.dataset.who);closeSheet();toast('🧑 '+t(ME));const cb=whoCb;whoCb=null;if(cb)setTimeout(cb,260);return}
+ const go=g.closest('[data-go]');if(go){const q=go.dataset.go.split('|');closeSheet();tab=q[0];if(q[1])hv=q[1];pet='All';anim=true;window.scrollTo(0,0);render();return}
  if(g.closest('#fab'))return toggleDial();
  if(g.id=='ask')return ask($('#aq').value);
  if(g.id=='fv')return findVets('save','#nl');
@@ -455,11 +516,13 @@ function apiSetup(){
 }
 function load(){
  if(!HAS&&!/^https/.test(API))return apiSetup();
+ if(OB.length&&navigator.onLine&&!HAS&&!flushing){flush();return}
  try{const c=localStorage.getItem('wb');if(c&&!D.Pets)apply(JSON.parse(c))}catch(e){}
  const wd=setTimeout(()=>{if(!D.Pets)$('#v').innerHTML=`<div class="st"><div class="t">⏳</div><p class="m">${t('No answer yet. Check the Apps Script deployment.')}</p><div class="acts"><button class="btn" id="rt0">🔄</button><button class="btn o" id="ra0">🔗</button></div></div>`},12000);
  call('getAll').then(r=>{clearTimeout(wd);try{localStorage.setItem('wb',JSON.stringify(r))}catch(e){}apply(r)},e=>{clearTimeout(wd);
   if(D.Pets)toast('📴 '+t('Offline'));else $('#v').innerHTML='<div class="st"><div class="t">⚠️ '+t('Could not load')+'</div><p class="m">'+E(e.message||e)+'</p><div class="acts"><button class="btn" id="rt0">🔄</button><button class="btn o" id="ra0">🔗</button></div></div>'});
 }
+if(!HAS&&'serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea,select'))e.preventDefault()});
 window.addEventListener('error',e=>{if(!D.Pets)$('#v').innerHTML='<div class="st"><div class="t">⚠️</div><p class="m">'+E(e.message)+'</p></div>'});
 window.addEventListener('scroll',closePop,{passive:true});window.addEventListener('resize',closePop);
