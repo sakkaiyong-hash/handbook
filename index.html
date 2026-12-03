@@ -143,7 +143,7 @@ mark{background:var(--sun);color:#10294a;border-radius:4px;padding:0 2px}
 <div class="sheet" id="sheet" hidden><div class="scrim" data-close></div><div class="panel" id="panel" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div id="lb" hidden></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
-const ZH={'Who':'谁','Who?':'谁？','I am':'我是','Done by':'执行者','Brought by':'带去的人','Weighed by':'称重者','Dad':'爸爸','Mum':'妈妈','Sister':'姐姐','Eldest brother':'大哥','2nd brother':'二哥','Brother':'哥哥','Husband':'老公','Wife':'老婆','Helper':'帮佣','Synced':'已同步','Pending':'待同步','Search':'搜索','Search everything':'搜索全部','Home':'首页','Today':'今日','Health':'健康','Vets':'兽医','AI':'智能','Weight':'体重','Timeline':'时间线','Records':'记录','Visits':'就诊','Overdue':'已逾期','This week':'本周','This month':'本月','Later':'之后','No date':'未设日期','Next up':'即将到来','Settings':'设置','Language':'语言','Unlock':'解锁','Lock':'锁定','Refresh':'刷新','Save':'保存','Cancel':'取消','Delete':'删除','Add':'添加','Edit':'编辑','Both':'两只','Meal':'餐别','Care':'护理','Record':'记录','Visit':'就诊','Vet':'兽医','Streak':'连续','Remind':'提醒','More':'更多','Near me':'附近','Search':'搜索','Enter PIN':'输入密码','Wrong PIN':'密码错误','Saved':'已保存','Offline':'离线','Ask':'提问','Nothing here yet':'暂无内容','Weekly weigh-in':'每周称重','Morning':'早上','Noon':'中午','Evening':'晚上','Snack':'零食','Pet':'狗狗','Date':'日期','Next Due':'下次到期','Next Appt':'下次预约','Clinic':'诊所','Reason':'原因','Diagnosis':'诊断','Advice':'医嘱','Medication':'药物','Notes':'备注','Report':'报告','Photo':'照片','Food':'食物','Amount':'份量','Task':'任务','Details':'详情','Type':'类型','Item':'项目','Kg':'公斤','Name':'名字','Chinese Name':'中文名','Birthday':'生日','Area':'地区','Phone':'电话','Website':'网站','Maps Link':'地图链接','Hours':'营业时间','Kibble':'狗粮','Kibble + chicken':'狗粮+鸡肉','Wet food':'湿粮','Cooked meat':'熟肉','Treats':'零食','Add water':'加水','Small portion':'小份量','Mix with chicken':'拌鸡肉','Soak kibble':'泡软狗粮','Vaccination':'疫苗','Deworming':'驱虫','Grooming':'美容','Abnormal':'异常','Other':'其他','Rabies':'狂犬病','DHPP (5-in-1)':'五联疫苗','Bordetella (kennel cough)':'犬窝咳','Leptospirosis':'钩端螺旋体','Booster':'加强针','Internal worms':'体内驱虫','Heartworm':'心丝虫','Flea & tick':'驱跳蚤蜱虫','Combined':'综合','Bath':'洗澡','Haircut':'剪毛','Nail trim':'剪指甲','Ear cleaning':'清耳','Teeth cleaning':'洁牙','Vomiting':'呕吐','Diarrhoea':'腹泻','Limping':'跛行','Skin / itching':'皮肤/瘙痒','Ear problem':'耳朵问题','Not eating':'不吃东西','DBKL licence':'DBKL 狗牌','Blood test':'验血','Vet check-up':'兽医检查','Microchip':'芯片','Insurance renewal':'保险续期','Check-up':'检查','Illness':'生病','Injury':'受伤','Surgery':'手术','Dental':'牙科','Follow-up':'复诊','Bathing':'洗澡','Shampoo':'沐浴露','Brushing':'梳毛','Nail trimming':'剪指甲','Teeth brushing':'刷牙','Eye cleaning':'清洁眼睛','Every week':'每周','Every 2 weeks':'每两周','Every month':'每月','Daily':'每天','Every 2-3 days':'每2-3天','Weekly':'每周','Every 6 weeks':'每6周','Hypoallergenic':'低敏','Oatmeal':'燕麦','Medicated (vet advised)':'药用（兽医建议）','Puppy / gentle':'幼犬/温和','Ear cleaner + cotton pad':'洗耳液+棉片','Damp cotton only':'湿棉花','Vet-recommended solution':'兽医推荐药水','Daily wipe':'每天擦拭','Weekly wipe':'每周擦拭',
+const ZH={'Who':'谁','Custom':'自定义','Who?':'谁？','I am':'我是','Done by':'执行者','Brought by':'带去的人','Weighed by':'称重者','Dad':'爸爸','Mum':'妈妈','Sister':'姐姐','Eldest brother':'大哥','2nd brother':'二哥','Brother':'哥哥','Husband':'老公','Wife':'老婆','Helper':'帮佣','Synced':'已同步','Pending':'待同步','Search':'搜索','Search everything':'搜索全部','Home':'首页','Today':'今日','Health':'健康','Vets':'兽医','AI':'智能','Weight':'体重','Timeline':'时间线','Records':'记录','Visits':'就诊','Overdue':'已逾期','This week':'本周','This month':'本月','Later':'之后','No date':'未设日期','Next up':'即将到来','Settings':'设置','Language':'语言','Unlock':'解锁','Lock':'锁定','Refresh':'刷新','Save':'保存','Cancel':'取消','Delete':'删除','Add':'添加','Edit':'编辑','Both':'两只','Meal':'餐别','Care':'护理','Record':'记录','Visit':'就诊','Vet':'兽医','Streak':'连续','Remind':'提醒','More':'更多','Near me':'附近','Search':'搜索','Enter PIN':'输入密码','Wrong PIN':'密码错误','Saved':'已保存','Offline':'离线','Ask':'提问','Nothing here yet':'暂无内容','Weekly weigh-in':'每周称重','Morning':'早上','Noon':'中午','Evening':'晚上','Snack':'零食','Pet':'狗狗','Date':'日期','Next Due':'下次到期','Next Appt':'下次预约','Clinic':'诊所','Reason':'原因','Diagnosis':'诊断','Advice':'医嘱','Medication':'药物','Notes':'备注','Report':'报告','Photo':'照片','Food':'食物','Amount':'份量','Task':'任务','Details':'详情','Type':'类型','Item':'项目','Kg':'公斤','Name':'名字','Chinese Name':'中文名','Birthday':'生日','Area':'地区','Phone':'电话','Website':'网站','Maps Link':'地图链接','Hours':'营业时间','Kibble':'狗粮','Kibble + chicken':'狗粮+鸡肉','Wet food':'湿粮','Cooked meat':'熟肉','Treats':'零食','Add water':'加水','Small portion':'小份量','Mix with chicken':'拌鸡肉','Soak kibble':'泡软狗粮','Vaccination':'疫苗','Deworming':'驱虫','Grooming':'美容','Abnormal':'异常','Other':'其他','Rabies':'狂犬病','DHPP (5-in-1)':'五联疫苗','Bordetella (kennel cough)':'犬窝咳','Leptospirosis':'钩端螺旋体','Booster':'加强针','Internal worms':'体内驱虫','Heartworm':'心丝虫','Flea & tick':'驱跳蚤蜱虫','Combined':'综合','Bath':'洗澡','Haircut':'剪毛','Nail trim':'剪指甲','Ear cleaning':'清耳','Teeth cleaning':'洁牙','Vomiting':'呕吐','Diarrhoea':'腹泻','Limping':'跛行','Skin / itching':'皮肤/瘙痒','Ear problem':'耳朵问题','Not eating':'不吃东西','DBKL licence':'DBKL 狗牌','Blood test':'验血','Vet check-up':'兽医检查','Microchip':'芯片','Insurance renewal':'保险续期','Check-up':'检查','Illness':'生病','Injury':'受伤','Surgery':'手术','Dental':'牙科','Follow-up':'复诊','Bathing':'洗澡','Shampoo':'沐浴露','Brushing':'梳毛','Nail trimming':'剪指甲','Teeth brushing':'刷牙','Eye cleaning':'清洁眼睛','Every week':'每周','Every 2 weeks':'每两周','Every month':'每月','Daily':'每天','Every 2-3 days':'每2-3天','Weekly':'每周','Every 6 weeks':'每6周','Hypoallergenic':'低敏','Oatmeal':'燕麦','Medicated (vet advised)':'药用（兽医建议）','Puppy / gentle':'幼犬/温和','Ear cleaner + cotton pad':'洗耳液+棉片','Damp cotton only':'湿棉花','Vet-recommended solution':'兽医推荐药水','Daily wipe':'每天擦拭','Weekly wipe':'每周擦拭',
 'AI needs a free Google key':'智能助手需要免费的 Google 密钥','1. Get a key at aistudio.google.com/apikey':'1. 在 aistudio.google.com/apikey 获取密钥','2. Apps Script → Project Settings ⚙️ → Script properties → add GEMINI_KEY':'2. Apps Script → 项目设置 ⚙️ → 脚本属性 → 添加 GEMINI_KEY','3. Come back here and tap Refresh':'3. 回到这里点“刷新”','Not a vet. Urgent signs: call a clinic.':'这不是兽医。情况紧急请联系诊所。','Location is blocked':'位置权限被关闭','iPhone Settings → Privacy & Security → Location Services → On':'iPhone 设置 → 隐私与安全性 → 定位服务 → 开启','Then scroll to Safari Websites (or this app) → While Using':'然后找到“Safari 网站”（或此 App）→ 使用期间','Or search a clinic by name with 🔎':'或用 🔎 按名字搜索诊所','Open the GitHub link, not the Apps Script page':'请打开 GitHub 链接，不要用 Apps Script 页面','Clinic name':'诊所名字','Paste your web app link (ends with /exec)':'粘贴你的网页应用链接（以 /exec 结尾）','Tap again to delete':'再点一次删除','No answer yet. Check the Apps Script deployment.':'暂无响应。请检查 Apps Script 部署。','Could not load':'无法加载','Unlocked':'已解锁','Locked':'已锁定','Report':'报告'};
 let lang='en';try{lang=localStorage.getItem('lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){}
 const t=s=>lang=='zh'&&ZH[s]||s,loc=()=>lang=='zh'?'zh-CN':undefined;
@@ -198,11 +198,23 @@ const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearT
 const fail=e=>toast('⚠️ '+(e&&e.message||e));
 let ME='',whoCb=null;try{ME=localStorage.getItem('me')||''}catch(e){}
 const setME=v=>{ME=v;try{localStorage.setItem('me',v)}catch(e){}};
-const whoNames=()=>(LS.Who&&LS.Who.length?LS.Who:['Dad','Mum','Sister','Eldest brother','2nd brother','Brother','Husband','Wife','Helper']);
+const whoNames=()=>(LS.Who&&LS.Who.length?LS.Who:['Dad','Mum','Sister','Eldest brother','2nd brother','AY']);
 const logEntry=(k,key,d)=>D.Log.find(l=>l.Kind==k&&String(l.Key)==key&&l.Date==d);
 const whoTag=(k,key)=>{const l=logEntry(k,key,td());return l?'\n✅ '+(l.Who?E(t(l.Who))+' ':'')+(l.Time?E(l.Time):''):''};
 const pendRow=(sh,row)=>{const r=(D[sh]||[]).find(x=>x._row==row);return !!(r&&r._pending)};
-function askWho(cb){whoCb=cb;setSheet(`<div class="t" style="font:800 20px var(--disp)">🧑 ${t('Who?')}</div><div class="menu">${whoNames().map(n=>`<button class="btn o" data-who="${E(n)}">${E(t(n))}</button>`).join('')}</div>`,t('Who?'))}
+const recentW=()=>{try{return JSON.parse(localStorage.getItem('cw')||'[]')}catch(e){return[]}};
+function askWho(cb){
+ whoCb=cb;const ex=recentW().filter(x=>!whoNames().includes(x));
+ setSheet(`<div class="t" style="font:800 20px var(--disp)">🧑 ${t('Who?')}</div><div class="menu">${whoNames().concat(ex).map(n=>`<button class="btn ${n==ME?'':'o'}" data-who="${E(n)}">${E(t(n))}</button>`).join('')}<button class="btn o" data-who="__c">✏️ ${t('Custom')}</button></div>`,t('Who?'));
+}
+function customWho(){
+ setSheet(`<label class="fl" for="cw">✏️ ${t('Custom')}</label><input id="cw" maxlength="30" autocomplete="off"><div class="acts"><button class="btn" id="cwok" aria-label="OK">✅</button></div>`,t('Custom'));
+ const go=()=>{const v=$('#cw').value.trim();if(v)pickWho(v)};$('#cw').focus();$('#cwok').onclick=go;$('#cw').onkeydown=e=>{if(e.key=='Enter')go()};
+}
+function pickWho(n){
+ setME(n);if(!whoNames().includes(n)){try{localStorage.setItem('cw',JSON.stringify([n].concat(recentW().filter(x=>x!==n)).slice(0,5)))}catch(e){}}
+ closeSheet();const cb=whoCb;whoCb=null;if(cb)cb(n);
+}
 const pets=()=>(D.Pets||[]).map(p=>p.Name),pi=n=>Math.max(0,pets().indexOf(n)),pcs=n=>`--pc:${PCOL[pi(n)%3][0]};--pt:${PCOL[pi(n)%3][1]}`;
 const dot=n=>`<span class="dot" style="${n?pcs(n):'--pc:#fff;--pt:#10294a'}" title="${E(n||t('Both'))}">${n?E(n[0]):'🐾'}</span>`;
 /* photos live in the Sheet; fetched once, cached on the phone */
@@ -331,7 +343,7 @@ function addMenu(){
  setSheet('<div class="menu">'+by.map(k=>`<button class="btn o" data-add="${k}"><span>${all[k][0]}</span>${t(all[k][1])}</button>`).join('')+'</div>',t('Add'));
 }
 function settings(){
- setSheet(`<div class="fl">🌐 ${t('Language')}</div><div class="seg2 sm" role="group" style="--n:2"><i class="thumb" style="transform:translateX(${lang=='zh'?100:0}%)"></i><button aria-pressed="${lang=='en'}" data-lang="en">English</button><button aria-pressed="${lang=='zh'}" data-lang="zh">中文</button></div><div class="fl">🧑 ${t('I am')}</div><select id="meSel"><option value="">—</option>${whoNames().map(n=>`<option value="${E(n)}" ${n==ME?'selected':''}>${E(t(n))}</option>`).join('')}</select><div class="acts"><button class="btn ${pin?'o':''}" data-lock="1">${pin?'🔓 '+t('Lock'):'🔒 '+t('Unlock')}</button><button class="btn o" data-rf="1">🔄 ${t('Refresh')}</button></div>`,t('Settings'));
+ setSheet(`<div class="fl">🌐 ${t('Language')}</div><div class="seg2 sm" role="group" style="--n:2"><i class="thumb" style="transform:translateX(${lang=='zh'?100:0}%)"></i><button aria-pressed="${lang=='en'}" data-lang="en">English</button><button aria-pressed="${lang=='zh'}" data-lang="zh">中文</button></div><div class="acts"><button class="btn ${pin?'o':''}" data-lock="1">${pin?'🔓 '+t('Lock'):'🔒 '+t('Unlock')}</button><button class="btn o" data-rf="1">🔄 ${t('Refresh')}</button></div>`,t('Settings'));
 }
 function unlock(cb){
  setSheet(`<label for="pn">🔑 ${t('Enter PIN')}</label><input id="pn" type="password" inputmode="numeric" autocomplete="off"><div class="acts"><button class="btn" id="pgo">🔓 ${t('Unlock')}</button></div>`,t('Unlock'));
@@ -345,7 +357,7 @@ function fld(sh,k,r){
  if(k=='Photo'||k=='Report')return`<div class="row"><input type="hidden" name="${k}" value="${E(v)}">${v?th(v,'pv',k):'<div class="pv">🐾</div>'}<label class="btn o sm" style="margin:0">📷<input type="file" id="pf" data-f="${k}" accept="image/*" hidden></label>${v?`<button type="button" class="btn o sm" id="pr" data-f="${k}" aria-label="${t('Delete')}">🗑️</button>`:''}</div>`;
  if(k=='Pet')return`<select id="${id}" name="Pet"><option value="">${sh=='Care'||sh=='Feeding'?'🐶🐶 '+t('Both'):'—'}</option>${pets().map(p=>`<option ${p==v?'selected':''}>${E(p)}</option>`).join('')}</select>`;
  if(k=='Clinic')o=D.Clinics.map(c=>c.Name);
- if(o){const ino=v&&!o.includes(v);return`<select id="${id}" name="${k}" data-k="${k}"><option value="">—</option>${o.map(x=>`<option value="${E(x)}" ${x==v?'selected':''}>${E(t(x))}</option>`).join('')}<option value="__o" ${ino?'selected':''}>✏️ …</option></select><input name="${k}__o" aria-label="${t(k)}" placeholder="✏️" value="${ino?E(v):''}" ${ino?'':'hidden'}>`+(k=='Clinic'?`<div class="acts"><button type="button" class="btn o sm" id="nbf">📍 ${t('Near me')}</button><button type="button" class="btn o sm" id="nsf">🔎 ${t('Search')}</button></div><div id="nlf"></div>`:'')}
+ if(o){const ino=v&&!o.includes(v);return`<select id="${id}" name="${k}" data-k="${k}"><option value="">—</option>${o.map(x=>`<option value="${E(x)}" ${x==v?'selected':''}>${E(t(x))}</option>`).join('')}<option value="__o" ${ino?'selected':''}>✏️ ${k=='Who'?t('Custom'):'…'}</option></select><input name="${k}__o" aria-label="${t(k)}" placeholder="✏️" value="${ino?E(v):''}" ${ino?'':'hidden'}>`+(k=='Clinic'?`<div class="acts"><button type="button" class="btn o sm" id="nbf">📍 ${t('Near me')}</button><button type="button" class="btn o sm" id="nsf">🔎 ${t('Search')}</button></div><div id="nlf"></div>`:'')}
  if(/Date|Birthday|Due|Appt/.test(k))return`<input id="${id}" name="${k}" type="date" value="${E(v)}">`+(/Due|Appt/.test(k)?'<div class="acts">'+[['+2w',0.5],['+1m',1],['+3m',3],['+6m',6],['+1y',12]].map(x=>`<button type="button" class="btn o sm" data-mo="${x[1]}" data-nf="${k}">${x[0]}</button>`).join('')+'</div>':'');
  if(k=='Kg')return`<input id="${id}" name="Kg" type="number" step="0.05" inputmode="decimal" value="${E(v)}">`;
  if(/Notes|Details|Hours|Diagnosis|Advice/.test(k))return`<textarea id="${id}" name="${k}" rows="3">${E(v)}</textarea>`;
@@ -397,11 +409,14 @@ function pickNP(s){
 /* ---------- checklist ---------- */
 function tog(s){
  if(!pin)return unlock(()=>tog(s));
- const i=s.indexOf('|'),k=s.slice(0,i),key=s.slice(i+1),d=td(),on=!isDone(k,key,d);
- if(on&&!ME)return askWho(()=>tog(s));
- const tm=new Date().toTimeString().slice(0,5);
- if(on)D.Log.push({Date:d,Kind:k,Key:key,Who:ME,Time:tm});else D.Log=D.Log.filter(l=>!(l.Kind==k&&String(l.Key)==key&&l.Date==d));
- tick=on?s:'';render();call('logToggle',k,key,d,on,pin,ME,tm).then(()=>{last=''},e=>{fail(e);load()});
+ const i=s.indexOf('|'),k=s.slice(0,i),key=s.slice(i+1),d=td();
+ if(!isDone(k,key,d))return askWho(w=>doTick(s,k,key,d,w));
+ doTick(s,k,key,d,'');
+}
+function doTick(s,k,key,d,who){
+ const on=!!who,tm=new Date().toTimeString().slice(0,5);
+ if(on)D.Log.push({Date:d,Kind:k,Key:key,Who:who,Time:tm});else D.Log=D.Log.filter(l=>!(l.Kind==k&&String(l.Key)==key&&l.Date==d));
+ tick=on?s:'';render();call('logToggle',k,key,d,on,pin,who,tm).then(()=>{last=''},e=>{fail(e);load()});
 }
 /* ---------- reminders → calendar ---------- */
 function icsText(p){
@@ -472,7 +487,7 @@ document.addEventListener('click',e=>{
  if(g.closest('[data-close]'))return closeSheet();
  if(g.closest('#set'))return settings();
  if(g.closest('#srch'))return searchSheet();
- const wh=g.closest('[data-who]');if(wh){setME(wh.dataset.who);closeSheet();toast('🧑 '+t(ME));const cb=whoCb;whoCb=null;if(cb)setTimeout(cb,260);return}
+ const wh=g.closest('[data-who]');if(wh){if(wh.dataset.who=='__c')return customWho();return pickWho(wh.dataset.who)}
  const go=g.closest('[data-go]');if(go){const q=go.dataset.go.split('|');closeSheet();tab=q[0];if(q[1])hv=q[1];pet='All';anim=true;window.scrollTo(0,0);render();return}
  if(g.closest('#fab'))return toggleDial();
  if(g.id=='ask')return ask($('#aq').value);
